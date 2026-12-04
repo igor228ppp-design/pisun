@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Мега Суши 73 — логотип, вариант Б</title>
+  <desc id="desc">Тёмный скруглённый знак с числом 73 и терракотовым акцентом на кремовом фоне</desc>
+  <rect width="512" height="512" rx="112" fill="#f6f1e6"/>
+  <rect x="54" y="54" width="404" height="404" rx="124" fill="#191814"/>
+  <rect x="82" y="82" width="348" height="348" rx="102" fill="none" stroke="#f6f1e6" stroke-opacity=".2" stroke-width="3" stroke-dasharray="5 13"/>
+  <path d="M150 166c44-28 126-28 170 0" fill="none" stroke="#f6f1e6" stroke-opacity=".32" stroke-width="8" stroke-linecap="round"/>
+  <text x="256" y="318" text-anchor="middle" fill="#f6f1e6" font-family="'Arial Narrow','Sofia Sans Extra Condensed',Arial,sans-serif" font-size="168" font-weight="800" letter-spacing="-8">73</text>
+  <path d="M183 354h146" stroke="#f6f1e6" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="373" cy="139" r="61" fill="#e2542c"/>
+  <path d="M373 111c3 15 13 25 28 28-15 3-25 13-28 28-3-15-13-25-28-28 15-3 25-13 28-28Z" fill="#f6f1e6"/>
+</svg>

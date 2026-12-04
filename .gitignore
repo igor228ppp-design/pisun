@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.runtime/
+.env
+.local/
+public/images/uploads/*
+!public/images/uploads/.htaccess
+public/.menu.lock
+public/.menu-*
