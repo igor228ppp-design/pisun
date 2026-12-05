@@ -6,7 +6,7 @@ import {useBodyLock} from './ui';
 export function LegalLinks(){return <><button type="button" className="underline" onClick={()=>openLegal('privacy')}>Политика конфиденциальности</button> · <button type="button" className="underline" onClick={()=>openLegal('offer')}>Публичная оферта</button> · <button type="button" className="underline" onClick={()=>openLegal('consent')}>Согласие на обработку данных</button></>;}
 export function SellerDetails(){return <section className="mt-8 border-t border-cream/20 pt-6 text-sm leading-relaxed text-cream"><h3 className="font-bold">Продавец</h3>{seller.name ? <><p>{seller.name}</p><p>ИНН: {seller.inn||'не указан'} · ОГРН/ОГРНИП: {seller.ogrn||'не указан'}</p><p>Юридический адрес: {seller.address||'не указан'}</p><p>Телефон: {seller.phone||'не указан'} · Email: {seller.email||'не указан'}</p></> : <p>Реквизиты продавца ещё не заполнены. Оформление заказов недоступно.</p>}<div className="mt-3 flex flex-wrap gap-2"><LegalLinks/></div></section>;}
 function Document({doc}:{doc:LegalDoc}) {
- const s=seller,domain=window.location.origin+window.location.pathname.replace(/\/[^/]*$/,'/');
+ const s=seller,domain=s.siteUrl||'[адрес сайта продавца не заполнен]';
  const identity=<p>Продавец и оператор персональных данных: {s.name||'[наименование не заполнено]'}, ИНН {s.inn||'[не заполнено]'}, ОГРН/ОГРНИП {s.ogrn||'[не заполнено]'}. Адрес: {s.address||'[не заполнено]'}. Телефон: {s.phone||'[не заполнено]'}. Email для обращений и претензий: {s.email||'[не заполнено]'}. Сайт: {domain}.</p>;
  return <div className="legal-copy"><p>Редакция от 04.12.2026</p>{identity}
  {doc==='privacy'?<>
