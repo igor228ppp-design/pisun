@@ -1,3 +1,4 @@
+import {shopRequest} from "./shop";
 import {
   createContext,
   useCallback,
@@ -44,7 +45,7 @@ interface StoreValue {
   removeItem: (key: string) => void;
   setQty: (key: string, qty: number) => void;
   clearCart: () => void;
-  applyPromo: (raw: string) => { ok: boolean; message: string };
+  applyPromo: (raw: string) => Promise<{ ok: boolean; message: string }>;
   removePromo: () => void;
   favorites: string[];
   toggleFavorite: (id: string) => void;
@@ -89,6 +90,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [cartOpen, setCartOpenState] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [remotePromo, setRemotePromo] = useState<(typeof PROMOS)[string] | null>(null);
   const [promoCode, setPromoCode] = useState<string | null>(null);
   const [toasts, setToasts] = useState<ToastMsg[]>([]);
   const toastId = useRef(0);
@@ -175,7 +177,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [cart],
   );
   const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.qty, 0), [cart]);
-  const promoInfo = promoCode ? (PROMOS[promoCode] ?? null) : null;
+  const promoInfo = promoCode ? remotePromo : null;
   const promoApplies = Boolean(promoInfo && subtotal >= promoInfo.minOrder);
   const discount = useMemo(() => {
     if (!promoInfo || !promoApplies) return 0;
@@ -189,27 +191,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     cart.length === 0 || subtotal >= DELIVERY_FROM ? 0 : DELIVERY_PRICE;
   const total = Math.max(0, subtotal - discount + deliveryFee);
 
-  const applyPromo = useCallback(
-    (raw: string) => {
-      const key = raw.trim().toUpperCase();
-      const promo = PROMOS[key];
-      if (!promo) {
-        const message = "Такого промокода нет. Проверьте написание.";
-        notify(message, "error");
-        return { ok: false, message };
-      }
-      if (subtotal < promo.minOrder) {
-        const message = `Промокод действует от ${promo.minOrder.toLocaleString("ru-RU")} ₽`;
-        notify(message, "error");
-        return { ok: false, message };
-      }
-      setPromoCode(key);
-      const message = `Промокод ${key} применён`;
-      notify(message);
-      return { ok: true, message };
-    },
-    [notify, subtotal],
-  );
+  const applyPromo = useCallback(async (raw: string) => {
+    const key=raw.trim().toUpperCase();
+    try {
+      const result=await shopRequest<{discount:number,subtotal:number,promoDetails:{type:'percent'|'fixed',value:number,minOrder:number}}> ('quote',{items:cart,promo:key,method:'delivery'});
+      setRemotePromo({code:key,title:`Скидка по коду ${key}`,note:'',...result.promoDetails});setPromoCode(key);
+      return {ok:true,message:'Промокод применён'};
+    }catch(e){return {ok:false,message:(e as Error).message};}
+  },[cart]);
 
   const removePromo = useCallback(() => {
     setPromoCode(null);

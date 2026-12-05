@@ -1,3 +1,4 @@
+import { seller } from './legal';
 import { PRODUCTS } from './catalog';
 import type { Product } from './data';
 let csrf = '';
@@ -16,7 +17,11 @@ export async function api<T = {ok: boolean}>(url: string, body?: unknown, _metho
 export async function loadCatalog() {
   const response = await fetch('./menu.json', {cache:'no-store',signal:AbortSignal.timeout(10000)});
   if(!response.ok) throw new Error('Не удалось загрузить menu.json');
-  const menu: Product[] = await response.json();
+  const records = await response.json();
+  if (!Array.isArray(records)) throw new Error("Повреждён menu.json");
+  const meta = records.find((p:{id:string})=>p.id==="__site");
+  if(meta?.seller) Object.assign(seller,meta.seller);
+  const menu: Product[] = records.filter((p:{id:string})=>p.id!=="__site");
   if(!Array.isArray(menu) || !menu.length || menu.some(p=>!p.id || !p.name || !Number.isFinite(p.price))) throw new Error('Повреждён menu.json');
   PRODUCTS.splice(0, PRODUCTS.length, ...menu);
 }

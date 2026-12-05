@@ -1,3 +1,4 @@
+import {LegalLayer} from "./components/Legal";
 import { Admin } from "./components/Admin";
 import { useCallback, useState } from "react";
 import { Header } from "./components/Header";
@@ -66,6 +67,7 @@ function AppContent() {
       <Toasts />
       <MobileCartBar />
       <BackToTop />
+      <LegalLayer />
     </>
   );
 }

@@ -1,3 +1,5 @@
+import {shopRequest} from "../shop";
+import {openLegal,seller} from "../legal";
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
@@ -97,10 +99,18 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
     phone: "",
     address: "",
     time: "asap",
-    payment: "card",
+    payment: "cash",
     comment: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [consent,setConsent]=useState(false),[offer,setOffer]=useState(false);
+  const [requestId,setRequestId]=useState(()=>crypto.randomUUID());
+  const [quote,setQuote]=useState<{key:string,total:number,discount:number,subtotal:number,deliveryFee:number}|null>(null);
+  const [quoteError,setQuoteError]=useState('');
+  const quoteKey=JSON.stringify({items:cart,promo:promoCode||'',method});
+  useEffect(()=>{if(!cartOpen||!cart.length)return;let active=true;setQuoteError('');
+    shopRequest<{total:number,discount:number,subtotal:number,deliveryFee:number}>('quote',JSON.parse(quoteKey)).then(r=>{if(active)setQuote({...r,key:quoteKey});}).catch(e=>{if(active){setQuote(null);setQuoteError(e.message);}});return()=>{active=false;};
+  },[quoteKey,cartOpen,cart.length]);
   const [submitting, setSubmitting] = useState(false);
 
   useBodyLock(cartOpen);
@@ -117,16 +127,16 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
 
   const remaining = Math.max(0, DELIVERY_FROM - subtotal);
   const progress = Math.min(100, Math.round((subtotal / DELIVERY_FROM) * 100));
-  const orderTotal = method === "pickup" ? Math.max(0, subtotal - discount) : total;
+  const orderTotal = quote?.key===quoteKey ? quote.total : method === "pickup" ? Math.max(0, subtotal - discount) : total;
   const suggestions = PRODUCTS.filter((p) =>
     ["wp-4235", "wp-4243", "wp-24121"].includes(p.id),
   ).slice(0, 2);
 
   if (!cartOpen) return null;
 
-  const handlePromo = () => {
+  const handlePromo = async () => {
     if (!promoInput.trim()) return;
-    const result = applyPromo(promoInput);
+    const result = await applyPromo(promoInput);
     setPromoError(result.ok ? "" : result.message);
     if (result.ok) setPromoInput("");
   };
@@ -147,25 +157,16 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
     return Object.keys(next).length === 0;
   };
 
-  const submitOrder = (event: React.FormEvent) => {
+  const submitOrder = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!validate()) return;
-    setSubmitting(true);
-    const snapshotTotal = orderTotal;
-    const snapshotItems = cartCount;
-    window.setTimeout(() => {
-      setOrder({
-        number: `МС-${Math.floor(1000 + Math.random() * 9000)}`,
-        total: snapshotTotal,
-        method,
-        eta: form.time === "asap" ? "45–60 минут" : form.time,
-        items: snapshotItems,
-      });
-      setSubmitting(false);
-      setStage("success");
-      clearCart();
-      notify("Заказ принят — мы уже готовим!", "success");
-    }, 1100);
+    if (!validate()||!consent||!offer||!quote||quote.key!==quoteKey||quoteError) return;
+    setSubmitting(true);setErrors({});
+    try {
+      const result=await shopRequest<{number:string,total:number,formUrl?:string}>('create',{items:cart,method,promo:promoCode||'',...form,consent,offer,requestId,expectedTotal:quote.total});
+      if(result.formUrl){window.location.assign(result.formUrl);return;}
+      setOrder({number:result.number,total:result.total,method,eta:form.time==='asap'?'45–60 минут':form.time,items:cartCount});
+      setStage('success');clearCart();setConsent(false);setOffer(false);setRequestId(crypto.randomUUID());notify('Заказ сохранён. Ожидайте подтверждения продавца.');
+    }catch(e){setErrors({submit:(e as Error).message});}finally{setSubmitting(false);}
   };
 
   const setField = (field: keyof typeof form, value: string) => {
@@ -311,7 +312,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                           />
                         </div>
                         <div className="mt-1.5 flex justify-between font-mono text-[8.5px] text-muted">
-                          <span>{formatPrice(subtotal)}</span>
+                          <span>{formatPrice(quote?.key===quoteKey ? quote.subtotal : subtotal)}</span>
                           <span>от {formatPrice(freeFrom)}</span>
                         </div>
                       </div>
@@ -432,18 +433,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                           <p className="mt-1.5 text-[10.5px] text-tomato">{promoError}</p>
                         ) : (
                           <p className="mt-1.5 text-[10px] text-muted">
-                            Попробуйте{" "}
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setPromoInput("MEGA20");
-                                setPromoError("");
-                              }}
-                              className="font-mono text-tomato underline underline-offset-2"
-                            >
-                              MEGA20
-                            </button>{" "}
-                            — −20% на первый заказ
+                            Действующие коды и условия — в разделе «Специальные предложения».
                           </p>
                         )}
                       </div>
@@ -454,12 +444,12 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                   <div className="mt-5 space-y-2 border-t border-ink/10 pt-4 text-[12.5px]">
                     <div className="flex justify-between text-muted">
                       <span>Товары ({cartCount})</span>
-                      <span className="text-ink">{formatPrice(subtotal)}</span>
+                      <span className="text-ink">{formatPrice(quote?.key===quoteKey ? quote.subtotal : subtotal)}</span>
                     </div>
-                    {discount > 0 && (
+                    {(quote?.key===quoteKey ? quote.discount : discount) > 0 && (
                       <div className="flex justify-between text-sage">
                         <span>Скидка по промокоду</span>
-                        <span>−{formatPrice(discount)}</span>
+                        <span>−{formatPrice(quote?.key===quoteKey ? quote.discount : discount)}</span>
                       </div>
                     )}
                     <div className="flex justify-between text-muted">
@@ -647,7 +637,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                   <span className="label">Оплата</span>
                   <div className="grid grid-cols-2 gap-2">
                     {[
-                      { key: "card", label: "Картой онлайн", icon: CreditCard, hint: "ссылка в SMS" },
+                      { key: "card", label: "Онлайн: карта / СБП", icon: CreditCard, hint: "на странице Альфа-Банка" },
                       { key: "cash", label: "При получении", icon: ShoppingBag, hint: "картой или наличными" },
                     ].map((option) => (
                       <button
@@ -689,12 +679,12 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
               <div className="mt-5 rounded-2xl border border-ink/8 bg-cream p-4">
                 <div className="flex justify-between text-[12px] text-muted">
                   <span>Товары ({cartCount})</span>
-                  <span className="text-ink">{formatPrice(subtotal)}</span>
+                  <span className="text-ink">{formatPrice(quote?.key===quoteKey ? quote.subtotal : subtotal)}</span>
                 </div>
-                {discount > 0 && (
+                {(quote?.key===quoteKey ? quote.discount : discount) > 0 && (
                   <div className="mt-1.5 flex justify-between text-[12px] text-sage">
                     <span>Скидка {promoCode}</span>
-                    <span>−{formatPrice(discount)}</span>
+                    <span>−{formatPrice(quote?.key===quoteKey ? quote.discount : discount)}</span>
                   </div>
                 )}
                 <div className="mt-1.5 flex justify-between text-[12px] text-muted">
@@ -715,7 +705,13 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
             </div>
 
             <div className="shrink-0 border-t border-ink/10 bg-paper px-5 py-4 sm:px-6">
-              <button type="submit" data-testid="submit-order" disabled={submitting} className="btn btn-tomato w-full py-4">
+              <div className="mb-4 space-y-3 text-sm">
+                <label className="flex items-start gap-3"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-1 h-5 w-5 shrink-0"/><span>Я даю <button type="button" className="underline" onClick={()=>openLegal('consent')}>отдельное согласие на обработку персональных данных</button> и ознакомлен(а) с <button type="button" className="underline" onClick={()=>openLegal('privacy')}>Политикой конфиденциальности</button>.</span></label>
+                <label className="flex items-start gap-3"><input type="checkbox" checked={offer} onChange={e=>setOffer(e.target.checked)} className="mt-1 h-5 w-5 shrink-0"/><span>Я принимаю условия <button type="button" className="underline" onClick={()=>openLegal('offer')}>Публичной оферты</button>.</span></label>
+                {(!quote||quote.key!==quoteKey)&&!quoteError&&<p role="status">Проверяем стоимость на сервере…</p>}
+                {(quoteError||errors.submit)&&<p role="alert" className="text-tomato">{quoteError||errors.submit}</p>}
+              </div>
+              <button type="submit" data-testid="submit-order" disabled={submitting || !consent || !offer || !quote || quote.key!==quoteKey || !!quoteError || !seller.name} className="btn btn-tomato w-full py-4">
                 {submitting ? (
                   <>
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -729,8 +725,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                 )}
               </button>
               <p className="mt-2 text-center text-[9.5px] leading-relaxed text-muted">
-                Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.
-                Демоверсия: оплата и доставка не подключены.
+                Онлайн-платёж подтверждается только после проверки у банка. СБП доступна при подключении продавцом.
               </p>
             </div>
           </form>
@@ -746,14 +741,14 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
               </div>
               <p className="mono-label mt-5 text-tomato">Спасибо за заказ</p>
               <h3 className="text-burgundy mt-2 font-display text-[36px] leading-[0.9] font-extrabold uppercase">
-                Уже готовим
+                Заказ получен
                 <br />
                 <span className="serif-accent text-tomato">ваш вечер.</span>
               </h3>
               <p className="mt-3 max-w-[300px] text-[13px] leading-relaxed text-muted">
                 {order.method === "delivery"
-                  ? "Мы позвоним для подтверждения и отправим курьера. Оплата — удобным способом при получении или по ссылке."
-                  : "Заказ будет готов через 25–30 минут. Заберите его по адресу ул. Водопроводная, 4."}
+                  ? "Заказ сохранён. Ожидайте звонка продавца для подтверждения. Оплата при получении."
+                  : "Заказ сохранён. Дождитесь подтверждения времени готовности и адреса самовывоза."}
               </p>
             </div>
 
@@ -780,7 +775,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                 <div className="flex justify-between">
                   <span className="text-muted">Статус</span>
                   <span className="flex items-center gap-1.5 text-sage">
-                    <LiveDot /> Готовим
+                    <LiveDot /> Ожидает подтверждения
                   </span>
                 </div>
               </div>

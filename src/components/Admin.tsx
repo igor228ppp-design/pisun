@@ -1,3 +1,4 @@
+import {AdminBusiness} from "./AdminBusiness";
 import { useEffect, useState, type FormEvent } from 'react';
 import { CATEGORIES, PRODUCTS, getSizes, type Product } from '../data';
 import { api } from '../admin';
@@ -72,6 +73,7 @@ export function Admin() {
         <div className="admin-intro"><div><h2>Цены и блюда</h2><p>1. Найдите блюдо → 2. Измените данные → 3. Нажмите «Сохранить».</p></div><button className="admin-secondary" disabled={busy} onClick={async()=>{if(dirty&&!confirm('Выйти без сохранения изменений?'))return;try{await api('/api/logout',{});setAuthenticated(false);setSelected(null);setDraft(null);}catch(e){setError((e as Error).message);}}}>Выйти из кабинета</button></div>
         {message && <p role="status" className="admin-success">✓ {message}</p>}
         {error && <p role="alert" className="admin-error">{error}</p>}
+        {!draft && <AdminBusiness/>}
         {draft ? <form onSubmit={save} className="admin-card admin-editor">
           <button type="button" className="admin-secondary" onClick={()=>choose(null)}>← К списку блюд</button>
           <h2>{selected?.name}</h2>

@@ -3,15 +3,14 @@ import { Minus, Plus, Star } from "lucide-react";
 import { cn } from "../utils/cn";
 
 /* ---------------- hooks ---------------- */
+let bodyLocks=0;
+let previousOverflow='';
 export function useBodyLock(locked: boolean) {
   useEffect(() => {
-    if (!locked) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [locked]);
+    if(!locked)return;
+    if(bodyLocks++===0){previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';}
+    return()=>{bodyLocks=Math.max(0,bodyLocks-1);if(bodyLocks===0)document.body.style.overflow=previousOverflow;};
+  },[locked]);
 }
 
 export function useEscape(active: boolean, callback: () => void) {

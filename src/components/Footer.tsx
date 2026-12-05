@@ -1,3 +1,4 @@
+import {SellerDetails} from "./Legal";
 import { useState } from "react";
 import {
   ArrowUp,
@@ -201,12 +202,13 @@ export function Footer({ onGoMenu }: { onGoMenu: (category: CategoryId | "all") 
           </div>
         </div>
 
+        <SellerDetails />
         <div className="mt-8 flex flex-col gap-3 border-t border-cream/10 pt-5 text-[10px] text-cream/35 md:flex-row md:items-center md:justify-between">
           <a href="?admin" className="text-cream underline underline-offset-4" style={{fontSize:14}}>Вход администратора</a>
           <p>© 2013–2026 «Мега Суши 73» · Ульяновск. Все права защищены.</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="font-mono text-[8px] tracking-[0.1em] uppercase">
-              Демоверсия · не является публичной офертой
+              Условия заказа — в публичной оферте
             </span>
             <span className="flex items-center gap-1.5">
               {["МИР", "Visa", "Mastercard", "СБП"].map((method) => (

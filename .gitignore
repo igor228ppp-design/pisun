@@ -7,3 +7,7 @@ public/images/uploads/*
 !public/images/uploads/.htaccess
 public/.menu.lock
 public/.menu-*
+.mega73-private-*/
+settings.json
+orders.json
+promocodes.json

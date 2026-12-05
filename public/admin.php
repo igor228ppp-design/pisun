@@ -1,6 +1,6 @@
 <?php
-// PHP 7.4+. Replace with password_hash('your-new-password', PASSWORD_DEFAULT).
-const ADMIN_PASSWORD_HASH = '$2y$12$K/pqcP6J7oZrcQpq/ovYaeflnWDy3Gh48Bk6WVrXrv6sl5AiGimf2';
+const SHOP_ENTRY=true;require __DIR__.'/shop-lib.php';
+// PHP 7.4+. Change the initial password in the integration settings before taking real orders.
 const MENU_FILE = __DIR__ . '/menu.json';
 const UPLOAD_DIR = __DIR__ . '/images/uploads/';
 ini_set('display_errors', '0');
@@ -20,10 +20,15 @@ function menu_read() {
 function money($value) { return is_int($value) && $value >= 1 && $value <= 1000000; }
 try {
     $action = $_GET['action'] ?? 'session';
-    $authenticated = !empty($_SESSION['admin_until']) && $_SESSION['admin_until'] > time();
+    $credential=shop_password_hash();
+    $authenticated = !empty($_SESSION['admin_until']) && $_SESSION['admin_until'] > time() && hash_equals(hash('sha256',$credential),$_SESSION['credential']??'');
     if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
     if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         if ($action === 'session') reply(200, ['authenticated'=>$authenticated, 'csrf'=>$_SESSION['csrf']]);
+        if ($authenticated && $action === 'settings') { $settings=shop_settings();$settings['ALFA_PASSWORD_SET']=!empty($settings['ALFA_PASSWORD']);$settings['TG_BOT_TOKEN_SET']=!empty($settings['TG_BOT_TOKEN']);unset($settings['ALFA_PASSWORD'],$settings['TG_BOT_TOKEN'],$settings['ADMIN_PASSWORD_HASH']);reply(200,$settings); }
+        if ($authenticated && $action === 'promocodes') reply(200,locked_data('promocodes',function(&$v){return (object)$v;}));
+        if ($authenticated && $action === 'orders') reply(200,locked_data('orders',function(&$v){$rows=array_reverse(array_values($v));foreach($rows as &$r)unset($r['owner'],$r['requestId'],$r['returnToken'],$r['formUrl']);return $rows;}));
+        if ($action !== 'session' && !$authenticated) reply(401,['error'=>'Войдите в кабинет']);
         reply(405, ['error'=>'Требуется POST-запрос']);
     }
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['error'=>'Метод не поддерживается']);
@@ -42,16 +47,51 @@ try {
         $attempt = json_decode(stream_get_contents($limit), true);
         if (!is_array($attempt) || ($attempt['until'] ?? 0) < time()) $attempt = ['count'=>0, 'until'=>time()+900];
         if ($attempt['count'] >= 10) { fclose($limit); reply(429, ['error'=>'Слишком много попыток. Подождите 15 минут.']); }
-        $ok = is_string($body['password'] ?? null) && strlen($body['password']) <= 512 && password_verify($body['password'], ADMIN_PASSWORD_HASH);
+        $ok = is_string($body['password'] ?? null) && strlen($body['password']) <= 512 && password_verify($body['password'], $credential);
         $attempt['count'] = $ok ? 0 : $attempt['count']+1;
         rewind($limit); ftruncate($limit, 0); fwrite($limit, json_encode($attempt)); fflush($limit); fclose($limit);
         if (!$ok) reply(401, ['error'=>'Неверный пароль. Попробуйте ещё раз.']);
         session_regenerate_id(true);
         $_SESSION['admin_until'] = time()+28800;
+        $_SESSION['credential']=hash('sha256',$credential);
         reply(200, ['ok'=>true]);
     }
     if (!$authenticated) reply(401, ['error'=>'Войдите в кабинет заново.']);
     if ($action === 'logout') { $_SESSION = []; session_destroy(); reply(200, ['ok'=>true]); }
+    if ($action === 'password') {
+        $current=$body['currentPassword']??'';$next=$body['newPassword']??'';
+        if(!is_string($current)||!is_string($next)||strlen($current)>512||!password_verify($current,$credential)||strlen($next)<12||strlen($next)>72||$next==='OSCqQUHGTFyI3cNM')reply(400,['error'=>'Проверьте текущий пароль. Новый: 12–72 байта, не демонстрационный пароль.']);
+        $hash=password_hash($next,PASSWORD_DEFAULT);locked_data('settings',function(&$s)use($hash){$s['ADMIN_PASSWORD_HASH']=$hash;});session_regenerate_id(true);$_SESSION['credential']=hash('sha256',$hash);reply(200,['ok'=>true]);
+    }
+    if ($action === 'settings') {
+        $fields=['ALFA_USER','ALFA_PASSWORD','TG_BOT_TOKEN','TG_CHAT_ID'];
+        foreach($fields as $key)if(isset($body[$key])&&(!is_string($body[$key])||strlen($body[$key])>512))reply(400,['error'=>'Некорректные настройки']);
+        if(!empty($body['TG_BOT_TOKEN'])&&!preg_match('/^\d+:[A-Za-z0-9_-]+$/D',$body['TG_BOT_TOKEN']))reply(400,['error'=>'Некорректный токен Telegram']);
+        if(!empty($body['TG_CHAT_ID'])&&!preg_match('/^-?\d+$/D',$body['TG_CHAT_ID']))reply(400,['error'=>'Укажите числовой TG_CHAT_ID']);
+        locked_data('settings',function(&$s)use($body,$fields){foreach($fields as $key)if(isset($body[$key])&&($body[$key]!==''||!in_array($key,['ALFA_PASSWORD','TG_BOT_TOKEN'],true)))$s[$key]=trim($body[$key]);if(!empty($body['clearSecrets'])){unset($s['ALFA_PASSWORD'],$s['TG_BOT_TOKEN']);}$s['ALFA_TEST_MODE']=($body['ALFA_TEST_MODE']??true)===true;});
+        reply(200,['ok'=>true]);
+    }
+    if ($action === 'promocodes') {
+        $code=strtoupper(trim((string)($body['code']??'')));
+        if(!preg_match('/^[A-Z0-9_-]{2,32}$/D',$code))reply(400,['error'=>'Код: 2–32 латинские буквы, цифры, дефис или подчёркивание']);
+        if(empty($body['delete'])&&(!in_array($body['type']??'',['percent','fixed'],true)||!is_int($body['value']??null)||$body['value']<1||$body['value']>1000000||(($body['type']??'')==='percent'&&$body['value']>100)||!is_int($body['minOrder']??null)||$body['minOrder']<0||$body['minOrder']>1000000))reply(400,['error'=>'Проверьте скидку и минимальную сумму']);
+        locked_data('promocodes',function(&$v)use($body,$code){if(!empty($body['delete']))unset($v[$code]);else $v[$code]=['type'=>$body['type'],'value'=>$body['value'],'minOrder'=>$body['minOrder'],'active'=>($body['active']??false)===true];});reply(200,['ok'=>true]);
+    }
+    if ($action === 'anonymize') { $number=(string)($body['number']??'');locked_data('orders',function(&$all)use($number){if(!isset($all[$number]))throw new Exception('Unknown order');foreach(['name','phone','address','comment'] as $key)$all[$number][$key]='';$all[$number]['anonymizedAt']=gmdate('c');});reply(200,['ok'=>true]); }
+    if ($action === 'checkpayment') { $paid=verify_payment((string)($body['number']??''));reply(200,['ok'=>true,'paid'=>$paid]); }
+    if ($action === 'seller') {
+        $fields=['name','inn','ogrn','address','phone','email','siteUrl','hours','deliveryArea','deliveryTime','retentionDays'];$seller=[];
+        foreach($fields as $key){$v=trim((string)($body[$key]??''));if(strlen($v)>1500)reply(400,['error'=>'Слишком длинное поле']);$seller[$key]=$v;}
+        if($seller['retentionDays']!==''&&(!ctype_digit($seller['retentionDays'])||(int)$seller['retentionDays']<1||(int)$seller['retentionDays']>3650))reply(400,['error'=>'Срок хранения: от 1 до 3650 дней. Выберите обоснованный срок.']);
+        if($seller['email']!==''&&!filter_var($seller['email'],FILTER_VALIDATE_EMAIL))reply(400,['error'=>'Проверьте email']);
+        if($seller['siteUrl']!==''&&(!filter_var($seller['siteUrl'],FILTER_VALIDATE_URL)||parse_url($seller['siteUrl'],PHP_URL_SCHEME)!=='https'||parse_url($seller['siteUrl'],PHP_URL_QUERY)||parse_url($seller['siteUrl'],PHP_URL_FRAGMENT)||parse_url($seller['siteUrl'],PHP_URL_USER)))reply(400,['error'=>'Укажите HTTPS-адрес сайта без параметров']);
+        if($seller['inn']!==''&&!preg_match('/^(\d{10}|\d{12})$/D',$seller['inn']))reply(400,['error'=>'ИНН: 10 или 12 цифр']);
+        if($seller['ogrn']!==''&&!preg_match('/^(\d{13}|\d{15})$/D',$seller['ogrn']))reply(400,['error'=>'ОГРН/ОГРНИП: 13 или 15 цифр']);
+        $lock=fopen(__DIR__.'/.menu.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new Exception('Menu locked');$menu=menu_read();$found=false;
+        foreach($menu as &$record)if(($record['id']??'')==='__site'){$record['seller']=$seller;$found=true;}unset($record);
+        if(!$found)$menu[]=['id'=>'__site','seller'=>$seller];
+        $temp=tempnam(__DIR__,'.menu-');$json=json_encode($menu,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR);if(!$temp||file_put_contents($temp,$json)===false||!chmod($temp,0644)||!rename($temp,MENU_FILE))throw new Exception('Menu write failed');flock($lock,LOCK_UN);fclose($lock);reply(200,['ok'=>true]);
+    }
     if ($action === 'upload') {
         $file = $_FILES['photo'] ?? null;
         if (!$file || $file['error'] !== UPLOAD_ERR_OK || $file['size'] > 5*1024*1024 || !is_uploaded_file($file['tmp_name'])) reply(400, ['error'=>'Выберите фото до 5 МБ. Проверьте ограничения загрузки хостинга.']);
@@ -71,7 +111,7 @@ try {
         if (!$lock || !flock($lock, LOCK_EX)) reply(500, ['error'=>'Не удалось заблокировать меню для записи. Проверьте права папки.']);
         $menu = menu_read(); $index = null;
         foreach ($menu as $i=>$p) if ($p['id'] === ($body['id'] ?? null)) { $index=$i; break; }
-        if ($index === null) reply(400, ['error'=>'Блюдо не найдено']);
+        if ($index === null || ($body['id']??'')==='__site') reply(400, ['error'=>'Блюдо не найдено']);
         $p = $menu[$index];
         if (!is_string($body['name'] ?? null) || !trim($body['name']) || strlen($body['name']) > 720 || !is_string($body['desc'] ?? null) || strlen($body['desc']) > 12000 || !money($body['price'] ?? null)) reply(400, ['error'=>'Проверьте название, описание и цену от 1 до 1 000 000 ₽.']);
         $options = $body['options'] ?? []; $oldOptions = $p['options'] ?? [];
@@ -93,4 +133,4 @@ try {
         reply(200, ['ok'=>true]);
     }
     reply(404, ['error'=>'Действие не найдено']);
-} catch (Throwable $e) { error_log((string)$e); reply(500, ['error'=>'Ошибка сервера. Обратитесь к владельцу сайта.']); }
+} catch (Throwable $e) { error_log('Admin operation failed: '.get_class($e)); reply(500, ['error'=>preg_match('/[А-Яа-яЁё]/u',$e->getMessage())?$e->getMessage():'Ошибка сервера. Проверьте права и свободное место.']); }
