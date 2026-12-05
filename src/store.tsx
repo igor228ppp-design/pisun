@@ -1,3 +1,5 @@
+import {loadCatalog} from './admin';
+import {useCatalogVersion} from './catalog-state';
 import {shopRequest} from "./shop";
 import {
   createContext,
@@ -10,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  PRODUCTS, getSizes,
   DELIVERY_FROM,
   DELIVERY_PRICE,
   PROMOS,
@@ -31,7 +34,11 @@ interface AddOptions {
   silent?: boolean;
 }
 
+export interface CartChange {name:string;before:number;after:number;removed:boolean}
 interface StoreValue {
+  refreshCatalog:()=>Promise<void>;
+  catalogChanges:CartChange[];
+  dismissCatalogChanges:()=>void;
   cart: CartItem[];
   cartCount: number;
   subtotal: number;
@@ -79,10 +86,13 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const catalogVersion=useCatalogVersion();
+  const [catalogChanges,setCatalogChanges]=useState<CartChange[]>([]);
   const [cart, setCart] = useState<CartItem[]>(() => {
     const saved = readStorage<CartItem[]>(CART_KEY, []);
     return Array.isArray(saved) ? saved.filter((item) => item && item.key && item.qty > 0) : [];
   });
+  const cartRef=useRef(cart);cartRef.current=cart;
   const [favorites, setFavorites] = useState<string[]>(() => {
     const saved = readStorage<string[]>(FAV_KEY, []);
     return Array.isArray(saved) ? saved : [];
@@ -126,7 +136,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const addItem = useCallback(
     (product: Product, options: AddOptions = {}) => {
-      const price = options.price ?? product.price;
+      const current=PRODUCTS.find(p=>p.id===product.id);if(!current||current.available===false){notify('Блюдо временно недоступно','error');return;}
+      const price = options.price ?? current.price;
       const size = options.size;
       const qty = Math.max(1, options.qty ?? 1);
       const key = size ? `${product.id}__${size}` : product.id;
@@ -174,7 +185,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const subtotal = useMemo(
     () => cart.reduce((sum, item) => sum + item.price * item.qty, 0),
-    [cart],
+    [cart,catalogVersion],
   );
   const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.qty, 0), [cart]);
   const promoInfo = promoCode ? remotePromo : null;
@@ -185,7 +196,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       promoInfo.type === "percent" ? (subtotal * promoInfo.value) / 100 : promoInfo.value;
     const capped = promoInfo.maxDiscount ? Math.min(raw, promoInfo.maxDiscount) : raw;
     return Math.min(Math.round(capped), subtotal);
-  }, [promoInfo, promoApplies, subtotal]);
+  }, [promoInfo, promoApplies, subtotal,catalogVersion]);
 
   const deliveryFee =
     cart.length === 0 || subtotal >= DELIVERY_FROM ? 0 : DELIVERY_PRICE;
@@ -230,7 +241,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const closeProduct = useCallback(() => setActiveProduct(null), []);
 
+  const refreshCatalog=useCallback(async()=>{
+    await loadCatalog();
+    const changes:CartChange[]=[];
+    const next=cartRef.current.map(item=>{
+      const p=PRODUCTS.find(p=>p.id===item.id);const sizes=p?getSizes(p):[];
+      const option=sizes.find(s=>s.label===item.size);
+      const unavailable=!p||p.available===false||(sizes.length>0&&!option)||(!sizes.length&&!!item.size);
+      const price=p?(option?.price??p.price):item.price;
+      if(price!==item.price||unavailable!==!!item.unavailable)changes.push({name:p?.name||item.name,before:item.price,after:price,removed:unavailable});
+      return {...item,name:p?.name||item.name,image:p?.image||item.image,price,unavailable};
+    });
+    setCart(next);setCatalogChanges(changes);
+    setActiveProduct(previous=>previous?PRODUCTS.find(p=>p.id===previous.id)||null:null);
+    if(promoCode){try{const r=await shopRequest<{promoDetails:(typeof PROMOS)[string]}>('quote',{items:next,promo:promoCode,method:'delivery'});setRemotePromo({...r.promoDetails,code:promoCode,title:`Скидка по коду ${promoCode}`,note:''});}catch{setPromoCode(null);setRemotePromo(null);notify('Промокод нужно применить заново после обновления меню','info');}}
+  },[promoCode,notify]);
   const value: StoreValue = {
+    refreshCatalog,catalogChanges,dismissCatalogChanges:()=>setCatalogChanges([]),
     cart,
     cartCount,
     subtotal,

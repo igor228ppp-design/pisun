@@ -1,3 +1,4 @@
+import {useCatalogVersion} from '../catalog-state';
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -48,6 +49,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   const handleAdd = (event: React.MouseEvent) => {
     event.stopPropagation();
+    if(product.available===false)return;
     if (product.pizza || product.options?.length) {
       openProduct(product);
       return;
@@ -142,12 +144,13 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
           <button
             type="button"
+            disabled={product.available===false}
             onClick={handleAdd}
             aria-label={`Добавить ${product.name} в корзину`}
             className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-ink px-2.5 text-cream transition-all duration-200 hover:bg-tomato active:scale-95 sm:h-10 sm:px-3.5"
           >
             <Plus className="h-4 w-4" />
-            <span className="hidden text-[11.5px] font-medium sm:inline">В корзину</span>
+            <span className="text-[12px] font-medium">{product.available===false?"Нет в наличии":"В корзину"}</span>
           </button>
         </div>
       </div>
@@ -163,6 +166,7 @@ export function MenuSection({
   setCategory: (category: CategoryId | "all") => void;
 }) {
   const { favorites } = useStore();
+  const catalogVersion=useCatalogVersion();
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<TagFilter>("all");
   const [onlyFavorites, setOnlyFavorites] = useState(false);
@@ -198,7 +202,7 @@ export function MenuSection({
       }
       return true;
     });
-  }, [category, tag, query, onlyFavorites, favorites]);
+  }, [category, tag, query, onlyFavorites, favorites,catalogVersion]);
 
   const shown = filtered.slice(0, visible);
   const isFiltered = category !== "all" || tag !== "all" || query.trim() !== "" || onlyFavorites;

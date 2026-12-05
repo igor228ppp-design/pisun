@@ -1,3 +1,5 @@
+import {useShopStatus} from '../catalog-state';
+import {WORK_HOURS as SHOP_HOURS} from '../data';
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -14,13 +16,13 @@ import { ADDRESS, PHONE, PHONE_RAW } from "../data";
 import { useStore } from "../store";
 import { LiveDot, Reveal, SectionHead } from "./ui";
 
-const MAP_LINK = "https://yandex.ru/maps/?text=Ульяновск%2C%20Водопроводная%204";
+
 
 export function Contacts() {
   const { notify } = useStore();
   const [copied, setCopied] = useState(false);
-  const hour = new Date().getHours();
-  const isOpen = hour >= 10 && hour < 23;
+  const isOpen=useShopStatus().accepting;
+  const MAP_LINK=`https://yandex.ru/maps/?text=${encodeURIComponent(ADDRESS)}`;
 
   const copyAddress = async () => {
     try {
@@ -47,15 +49,15 @@ export function Contacts() {
                 <span className="serif-accent text-tomato">на огонёк.</span>
               </>
             }
-            subtitle="Мы в центре Ульяновска, на Водопроводной. Можно забежать за самовывозом, а можно просто позвонить — поможем собрать заказ."
+            subtitle={`Самовывоз: ${ADDRESS}. Позвоните — поможем собрать заказ.`}
             action={
               <div className="flex items-center gap-2.5 rounded-full border border-ink/12 bg-paper px-4 py-2.5">
                 {isOpen ? <LiveDot /> : <span className="h-2 w-2 rounded-full bg-tomato" />}
                 <span className="text-[12px] font-medium">
-                  {isOpen ? "Сейчас открыто" : "Сейчас закрыто"}
+                  {isOpen ? "Принимаем заказы" : "Приём заказов закрыт"}
                 </span>
                 <span className="font-mono text-[9px] text-muted">
-                  {isOpen ? "до 23:00" : "с 10:00"}
+                  {isOpen ? "до 22:50" : "с 10:00"}
                 </span>
               </div>
             }
@@ -100,7 +102,7 @@ export function Contacts() {
                   </span>
                   <div>
                     <p className="mono-label text-muted">Часы работы</p>
-                    <p className="mt-1 text-[13px] font-medium">Ежедневно · 10:00–23:00</p>
+                    <p className="mt-1 text-[13px] font-medium">{SHOP_HOURS}</p>
                     <p className="mt-0.5 text-[10.5px] text-muted">
                       Приём заказов до 22:45
                     </p>
@@ -113,7 +115,7 @@ export function Contacts() {
                   </span>
                   <div>
                     <p className="mono-label text-muted">Самовывоз</p>
-                    <p className="mt-1 text-[13px] font-medium">Готовим за 25–30 минут</p>
+                    <p className="mt-1 text-[13px] font-medium">Время готовности подтвердим</p>
                     <p className="mt-0.5 text-[10.5px] text-muted">Бесплатно, без предоплаты</p>
                   </div>
                 </div>
@@ -286,7 +288,7 @@ export function Contacts() {
                     Мега Суши 73
                   </p>
                   <p className="mt-1 font-mono text-[7.5px] tracking-wide text-muted uppercase">
-                    Водопроводная, 4
+                    {ADDRESS}
                   </p>
                 </div>
               </div>

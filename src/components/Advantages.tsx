@@ -1,3 +1,5 @@
+import {seller} from '../legal';
+import {DELIVERY_FROM as DELIVERY_THRESHOLD} from '../data';
 import { HeartHandshake, Leaf, Truck, Wallet } from "lucide-react";
 import { Reveal } from "./ui";
 
@@ -18,7 +20,7 @@ const ITEMS = [
   },
   {
     icon: Wallet,
-    title: "От 700 ₽ — 0 ₽",
+    title: "Бесплатная доставка",
     text: "Доставка по городу бесплатна от этой суммы. Самовывоз — всегда бесплатно.",
     bg: "#f3e2b4",
     color: "#7c5a16",
@@ -48,7 +50,7 @@ export function Advantages() {
                 </span>
                 <div>
                   <div className="flex items-baseline gap-2">
-                    <h3 className="text-ink font-display text-[20px] leading-none font-bold uppercase">{item.title}</h3>
+                    <h3 className="text-ink font-display text-[20px] leading-none font-bold uppercase">{i===2?`От ${DELIVERY_THRESHOLD} ₽ — 0 ₽`:i===1?seller.deliveryTime:item.title}</h3>
                     <span className="font-mono text-[9px] text-muted">0{i + 1}</span>
                   </div>
                   <p className="mt-2.5 max-w-[230px] text-[12.5px] leading-relaxed text-muted">

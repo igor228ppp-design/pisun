@@ -1,3 +1,5 @@
+import {MenuUpdates} from './components/MenuUpdates';
+import {useCatalogVersion} from './catalog-state';
 import {LegalLayer} from "./components/Legal";
 import { Admin } from "./components/Admin";
 import { useCallback, useState } from "react";
@@ -20,6 +22,7 @@ import { StoreProvider } from "./store";
 import type { CategoryId } from "./data";
 
 function AppContent() {
+  useCatalogVersion();
   const [category, setCategory] = useState<CategoryId | "all">("all");
 
   const scrollToMenu = useCallback(() => {
@@ -49,6 +52,7 @@ function AppContent() {
     <>
       <div className="grain-overlay" aria-hidden="true" />
       <Header onNavigateCategory={goMenu} onSearch={handleSearch} />
+      <MenuUpdates/>
       <main>
         <Hero onNavigateMenu={goMenu} />
         <Advantages />

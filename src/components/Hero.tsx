@@ -1,3 +1,5 @@
+import {seller} from '../legal';
+import {DELIVERY_FROM as DELIVERY_THRESHOLD} from '../data';
 import {
   ArrowDown,
   ArrowUpRight,
@@ -85,7 +87,7 @@ export function Hero({
 
               <p className="mt-6 max-w-[430px] text-[15px] leading-relaxed text-muted sm:text-[16.5px]">
                 Свежие роллы, большие сеты и пицца из печи. Готовим после вашего заказа и привозим
-                по Ульяновску за 45–60 минут.
+                по Ульяновску. Срок доставки: {seller.deliveryTime}.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -126,7 +128,7 @@ export function Hero({
                 <span className="hidden h-8 w-px bg-ink/10 sm:block" />
                 <div className="leading-tight">
                   <p className="flex items-center gap-1.5 text-[12.5px] font-medium">
-                    <Truck className="h-3.5 w-3.5 text-sage" /> Бесплатно от 700 ₽
+                    <Truck className="h-3.5 w-3.5 text-sage" /> Бесплатно от {DELIVERY_THRESHOLD} ₽
                   </p>
                   <p className="mt-0.5 text-[10.5px] text-muted">по всему Ульяновску</p>
                 </div>
@@ -199,7 +201,7 @@ export function Hero({
                   <Clock3 className="h-4 w-4" />
                 </span>
                 <span className="leading-tight">
-                  <span className="block text-[12.5px] font-semibold">45–60 минут</span>
+                  <span className="block text-[12.5px] font-semibold">{seller.deliveryTime}</span>
                   <span className="block text-[10px] text-muted">и ваш вечер готов</span>
                 </span>
               </div>
@@ -219,7 +221,7 @@ export function Hero({
                 <ShieldCheck className="h-3.5 w-3.5 text-sage" /> Только свежие продукты
               </span>
               <span className="mono-label flex items-center gap-2 text-muted">
-                <Truck className="h-3.5 w-3.5 text-sage" /> Доставка от 700 ₽ бесплатно
+                <Truck className="h-3.5 w-3.5 text-sage" /> Доставка от {DELIVERY_THRESHOLD} ₽ бесплатно
               </span>
             </div>
             <span className="mono-label hidden items-center gap-2 text-muted sm:flex">

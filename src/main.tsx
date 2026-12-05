@@ -14,7 +14,12 @@ class ErrorBoundary extends Component<{children: ReactNode}, {failed: boolean}> 
 }
 async function start() {
   try { await loadCatalog(); }
-  catch(error) { console.error('Не удалось обновить меню:',error); }
+  catch(error) {
+    console.error('Не удалось загрузить актуальное меню:',error);
+    if(new URLSearchParams(location.search).has('admin')){createRoot(document.getElementById('root')!).render(<StrictMode><ErrorBoundary><App/></ErrorBoundary></StrictMode>);return;}
+    const root=document.getElementById('root')!;root.textContent='Не удалось загрузить актуальное меню. Мы не показываем устаревшие цены. ';
+    const retry=document.createElement('button');retry.textContent='Повторить загрузку';retry.onclick=()=>{root.textContent='Загружаем меню…';void start();};root.append(retry);root.style.padding='32px';return;
+  }
   createRoot(document.getElementById('root')!).render(<StrictMode><ErrorBoundary><App /></ErrorBoundary></StrictMode>);
 }
 void start();

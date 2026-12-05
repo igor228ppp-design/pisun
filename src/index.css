@@ -572,3 +572,13 @@
 
 /* Replace only the formerly black section-title text; preserve explicit accent colours. */
 .section-title:not(.section-title-light) { color: var(--color-burgundy); }
+/* Operational messages are in normal flow: never cover the checkout button. */
+.shop-operating {padding:10px 20px;background:#f6f1e6;border-bottom:1px solid #19181422;font-size:14px;text-align:center;}
+.menu-update-notice {margin:12px auto;padding:16px 20px;max-width:1160px;border:2px solid #800020;border-radius:14px;background:#fffaf1;display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:16px;}
+.changes-notice ul {max-height:160px;overflow:auto;}
+button:disabled {cursor:not-allowed;opacity:.55;}
+@media(max-width:640px){
+ #menu [class*="text-[9"],#menu [class*="text-[10"],#menu [class*="text-[11"],#categories [class*="text-[8"],#categories [class*="text-[9"],#categories [class*="text-[10"],#categories [class*="text-[11"]{font-size:12px;}
+ [aria-label="Корзина и оформление заказа"] [class*="text-[8"],[aria-label="Корзина и оформление заказа"] [class*="text-[9"],[aria-label="Корзина и оформление заказа"] [class*="text-[10"],[aria-label="Корзина и оформление заказа"] [class*="text-[11"]{font-size:12px;}
+ .menu-update-notice{margin:10px;align-items:stretch;flex-direction:column;}
+}

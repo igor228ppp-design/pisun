@@ -46,6 +46,7 @@ export interface Product {
   desc: string;
   comp?: string;
   tags?: Tag[];
+  available?: boolean;
   pizza?: boolean;
   options?: ProductOption[];
 }
@@ -57,15 +58,16 @@ export interface CartItem {
   image: string;
   price: number;
   qty: number;
+  unavailable?: boolean;
   size?: string;
 }
 
-export const DELIVERY_FROM = 700;
-export const DELIVERY_PRICE = 149;
-export const PHONE = "+7 (951) 097-38-73";
-export const PHONE_RAW = "+79510973873";
-export const ADDRESS = "Ульяновск, ул. Водопроводная, 4";
-export const WORK_HOURS = "Ежедневно 10:00–23:00";
+export let DELIVERY_FROM = 700;
+export let DELIVERY_PRICE = 149;
+export let PHONE = "+7 (951) 097-38-73";
+export let PHONE_RAW = "+79510973873";
+export let ADDRESS = "Ульяновск, ул. Водопроводная, 4";
+export let WORK_HOURS = "Ежедневно 10:00–22:50";
 export const YANDEX_RATING = 3.9;
 export const YANDEX_RATING_LABEL = "3,9";
 
@@ -195,7 +197,7 @@ export const REVIEWS = [
 export const FAQ_ITEMS = [
   {
     q: "Как быстро вы доставляете заказ?",
-    a: "Среднее время доставки по Ульяновску — 45–60 минут. В часы высокого спроса может понадобиться чуть больше времени: мы сразу позвоним и предупредим. Заказы принимаем ежедневно с 10:00 до 23:00.",
+    a: "Среднее время доставки по Ульяновску — 45–60 минут. В часы высокого спроса может понадобиться чуть больше времени: мы сразу позвоним и предупредим. Заказы принимаем ежедневно с 10:00 до 22:50.",
   },
   {
     q: "Сколько стоит доставка?",
@@ -221,3 +223,14 @@ export const FAQ_ITEMS = [
 
 export const formatPrice = (value: number) =>
   `${Math.round(value).toLocaleString("ru-RU").replace(/\u00A0/g, " ")} ₽`;
+
+export function applySiteSettings(s: {phone:string;pickupAddress:string;deliveryFrom:string;deliveryPrice:string;deliveryTime:string}) {
+ PHONE=s.phone||"+7 (951) 097-38-73";PHONE_RAW=PHONE.replace(/[^+0-9]/g,"");
+ ADDRESS=s.pickupAddress||"Ульяновск, ул. Водопроводная, 4";WORK_HOURS="Ежедневно 10:00–22:50";
+ DELIVERY_FROM=Number(s.deliveryFrom);DELIVERY_PRICE=Number(s.deliveryPrice);
+ if(!Number.isFinite(DELIVERY_FROM))DELIVERY_FROM=700;if(!Number.isFinite(DELIVERY_PRICE))DELIVERY_PRICE=149;
+ FAQ_ITEMS[0].a=`${WORK_HOURS}. ${s.deliveryTime}; при задержке свяжемся с вами.`;
+ FAQ_ITEMS[2].a='Оплата при получении наличными или картой. Онлайн-оплата временно недоступна до согласования подключения.';
+ FAQ_ITEMS[5].a=`Позвоните ${PHONE}, чтобы заранее согласовать большой заказ, состав и время получения.`;
+ FAQ_ITEMS[1].a=`Доставка бесплатна от ${DELIVERY_FROM} ₽ товаров до скидки. Ниже — ${DELIVERY_PRICE} ₽. Самовывоз: ${ADDRESS}, бесплатно.`;
+}

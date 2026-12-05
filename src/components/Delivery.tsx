@@ -1,3 +1,5 @@
+import {seller} from '../legal';
+import {WORK_HOURS as SHOP_HOURS} from '../data';
 import {
   ArrowUpRight,
   Check,
@@ -60,7 +62,7 @@ export function Delivery({ onGoMenu }: { onGoMenu: () => void }) {
                 <span className="serif-accent text-butter">уже в пути.</span>
               </>
             }
-            subtitle="Доставляем по всему Ульяновску каждый день с 10:00 до 23:00. Или соберите заказ сами на Водопроводной, 4 — так даже быстрее."
+            subtitle={`${SHOP_HOURS}. Самовывоз: ${ADDRESS}.`}
             action={
               <a href={`tel:${PHONE_RAW}`} className="btn btn-outline-light">
                 <Phone className="h-4 w-4" />
@@ -87,7 +89,7 @@ export function Delivery({ onGoMenu }: { onGoMenu: () => void }) {
                     <h3 className="mt-4 font-display text-[23px] leading-none font-bold uppercase text-cream">
                       {step.title}
                     </h3>
-                    <p className="mt-2 text-[12px] leading-relaxed text-cream/55">{step.text}</p>
+                    <p className="mt-2 text-[12px] leading-relaxed text-cream/55">{i===2?`Аккуратно упакуем и позвоним перед выездом. ${seller.deliveryTime}`:step.text}</p>
                   </div>
                 </Reveal>
               ))}
@@ -100,7 +102,7 @@ export function Delivery({ onGoMenu }: { onGoMenu: () => void }) {
                   <div>
                     <p className="text-[12px] font-medium">Самовывоз</p>
                     <p className="mt-1 text-[11px] leading-relaxed text-cream/50">
-                      {ADDRESS}. Готовим за 25–30 минут, ожидание — в зале.
+                      {ADDRESS}. Готовность подтвердим по телефону.
                     </p>
                   </div>
                 </div>
@@ -139,10 +141,10 @@ export function Delivery({ onGoMenu }: { onGoMenu: () => void }) {
 
               <div className="mt-5 space-y-2.5 border-t border-ink/10 pt-4">
                 {[
-                  { icon: Clock3, label: "Приём заказов", value: "10:00–23:00" },
-                  { icon: Truck, label: "Среднее время", value: "45–60 минут" },
-                  { icon: PackageCheck, label: "Самовывоз", value: "за 25–30 минут" },
-                  { icon: CreditCard, label: "Оплата", value: "как вам удобно" },
+                  { icon: Clock3, label: "Приём заказов", value: "10:00–22:50" },
+                  { icon: Truck, label: "Среднее время", value: seller.deliveryTime },
+                  { icon: PackageCheck, label: "Самовывоз", value: "по подтверждению" },
+                  { icon: CreditCard, label: "Оплата", value: "при получении" },
                 ].map((row) => (
                   <div key={row.label} className="flex items-center justify-between gap-3">
                     <span className="flex items-center gap-2 text-[11.5px] text-muted">

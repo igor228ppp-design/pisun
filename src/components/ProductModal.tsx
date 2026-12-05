@@ -1,3 +1,4 @@
+import {DELIVERY_FROM as DELIVERY_THRESHOLD} from '../data';
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
@@ -67,6 +68,7 @@ export function ProductModal() {
   ).slice(0, 3);
 
   const handleAdd = () => {
+    if(product.available===false)return;
     addItem(product, { size, price: unitPrice, qty });
     closeProduct();
   };
@@ -188,14 +190,14 @@ export function ProductModal() {
               <div>
                 <p className="mono-label text-muted">Итого</p>
                 <p className="mt-1 font-display text-[34px] leading-none font-extrabold">
-                  {formatPrice(unitPrice * qty)}
+                  {product.available===false?"Нет в наличии":formatPrice(unitPrice * qty)}
                 </p>
               </div>
               <QuantityControl value={qty} onChange={(next) => setQty(Math.max(1, Math.min(20, next)))} />
             </div>
 
             <div className="mt-5 flex gap-2">
-              <button type="button" onClick={handleAdd} className="btn btn-tomato flex-1 py-4">
+              <button type="button" disabled={product.available===false} onClick={handleAdd} className="btn btn-tomato flex-1 py-4">
                 <ShoppingBag className="h-4 w-4" />
                 Добавить в корзину
               </button>
@@ -218,11 +220,11 @@ export function ProductModal() {
             <div className="mt-5 grid grid-cols-3 gap-2 border-t border-ink/10 pt-4">
               <span className="flex flex-col items-center gap-1.5 text-center">
                 <Clock3 className="h-4 w-4 text-sage" />
-                <span className="text-[10px] leading-tight text-muted">25–30 минут</span>
+                <span className="text-[10px] leading-tight text-muted">Готовим после заказа</span>
               </span>
               <span className="flex flex-col items-center gap-1.5 border-x border-ink/8 text-center">
                 <Truck className="h-4 w-4 text-sage" />
-                <span className="text-[10px] leading-tight text-muted">Доставка от 700 ₽</span>
+                <span className="text-[10px] leading-tight text-muted">Доставка от {DELIVERY_THRESHOLD} ₽</span>
               </span>
               <span className="flex flex-col items-center gap-1.5 text-center">
                 <ShieldCheck className="h-4 w-4 text-sage" />

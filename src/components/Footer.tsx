@@ -1,3 +1,4 @@
+import {WORK_HOURS as SHOP_HOURS} from '../data';
 import {SellerDetails} from "./Legal";
 import { useState } from "react";
 import {
@@ -177,7 +178,7 @@ export function Footer({ onGoMenu }: { onGoMenu: (category: CategoryId | "all") 
             <div className="mt-4 flex items-start gap-2">
               <Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cream/35" />
               <p className="text-[10.5px] leading-relaxed text-cream/45">
-                Ежедневно 10:00–23:00 · {ADDRESS}
+                {SHOP_HOURS} · {ADDRESS}
               </p>
             </div>
           </div>

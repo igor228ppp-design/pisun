@@ -1,4 +1,6 @@
-import { seller } from './legal';
+import {catalogCommitted,type OperatingState} from './catalog-state';
+import {applySiteSettings} from './data';
+import { defaultSeller, seller } from './legal';
 import { PRODUCTS } from './catalog';
 import type { Product } from './data';
 let csrf = '';
@@ -15,13 +17,18 @@ export async function api<T = {ok: boolean}>(url: string, body?: unknown, _metho
   return result;
 }
 export async function loadCatalog() {
-  const response = await fetch('./menu.json', {cache:'no-store',signal:AbortSignal.timeout(10000)});
+  const response = await fetch('./order.php?action=catalog', {cache:'no-store',signal:AbortSignal.timeout(10000)});
   if(!response.ok) throw new Error('Не удалось загрузить menu.json');
-  const records = await response.json();
+  const payload = await response.json() as OperatingState & {records:unknown};
+  const records=payload.records;
   if (!Array.isArray(records)) throw new Error("Повреждён menu.json");
   const meta = records.find((p:{id:string})=>p.id==="__site");
-  if(meta?.seller) Object.assign(seller,meta.seller);
+
   const menu: Product[] = records.filter((p:{id:string})=>p.id!=="__site");
   if(!Array.isArray(menu) || !menu.length || menu.some(p=>!p.id || !p.name || !Number.isFinite(p.price))) throw new Error('Повреждён menu.json');
+  Object.assign(seller,defaultSeller,meta?.seller||{});
+  seller.hours='Ежедневно 10:00–22:50';
+  applySiteSettings(seller);
   PRODUCTS.splice(0, PRODUCTS.length, ...menu);
+  catalogCommitted(payload);
 }

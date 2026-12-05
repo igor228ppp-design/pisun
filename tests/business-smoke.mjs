@@ -26,11 +26,14 @@ assert.equal((await admin('promocodes',{code:'FIXED150',delete:true})).status,20
 assert.equal((await order('quote',{...payload,promo:'FIXED150'})).status,400);
 
 const b={...payload,name:'Тест',phone:'+79990000000',address:'Ульяновск, тестовый адрес',comment:'',payment:'cash',time:'asap',consent:true,offer:true,requestId:randomUUID(),expectedTotal:q.data.total};
-assert.equal((await order('create',{...b,consent:false})).status,400);
-assert.equal((await order('create',{...b,expectedTotal:1})).status,400);
-assert.equal((await order('create',{...b,payment:'card'})).status,400);
+assert([400,403].includes((await order('create',{...b,consent:false})).status));
+assert([403,409].includes((await order('create',{...b,expectedTotal:1})).status));
+assert([403,409].includes((await order('create',{...b,payment:'card'})).status));
+const operating=await(await fetch(base+'/order.php?action=state')).json();
+if(!operating.accepting){const closed=await order('create',b);assert.equal(closed.status,403);assert.equal(closed.data.code,'CLOSED');}else{
 let r=await order('create',b);assert.equal(r.status,200,JSON.stringify(r));const number=r.data.number;assert.equal(r.data.status,'Оплата при получении');
 r=await order('create',b);assert.equal(r.status,200);assert.equal(r.data.number,number);
 const all=await admin('orders');const saved=all.data.find(o=>o.number===number);assert(saved);assert.equal(saved.total,q.data.total);assert.equal(saved.consent.personalData,true);assert.equal(saved.returnToken,undefined);assert.equal(saved.notification,'not_configured');
+}
 assert.equal((await fetch(base+'/orders.json')).status,404);assert.equal((await fetch(base+'/settings.json')).status,404);assert.equal((await fetch(base+'/shop-lib.php')).status,404);
-console.log('PASS: seller preserves catalog, settings masks secrets, promo validation, server prices/discounts, consent enforcement, total validation, cash order, idempotency, private storage and auth');
+console.log('PASS: seller/catalog, masked secrets, percent/fixed promos, server totals, private storage; '+(operating.accepting?'open-hours order flow':'closed-hours server rejection (open-hours cases covered by operations.php)'));

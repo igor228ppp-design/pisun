@@ -1,3 +1,4 @@
+import {WORK_HOURS as SHOP_HOURS} from '../data';
 import { useState } from "react";
 import { Minus, Phone, Plus } from "lucide-react";
 import { FAQ_ITEMS, PHONE, PHONE_RAW } from "../data";
@@ -33,7 +34,7 @@ export function Faq() {
                     <Phone className="h-4.5 w-4.5" />
                   </span>
                   <div>
-                    <p className="text-[11px] text-muted">Ежедневно, 10:00–23:00</p>
+                    <p className="text-[11px] text-muted">{SHOP_HOURS}</p>
                     <a
                       href={`tel:${PHONE_RAW}`}
                       className="mt-0.5 block font-display text-[22px] leading-none font-bold transition-colors hover:text-tomato"

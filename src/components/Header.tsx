@@ -1,3 +1,5 @@
+import {useShopStatus} from '../catalog-state';
+import {DELIVERY_FROM as DELIVERY_THRESHOLD, WORK_HOURS as SHOP_HOURS} from '../data';
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -32,7 +34,7 @@ export function Header({
 }) {
   const { cartCount, setCartOpen, menuOpen, setMenuOpen } = useStore();
   const [scrolled, setScrolled] = useState(false);
-  const isOpen = new Date().getHours() >= 10 && new Date().getHours() < 23;
+  const isOpen=useShopStatus().accepting;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -65,12 +67,12 @@ export function Header({
                   fill="currentColor"
                 />
               </svg>
-              <span className="hidden sm:inline">Бесплатная доставка по Ульяновску от 700 ₽</span>
-              <span className="sm:hidden">Доставка от 700 ₽ — бесплатно</span>
+              <span className="hidden sm:inline">Бесплатная доставка по Ульяновску от {DELIVERY_THRESHOLD} ₽</span>
+              <span className="sm:hidden">Доставка от {DELIVERY_THRESHOLD} ₽ — бесплатно</span>
             </p>
             <div className="flex items-center gap-5">
               <span className="hidden items-center gap-1.5 text-cream/60 md:flex">
-                <Clock className="h-3 w-3" /> 10:00–23:00
+                <Clock className="h-3 w-3" /> 10:00–22:50
               </span>
               <a
                 href={`tel:${PHONE_RAW}`}
@@ -230,7 +232,7 @@ export function Header({
                 {ADDRESS}
               </p>
               <p className="mt-1.5 flex items-center gap-2 text-[13px] text-cream/60">
-                <Clock className="h-4 w-4 text-tomato" /> Ежедневно 10:00–23:00
+                <Clock className="h-4 w-4 text-tomato" /> {SHOP_HOURS}
               </p>
               <button
                 type="button"
