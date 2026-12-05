@@ -201,7 +201,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
             )}
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-burgundy font-display text-[25px] leading-none font-extrabold uppercase">
+                <h2 className="text-ink font-display text-[25px] leading-none font-extrabold uppercase">
                   {stage === "cart" && "Корзина"}
                   {stage === "checkout" && "Оформление"}
                   {stage === "success" && "Заказ принят"}
@@ -241,7 +241,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                         73
                       </span>
                     </div>
-                    <h3 className="text-burgundy mt-5 font-display text-[27px] leading-none font-extrabold uppercase">
+                    <h3 className="text-ink mt-5 font-display text-[27px] leading-none font-extrabold uppercase">
                       Пока пусто,
                       <br />
                       но это поправимо
@@ -740,7 +740,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                 <Check className="h-10 w-10 text-sage-deep" strokeWidth={2} />
               </div>
               <p className="mono-label mt-5 text-tomato">Спасибо за заказ</p>
-              <h3 className="text-burgundy mt-2 font-display text-[36px] leading-[0.9] font-extrabold uppercase">
+              <h3 className="text-ink mt-2 font-display text-[36px] leading-[0.9] font-extrabold uppercase">
                 Заказ получен
                 <br />
                 <span className="serif-accent text-tomato">ваш вечер.</span>

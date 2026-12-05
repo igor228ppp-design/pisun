@@ -115,7 +115,7 @@ export function ProductCard({ product }: { product: Product }) {
         <button
           type="button"
           onClick={() => openProduct(product)}
-          className="text-burgundy text-left font-display text-[17px] leading-[1.02] font-bold uppercase transition-colors hover:text-tomato sm:text-[19px]"
+          className="text-ink text-left font-display text-[17px] leading-[1.02] font-bold uppercase transition-colors hover:text-tomato sm:text-[19px]"
         >
           {product.name}
         </button>
@@ -387,7 +387,7 @@ export function MenuSection({
             <span className="grid h-14 w-14 place-items-center rounded-full bg-sand">
               <Search className="h-6 w-6 text-ink/50" />
             </span>
-            <h3 className="text-burgundy mt-4 font-display text-[26px] font-bold uppercase">Ничего не нашлось</h3>
+            <h3 className="text-ink mt-4 font-display text-[26px] font-bold uppercase">Ничего не нашлось</h3>
             <p className="mt-2 max-w-sm text-[13px] text-muted">
               Попробуйте изменить запрос или выбрать другой раздел — вкусного у нас точно больше.
             </p>

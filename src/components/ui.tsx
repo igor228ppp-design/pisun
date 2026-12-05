@@ -169,7 +169,8 @@ export function SectionHead({
         </div>
         <h2
           className={cn(
-            "display-tight mt-5 text-[clamp(40px,5.6vw,70px)]",
+            "section-title display-tight mt-5 text-[clamp(40px,5.6vw,70px)]",
+            light && "section-title-light",
             light ? "text-cream" : "text-burgundy",
           )}
         >

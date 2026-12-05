@@ -63,7 +63,7 @@ export function Hero({
                 <span className="mono-label text-ink/75">Вкусное рядом · ежедневно</span>
               </div>
 
-              <h1 className="text-burgundy display-tight mt-6 text-[clamp(62px,8.6vw,118px)]">
+              <h1 className="text-ink display-tight mt-6 text-[clamp(62px,8.6vw,118px)]">
                 <span className="block">Хороший</span>
                 <span className="block pl-[0.04em] text-tomato">
                   <span className="serif-accent font-medium normal-case">вечер</span>

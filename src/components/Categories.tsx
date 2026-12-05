@@ -82,7 +82,7 @@ export function Categories({
 
                   <div className="relative z-10 mt-8 flex items-end justify-between gap-3">
                     <span className="min-w-0">
-                      <span className="block text-burgundy font-display text-[23px] leading-[0.95] font-bold uppercase sm:text-[30px]">
+                      <span className="block text-ink font-display text-[23px] leading-[0.95] font-bold uppercase sm:text-[30px]">
                         {cat.name}
                       </span>
                       <span className="mt-1.5 block max-w-[150px] text-[10.5px] leading-snug text-ink/60 sm:max-w-[200px] sm:text-[11px]">

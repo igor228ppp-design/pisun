@@ -18,6 +18,13 @@ orderCsrf=(await order('')).data.csrf;
 const payload={items:[{id:item.id,qty:2,price:1}],method:'delivery',promo:'TEST20'};
 let q=await order('quote',payload);assert.equal(q.status,200);assert.equal(q.data.subtotal,item.price*2);assert.equal(q.data.discount,Math.round(item.price*2*.2));
 assert.equal((await order('quote',{...payload,promo:'NOTVALID'})).status,400);
+assert.equal((await admin('promocodes',{code:'FIXED150',type:'fixed',value:150,minOrder:0,active:true})).status,200);
+const fixed=await order('quote',{...payload,promo:'FIXED150'});assert.equal(fixed.status,200);assert.equal(fixed.data.discount,Math.min(item.price*2,150));
+assert.equal((await admin('promocodes',{code:'FIXED150',type:'fixed',value:150,minOrder:0,active:false})).status,200);
+assert.equal((await order('quote',{...payload,promo:'FIXED150'})).status,400);
+assert.equal((await admin('promocodes',{code:'FIXED150',delete:true})).status,200);
+assert.equal((await order('quote',{...payload,promo:'FIXED150'})).status,400);
+
 const b={...payload,name:'Тест',phone:'+79990000000',address:'Ульяновск, тестовый адрес',comment:'',payment:'cash',time:'asap',consent:true,offer:true,requestId:randomUUID(),expectedTotal:q.data.total};
 assert.equal((await order('create',{...b,consent:false})).status,400);
 assert.equal((await order('create',{...b,expectedTotal:1})).status,400);

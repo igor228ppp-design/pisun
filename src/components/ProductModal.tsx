@@ -133,7 +133,7 @@ export function ProductModal() {
             <p className="mono-label text-tomato">{category.name} · Мега Суши 73</p>
             <h2
               id="product-modal-title"
-              className="text-burgundy mt-2.5 font-display text-[32px] leading-[0.95] font-extrabold uppercase sm:text-[40px]"
+              className="text-ink mt-2.5 font-display text-[32px] leading-[0.95] font-extrabold uppercase sm:text-[40px]"
             >
               {product.name}
             </h2>
