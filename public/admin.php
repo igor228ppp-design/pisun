@@ -26,7 +26,7 @@ try {
     if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         if ($action === 'session') reply(200, ['authenticated'=>$authenticated, 'csrf'=>$_SESSION['csrf']]);
         if ($authenticated && $action === 'backups') reply(200,shop_backups());
-        if ($authenticated && $action === 'control') reply(200,shop_public_state());
+        if ($authenticated && $action === 'control') reply(200,shop_admin_state());
         if ($authenticated && $action === 'settings') { $settings=shop_settings();$settings+=['ORDER_EMAILS'=>SHOP_ORDER_EMAIL_DEFAULT,'MAIL_FROM'=>SHOP_ORDER_EMAIL_DEFAULT];$settings['SMTP_PASSWORD_SET']=!empty($settings['SMTP_PASSWORD']);$settings['TG_BOT_TOKEN_SET']=!empty($settings['TG_BOT_TOKEN']);foreach(array_keys($settings) as $k)if(strpos($k,'ALFA_')===0||in_array($k,['SMTP_PASSWORD','TG_BOT_TOKEN','ADMIN_PASSWORD_HASH'],true))unset($settings[$k]);reply(200,$settings); }
         if ($authenticated && $action === 'promocodes') reply(200,locked_data('promocodes',function(&$v){return (object)$v;}));
         if ($authenticated && $action === 'orders') reply(200,locked_data('orders',function(&$v){$rows=array_reverse(array_values($v));foreach($rows as &$r)unset($r['owner'],$r['requestId'],$r['fingerprint'],$r['returnToken'],$r['formUrl']);return $rows;}));
@@ -86,7 +86,7 @@ try {
     }
     if ($action === 'control') {
         if(!is_bool($body['paused']??null))reply(400,['error'=>'Выберите состояние приёма']);
-        locked_data('control',function(&$v)use($body){$v['paused']=$body['paused'];});reply(200,shop_public_state());
+        locked_data('control',function(&$v)use($body){$v['paused']=$body['paused'];});reply(200,shop_admin_state());
     }
     if ($action === 'publish') {locked_data('control',function(&$v){$v['announcement']=bin2hex(random_bytes(12));});reply(200,['ok'=>true]);}
     if ($action === 'restore') {shop_restore_menu($body['id']??'');reply(200,['ok'=>true]);}

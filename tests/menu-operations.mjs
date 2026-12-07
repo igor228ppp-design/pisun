@@ -9,7 +9,7 @@ await save({...item,price:item.price+25,available:false});
 const changed=await(await fetch(base+'/order.php?action=state')).json();assert.notEqual(changed.revision,initial.revision);
 const backups=(await admin('backups')).data;assert(backups.length>0);
 let r=await admin('control',{paused:true});assert(r.data.paused);assert.equal(r.data.accepting,false);
-r=await admin('control',{paused:false});assert.equal(r.data.accepting,r.data.inHours);
+r=await admin('control',{paused:false});assert.equal(r.data.accepting,r.data.inHours&&r.data.orderingReady);
 assert.equal((await admin('restore',{id:'../../settings.json'})).status,400);
 assert.equal((await admin('restore',{id:backups[0].id})).status,200);
 const restored=await(await fetch(base+'/order.php?action=catalog')).json();assert.equal(restored.records.find(p=>p.id===item.id).price,item.price);assert.equal(restored.records.find(p=>p.id===item.id).available,item.available);

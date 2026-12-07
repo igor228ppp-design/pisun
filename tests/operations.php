@@ -8,11 +8,13 @@ function clockAt($time){return new DateTimeImmutable('2026-12-04T'.$time.'+04:00
 const SHOP_ENTRY=true;require $root.'/site/shop-lib.php';
 $fixture=[['id'=>'one','name'=>'Блюдо','price'=>350,'image'=>'a.jpg','desc'=>'Описание','category'=>'sets'],['id'=>'__site','seller'=>['name'=>'Тест','inn'=>'123456789012','ogrn'=>'123456789012345','address'=>'Адрес','phone'=>'+79990000000','email'=>'a@example.invalid','siteUrl'=>'https://example.invalid','deliveryFrom'=>'700','deliveryPrice'=>'149']]];
 file_put_contents($root.'/site/menu.json',json_encode($fixture));
+check(shop_readiness()['ready']===false,'Initial password must block readiness');check(shop_public_state()['orderingReady']===false,'Public readiness visible');check(!isset(shop_public_state()['setupIssues']),'Private setup checklist not public');
 locked_data('settings',function(&$s){$s['ADMIN_PASSWORD_HASH']=password_hash('Unique-test-password',PASSWORD_DEFAULT);});
 foreach(['09:59:59'=>false,'10:00:00'=>true,'22:49:59'=>true,'22:50:00'=>false,'23:59:59'=>false] as $time=>$open)check(shop_operating_state(clockAt($time),[])['accepting']===$open,'Boundary '.$time);
 check(!shop_operating_state(clockAt('12:00:00'),['paused'=>true])['accepting'],'Pause must block');
 check(!shop_operating_state(clockAt('23:00:00'),['paused'=>false])['accepting'],'Resume cannot override night');
 $b=['requestId'=>'operation-test-key-123456','items'=>[['id'=>'one','qty'=>2,'price'=>1]],'name'=>'Тест','phone'=>'+79990000000','address'=>'Ульяновск, адрес','comment'=>'','method'=>'delivery','payment'=>'cash','time'=>'asap','promo'=>'','consent'=>true,'offer'=>true,'expectedTotal'=>700];
+$missing=$fixture;$missing[1]['seller']['name']='';file_put_contents($root.'/site/menu.json',json_encode($missing));rejects(function()use($b){shop_place_order($b,'unconfigured',clockAt('12:00:00'));},'NOT_READY');file_put_contents($root.'/site/menu.json',json_encode($fixture));
 check(shop_quote($b)['total']===700,'700 inclusive: free delivery');$less=$b;$less['items'][0]['qty']=1;check(shop_quote($less)['total']===499,'Below700:149 delivery');
 rejects(function()use($b){shop_place_order($b,'owner',clockAt('09:59:59'));},'CLOSED');
 $o=shop_place_order($b,'owner',clockAt('12:00:00'));check($o['total']===700&&$o['fulfillment']==='Новый','Order committed');

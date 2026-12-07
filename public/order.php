@@ -13,7 +13,7 @@ try {
  if($_SERVER['REQUEST_METHOD']!=='POST')shop_reply(405,['error'=>'Требуется POST']);
  if(!hash_equals($_SESSION['order_csrf']??'invalid',$_SERVER['HTTP_X_CSRF_TOKEN']??''))shop_reply(403,['error'=>'Обновите страницу','code'=>'CSRF']);
  $b=shop_body();if(!in_array($action,['quote','create'],true))shop_reply(404,['error'=>'Неизвестное действие']);
- if($action==='quote')shop_reply(200,array_merge(shop_quote($b),['operating'=>shop_operating_state()]));
+ if($action==='quote')shop_reply(200,array_merge(shop_quote($b),['operating'=>shop_public_state()]));
  $ip=hash('sha256',$_SERVER['REMOTE_ADDR']??'unknown');
  locked_data('order-rate',function(&$all)use($ip){foreach($all as $key=>$rate)if($rate['until']<time())unset($all[$key]);$rate=$all[$ip]??['until'=>time()+60,'count'=>0];if($rate['count']>=10)throw new ShopError('Подождите минуту','RATE_LIMIT',429);$rate['count']++;$all[$ip]=$rate;});
  if(empty($_SESSION['order_owner']))$_SESSION['order_owner']=bin2hex(random_bytes(24));

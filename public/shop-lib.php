@@ -20,7 +20,13 @@ function shop_password_hash(){ $s=shop_settings();return $s['ADMIN_PASSWORD_HASH
 function shop_settings(){return locked_data('settings',function(&$s){return $s;});}
 function shop_menu(){ $v=json_decode(file_get_contents(__DIR__.'/menu.json'),true);if(!is_array($v))throw new Exception('Invalid menu');return $v; }
 function shop_seller(){foreach(shop_menu() as $p)if(($p['id']??'')==='__site')return $p['seller']??[];return [];}
-function shop_ready(){ if(password_verify('OSCqQUHGTFyI3cNM',shop_password_hash()))throw new Exception('Продавец ещё не сменил демонстрационный пароль. Приём заказов закрыт.');$s=shop_seller();foreach(['name','inn','ogrn','address','phone','email','siteUrl'] as $key)if(empty($s[$key]))throw new Exception('Продавец ещё не заполнил реквизиты. Заказы временно недоступны.');return $s; }
+function shop_readiness(){
+ $issues=[];if(password_verify('OSCqQUHGTFyI3cNM',shop_password_hash()))$issues[]='Смените начальный пароль в «Настройках интеграций»';
+ $s=shop_seller();foreach(['name'=>'Наименование продавца','inn'=>'ИНН','ogrn'=>'ОГРН / ОГРНИП','address'=>'Юридический адрес','phone'=>'Телефон продавца','email'=>'Email для обращений','siteUrl'=>'Адрес сайта'] as $key=>$label)if(empty(trim((string)($s[$key]??''))))$issues[]='Заполните «'.$label.'» в разделе «Реквизиты»';
+ return ['ready'=>!count($issues),'issues'=>$issues];
+}
+function shop_ready(){if(!shop_readiness()['ready'])throw new ShopError('Магазин ещё не завершил настройку приёма заказов. Свяжитесь с продавцом.','NOT_READY',403);return shop_seller();}
+function shop_admin_state(){return array_merge(shop_public_state(),['setupIssues'=>shop_readiness()['issues']]);}
 function shop_body(){if((int)($_SERVER['CONTENT_LENGTH']??0)>64000)shop_reply(413,['error'=>'Слишком большой запрос']);$b=json_decode(file_get_contents('php://input'),true);if(!is_array($b))shop_reply(400,['error'=>'Неверный запрос']);return $b;}
 function shop_quote($b){
  $menu=shop_menu();$map=[];foreach($menu as $p)if(isset($p['price']))$map[$p['id']]=$p;
@@ -59,7 +65,8 @@ function shop_operating_state($clock=null,$control=null) {
 function shop_public_state() {
  $control=locked_data('control',function(&$v){return $v;});$promos=locked_data('promocodes',function(&$v){return $v;});
  $menu=file_get_contents(__DIR__.'/menu.json');if($menu===false)throw new Exception('Menu unavailable');
- return array_merge(shop_operating_state(null,$control),['revision'=>hash('sha256',$menu.json_encode([$control,$promos]))]);
+ $state=shop_operating_state(null,$control);$ready=shop_readiness()['ready'];$message=$ready?'':'Магазин ещё не завершил настройку приёма заказов. Свяжитесь с продавцом.';if($state['accepting']&&!$ready){$state['accepting']=false;$state['message']=$message;}
+ return array_merge($state,['orderingReady'=>$ready,'orderingMessage'=>$message,'revision'=>hash('sha256',$menu.json_encode([$control,$promos,$ready]))]);
 }
 function shop_atomic_menu($records) {
  $json=json_encode($records,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);

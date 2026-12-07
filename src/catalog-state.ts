@@ -1,5 +1,5 @@
 import {useSyncExternalStore} from 'react';
-export interface OperatingState {accepting:boolean;paused:boolean;inHours:boolean;timezone:string;serverTime:string;schedule:string;message:string;revision:string}
+export interface OperatingState {orderingReady?:boolean;orderingMessage?:string;setupIssues?:string[];accepting:boolean;paused:boolean;inHours:boolean;timezone:string;serverTime:string;schedule:string;message:string;revision:string}
 let version=0,revision='';
 let status:OperatingState={accepting:false,paused:false,inHours:false,timezone:'Europe/Samara',serverTime:'',schedule:'Ежедневно 10:00–22:50 (Ульяновск)',message:'Проверяем возможность заказа…',revision:''};
 const listeners=new Set<()=>void>(),statusListeners=new Set<()=>void>();

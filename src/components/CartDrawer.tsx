@@ -1,5 +1,5 @@
 import {prepareOrderAttempt,finishOrderAttempt} from '../order-attempt';
-import {currentRevision,useShopStatus,useCatalogVersion} from '../catalog-state';
+import {currentRevision,updateOperatingState,type OperatingState,useShopStatus,useCatalogVersion} from '../catalog-state';
 import {shopRequest,ShopRequestError} from "../shop";
 import {openLegal,seller} from "../legal";
 import { useEffect, useState } from "react";
@@ -112,10 +112,11 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
   const [priceConfirmed,setPriceConfirmed]=useState(false);
   const [quote,setQuote]=useState<{key:string,total:number,discount:number,subtotal:number,deliveryFee:number}|null>(null);
   const [quoteError,setQuoteError]=useState('');
+  const [quotePending,setQuotePending]=useState(false);
   const quoteKey=JSON.stringify({items:cart,promo:promoCode||'',method});
-  useEffect(()=>{if(!cartOpen||!cart.length)return;let active=true;setQuoteError('');
+  useEffect(()=>{if(!cartOpen||!cart.length)return;let active=true;setQuoteError('');setQuote(null);setQuotePending(true);
     setPriceConfirmed(false);
-    shopRequest<{total:number,discount:number,subtotal:number,deliveryFee:number}>('quote',JSON.parse(quoteKey)).then(r=>{if(active)setQuote({...r,key:quoteKey});}).catch(e=>{if(active){setQuote(null);setQuoteError(e.message);}});return()=>{active=false;};
+    shopRequest<{total:number,discount:number,subtotal:number,deliveryFee:number;operating?:OperatingState}>('quote',JSON.parse(quoteKey)).then(r=>{if(active){setQuote({...r,key:quoteKey});if(r.operating)updateOperatingState(r.operating);}}).catch(e=>{if(active){setQuote(null);setQuoteError(e.name==='TimeoutError'||e.name==='AbortError'?'Сервер не ответил при расчёте суммы. Нажмите «Повторить проверку».':e.message);}}).finally(()=>{if(active)setQuotePending(false);});return()=>{active=false;};
   },[quoteKey,cartOpen,cart.length,quoteRetry,catalogVersion]);
   const [submitting, setSubmitting] = useState(false);
 
@@ -139,6 +140,19 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
   const suggestions = PRODUCTS.filter((p) => p.available!==false).filter((p) =>
     ["wp-4235", "wp-4243", "wp-24121"].includes(p.id),
   ).slice(0, 2);
+
+  const readinessBlocked=operating.orderingReady===false||(operating.orderingReady===undefined&&!seller.name.trim());
+  const blockingReasons=[
+    submitting?'Отправляем заказ. Дождитесь ответа сервера.':null,
+    readinessBlocked?(operating.orderingMessage||'Магазин не заполнил реквизиты продавца. Приём заказов пока недоступен.'):null,
+    !operating.accepting&&!readinessBlocked?operating.message:null,
+    hasUnavailable?'В корзине есть недоступные блюда. Вернитесь в корзину и удалите их.':null,
+    catalogChanges.length>0?'Подтвердите изменения в корзине кнопкой «Изменения понятны».':null,
+    pricesChanged&&!priceConfirmed?'Подтвердите новую стоимость блюд выше.':null,
+    quoteError?quoteError:quotePending||!quote||quote.key!==quoteKey?'Проверяем итоговую сумму на сервере…':null,
+    !consent?'Отметьте согласие на обработку персональных данных.':null,
+    !offer?'Примите условия публичной оферты.':null,
+  ].filter((reason):reason is string=>!!reason);
 
   if (!cartOpen) return null;
 
@@ -167,7 +181,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
 
   const submitOrder = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!validate()||!consent||!offer||!quote||quote.key!==quoteKey||quoteError||!operating.accepting||hasUnavailable||catalogChanges.length>0||(pricesChanged&&!priceConfirmed)) return;
+    if (blockingReasons.length||!validate()||!quote) return;
     setSubmitting(true);setErrors({});
     try {
       const payload={items:cart.map(({id,qty,size})=>({id,qty,size})),method,promo:promoCode||'',...form,consent,offer,expectedTotal:quote.total};
@@ -175,7 +189,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
       const result=await shopRequest<{number:string,total:number}>('create',{...payload,requestId});
       setOrder({number:result.number,total:result.total,method,eta:form.time==='asap'?seller.deliveryTime:form.time,items:cartCount});
       setStage('success');clearCart();setConsent(false);setOffer(false);finishOrderAttempt();notify('Заказ сохранён. Ожидайте подтверждения продавца.');
-    }catch(e){if(e instanceof ShopRequestError&&['CLOSED','PRICE_CHANGED','UNAVAILABLE','INVALID','PAYMENT_DISABLED'].includes(e.code))finishOrderAttempt();if(e instanceof ShopRequestError&&e.code==='PRICE_CHANGED'){setQuote(null);setPriceConfirmed(false);}setErrors({submit:(e as Error).message});}finally{setSubmitting(false);}
+    }catch(e){if(e instanceof ShopRequestError&&['CLOSED','PRICE_CHANGED','UNAVAILABLE','INVALID','PAYMENT_DISABLED','NOT_READY'].includes(e.code))finishOrderAttempt();if(e instanceof ShopRequestError&&e.code==='PRICE_CHANGED'){setQuote(null);setPriceConfirmed(false);}setErrors({submit:(e as Error).message});}finally{setSubmitting(false);}
   };
 
   const reloadMenu=async()=>{try{await refreshCatalog();setErrors({});setQuoteRetry(v=>v+1);}catch{setErrors({submit:'Не удалось обновить меню. Контакты и адрес сохранены.'});}};
@@ -719,7 +733,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
               </div>
             </div>
 
-            <div className="shrink-0 border-t border-ink/10 bg-paper px-5 py-4 sm:px-6">
+            <div className="checkout-actions shrink-0 border-t border-ink/10 bg-paper px-5 py-4 sm:px-6">
               <div className="mb-4 space-y-3 text-sm">
                 <label className="flex items-start gap-3"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-1 h-5 w-5 shrink-0"/><span>Я даю <button type="button" className="underline" onClick={()=>openLegal('consent')}>отдельное согласие на обработку персональных данных</button> и ознакомлен(а) с <button type="button" className="underline" onClick={()=>openLegal('privacy')}>Политикой конфиденциальности</button>.</span></label>
                 <label className="flex items-start gap-3"><input type="checkbox" checked={offer} onChange={e=>setOffer(e.target.checked)} className="mt-1 h-5 w-5 shrink-0"/><span>Я принимаю условия <button type="button" className="underline" onClick={()=>openLegal('offer')}>Публичной оферты</button>.</span></label>
@@ -729,10 +743,12 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                 {hasUnavailable&&<p role="alert" className="text-tomato">Есть недоступные блюда. Удалите их из корзины.</p>}
                 {catalogChanges.length>0&&<div role="status"><strong>Изменения в корзине:</strong>{catalogChanges.map((c,i)=><p key={i}>{c.name}: {c.removed?'нет в наличии':`${formatPrice(c.before)} → ${formatPrice(c.after)}`}</p>)}<button type="button" className="underline" onClick={dismissCatalogChanges}>Изменения понятны</button></div>}
                 {pricesChanged&&<label className="flex items-start gap-3"><input type="checkbox" className="h-5 w-5" checked={priceConfirmed} onChange={e=>setPriceConfirmed(e.target.checked)}/><span>Стоимость блюд изменилась: {formatPrice(subtotal)} → {formatPrice(quote!.subtotal)}. Подтверждаю итог {formatPrice(orderTotal)}.</span></label>}
-                {(quoteError||errors.submit)&&<button type="button" className="btn btn-outline" disabled={submitting} onClick={async()=>{try{await refreshCatalog();setErrors({});setQuoteRetry(v=>v+1);}catch{setErrors({submit:'Не удалось обновить расчёт. Данные формы сохранены.'});}}}>Обновить меню и сумму</button>}
+                {(quoteError||errors.submit)&&<button type="button" className="btn btn-outline" disabled={submitting} onClick={async()=>{try{await refreshCatalog();setErrors({});setQuoteRetry(v=>v+1);}catch{setErrors({submit:'Не удалось обновить расчёт. Данные формы сохранены.'});}}}>Повторить проверку</button>}
                 {(quoteError||errors.submit)&&<p role="alert" className="text-tomato">{quoteError||errors.submit}</p>}
               </div>
-              <button type="submit" data-testid="submit-order" disabled={submitting || !operating.accepting || hasUnavailable || catalogChanges.length>0 || (pricesChanged&&!priceConfirmed) || !consent || !offer || !quote || quote.key!==quoteKey || !!quoteError || !seller.name} className="btn btn-tomato w-full py-4">
+              <div id="checkout-block-reason" className="checkout-block-reason" role="status" aria-live="polite">{blockingReasons.length>0&&<><strong>Пока нельзя отправить заказ:</strong><p>{blockingReasons[0]}</p></>}</div>
+              <button type="button" className="checkout-recheck" disabled={submitting||quotePending} onClick={()=>void reloadMenu()}>Проверить возможность заказа и сумму ещё раз</button>
+              <button type="submit" data-testid="submit-order" aria-describedby="checkout-block-reason" disabled={blockingReasons.length>0} className="btn btn-tomato w-full py-4">
                 {submitting ? (
                   <>
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
