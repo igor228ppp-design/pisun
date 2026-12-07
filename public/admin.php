@@ -126,6 +126,18 @@ try {
         chmod(UPLOAD_DIR . $name, 0644);
         reply(200, ['image'=>'images/uploads/' . $name]);
     }
+    if ($action === 'createproduct') {
+        shop_mutate_menu(function($menu)use($body){
+            $cats=['sets','rolls','baked','tempura','pizza','wok','rolldog','shawarma','soups','snacks','tyahon','drinks','small','lean','novinki','roman','gunkan'];
+            if(!is_string($body['name']??null)||!trim($body['name'])||strlen($body['name'])>720||!is_string($body['desc']??null)||strlen($body['desc'])>12000||!money($body['price']??null)||!in_array($body['category']??null,$cats,true))throw new ShopError('Проверьте название, раздел, описание и цену');
+            $id=$body['id']??'';if(!is_string($id)||!preg_match('/^custom-[a-f0-9-]{36}$/D',$id))throw new ShopError('Неверный идентификатор блюда');
+            foreach($menu as $p)if(($p['id']??'')===$id)throw new ShopError('Это блюдо уже добавлено. Обновите меню.');
+            $image=$body['image']??'';if(!is_string($image)||!preg_match('~^images/uploads/[a-f0-9]{32}\.(jpg|png|webp)$~D',$image)||!is_file(__DIR__.'/'.$image))throw new ShopError('Загрузите фото блюда');
+            $weight=$body['weight']??'';if(!is_string($weight)||strlen($weight)>200)throw new ShopError('Проверьте вес / объём');
+            if(isset($body['available'])&&!is_bool($body['available']))throw new ShopError('Проверьте наличие');
+            $menu[]=['id'=>$id,'name'=>trim($body['name']),'category'=>$body['category'],'categories'=>[$body['category']],'desc'=>$body['desc'],'price'=>$body['price'],'image'=>$image,'weight'=>$weight,'available'=>$body['available']??true];return $menu;
+        });reply(200,['ok'=>true]);
+    }
     if ($action === 'product') {
         shop_mutate_menu(function($menu)use($body){$index = null;
         foreach ($menu as $i=>$p) if ($p['id'] === ($body['id'] ?? null)) { $index=$i; break; }

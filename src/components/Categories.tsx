@@ -60,7 +60,7 @@ export function Categories({
                   style={{ background: cat.bg }}
                 >
                   <span
-                    className="pointer-events-none absolute -top-5 -right-5 h-[92px] w-[92px] overflow-hidden rounded-full bg-white/55 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3 sm:-top-4 sm:-right-4 sm:h-[136px] sm:w-[136px]"
+                    className="pointer-events-none absolute top-10 right-2 h-[64px] w-[64px] overflow-hidden rounded-full bg-white/55 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3 sm:top-10 sm:right-3 sm:h-[90px] sm:w-[90px]"
                     aria-hidden="true"
                   >
                     <img
@@ -75,14 +75,12 @@ export function Categories({
                     <span className="whitespace-nowrap font-mono text-[8.5px] tracking-[0.08em] text-ink/45 uppercase sm:text-[9px] sm:tracking-[0.12em]">
                       {String(i + 1).padStart(2, "0")} / {count} {plural(count)}
                     </span>
-                    <span className="mt-12 mr-14 hidden text-[13px] leading-none text-ink/25 transition-colors group-hover:text-ink/50 sm:block">
-                      {cat.kanji}
-                    </span>
+
                   </div>
 
-                  <div className="relative z-10 mt-8 flex items-end justify-between gap-3">
+                  <div className="relative z-10 mt-24 flex items-end justify-between gap-2 sm:mt-28">
                     <span className="min-w-0">
-                      <span className="block text-ink font-display text-[23px] leading-[0.95] font-bold uppercase sm:text-[30px]">
+                      <span className="block break-words text-ink font-display text-[19px] leading-[1.05] font-bold uppercase sm:text-[28px]">
                         {cat.name}
                       </span>
                       <span className="mt-1.5 block max-w-[150px] text-[10.5px] leading-snug text-ink/60 sm:max-w-[200px] sm:text-[11px]">
@@ -92,7 +90,7 @@ export function Categories({
                         от {formatPrice(minPrice(cat.id))}
                       </span>
                     </span>
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-cream transition-all duration-300 group-hover:bg-tomato group-hover:rotate-45">
+                    <span className="hidden h-9 w-9 shrink-0 place-items-center rounded-full bg-ink sm:grid text-cream transition-all duration-300 group-hover:bg-tomato group-hover:rotate-45">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>

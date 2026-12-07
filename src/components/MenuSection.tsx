@@ -128,10 +128,10 @@ export function ProductCard({ product }: { product: Product }) {
           {product.weight}
         </p>
 
-        <div className="mt-auto flex items-end justify-between gap-2 pt-3 sm:pt-4">
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-3 sm:pt-4">
           <div className="leading-none">
             <div className="flex items-baseline gap-1.5">
-              <span className="font-display text-[22px] leading-none font-extrabold sm:text-[25px]">
+              <span className="whitespace-nowrap font-display text-[20px] leading-none font-extrabold sm:text-[25px]">
                 {product.pizza || (product.options?.length ?? 0) > 1 ? "от\u00A0" : ""}
                 {formatPrice(product.price)}
               </span>
@@ -147,7 +147,7 @@ export function ProductCard({ product }: { product: Product }) {
             disabled={product.available===false}
             onClick={handleAdd}
             aria-label={`Добавить ${product.name} в корзину`}
-            className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-ink px-2.5 text-cream transition-all duration-200 hover:bg-tomato active:scale-95 sm:h-10 sm:px-3.5"
+            className="flex h-9 w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-ink px-2.5 sm:w-auto text-cream transition-all duration-200 hover:bg-tomato active:scale-95 sm:h-10 sm:px-3.5"
           >
             <Plus className="h-4 w-4" />
             <span className="text-[12px] font-medium">{product.available===false?"Нет в наличии":"В корзину"}</span>
