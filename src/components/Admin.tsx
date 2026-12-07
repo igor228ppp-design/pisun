@@ -8,6 +8,8 @@ import { api } from '../admin';
 export function Admin() {
   useCatalogVersion();
   const [businessDirty,setBusinessDirty]=useState(false);
+  const [promoRequest,setPromoRequest]=useState(0);
+  const openPromos=()=>{if((dirty||businessDirty)&&!confirm('Перейти к промокодам без сохранения текущих изменений?'))return;setSelected(null);setDraft(null);setBusinessDirty(false);setPromoRequest(n=>n+1);};
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(true);
   const [password, setPassword] = useState('');
@@ -64,20 +66,21 @@ export function Admin() {
   };
   const filtered = PRODUCTS.filter(p => (category === 'all' || p.category === category || p.categories?.includes(category as Product['category'])) && p.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
   return <div className="admin-page">
-    <header className="admin-top"><div><p>МЕГА СУШИ 73</p><h1>Управление меню</h1></div><a href="./">← Вернуться на сайт</a></header>
+    <header className="admin-top"><div><p>МЕГА СУШИ 73</p><h1>Управление магазином</h1></div><a href="./">← Вернуться на сайт</a></header>
     <main className="admin-main">
       {checking ? <p>Проверяем вход…</p> : !authenticated ? <form className="admin-card admin-login" onSubmit={login}>
-        <h2>Вход администратора</h2><p>Введите пароль, чтобы менять цены и описания блюд.</p>
+        <h2>Вход администратора</h2><p>Введите пароль, чтобы управлять блюдами, промокодами и заказами.</p>
         <label>Пароль<input autoComplete="current-password" required type={show ? 'text' : 'password'} value={password} onChange={e=>setPassword(e.target.value)} /></label>
         <label className="admin-check"><input type="checkbox" checked={show} onChange={e=>setShow(e.target.checked)} />Показать пароль</label>
         {error && <p role="alert" className="admin-error">{error}</p>}
         <button disabled={busy}>{busy?'Подождите…':'Войти'}</button>
         <p className="admin-hint">Забыли пароль? Обратитесь к человеку, который обслуживает сайт.</p>
       </form> : <>
+        <section className="admin-card admin-promo-shortcut"><div><h2>Промокоды и скидки</h2><p>Добавляйте новые коды, меняйте скидки и выбирайте промокод дня для сайта.</p></div><button type="button" disabled={busy} onClick={openPromos}>Промокоды — добавить / изменить</button></section>
         <div className="admin-intro"><div><h2>Цены и блюда</h2><p>1. Найдите блюдо → 2. Измените данные → 3. Нажмите «Сохранить».</p></div><button className="admin-secondary" disabled={busy} onClick={async()=>{if((dirty||businessDirty)&&!confirm('Выйти без сохранения изменений?'))return;try{await api('/api/logout',{});setAuthenticated(false);setSelected(null);setDraft(null);}catch(e){setError((e as Error).message);}}}>Выйти из кабинета</button></div>
         {message && <p role="status" className="admin-success">✓ {message}</p>}
         {error && <p role="alert" className="admin-error">{error}</p>}
-        {!draft && <><AdminOperations/><AdminBusiness onDirty={setBusinessDirty}/></>}
+        {!draft && <><AdminOperations/><AdminBusiness onDirty={setBusinessDirty} promoRequest={promoRequest}/></>}
         {!currentRevision()&&<p className="admin-error">Актуальное меню не загружено. Не редактируйте старые цены. Восстановите меню из копии выше и обновите страницу.</p>}
         {draft ? <form onSubmit={save} className="admin-card admin-editor">
           <button type="button" className="admin-secondary" onClick={()=>choose(null)}>← К списку блюд</button>
