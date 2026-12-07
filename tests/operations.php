@@ -1,7 +1,7 @@
 <?php
 // Isolated filesystem, no real orders or external APIs. No source menu is modified.
 $root=sys_get_temp_dir().'/mega-ops-'.bin2hex(random_bytes(6));mkdir($root);mkdir($root.'/site');putenv('SHOP_PRIVATE_DIR='.$root.'/private');
-copy(__DIR__.'/../public/shop-lib.php',$root.'/site/shop-lib.php');
+copy(__DIR__.'/../public/shop-lib.php',$root.'/site/shop-lib.php');copy(__DIR__.'/../public/mail-lib.php',$root.'/site/mail-lib.php');
 function check($condition,$msg){if(!$condition)throw new Exception($msg);}
 function rejects($fn,$kind){try{$fn();}catch(ShopError $e){check($e->kind===$kind,'Wrong rejection: '.$e->kind.' wanted '.$kind);return;}throw new Exception('Expected '.$kind);}
 function clockAt($time){return new DateTimeImmutable('2026-12-04T'.$time.'+04:00');}
@@ -26,6 +26,7 @@ rejects(function()use($b){shop_quote($b);},'UNAVAILABLE');
 $backups=shop_backups();check(count($backups)===1,'Backup created');check(is_file($root.'/private/backups/.htaccess'),'Backup protected');
 $beforeOrders=locked_data('orders',function(&$v){return $v;});shop_restore_menu($backups[0]['id']);check(shop_menu()[0]['price']===350,'Price rolled back');check(shop_quote($b)['total']===700,'Availability restored');check(locked_data('orders',function(&$v){return $v;})===$beforeOrders,'Rollback cannot change orders');
 locked_data('control',function(&$c){$c['paused']=true;});$paused=$b;$paused['requestId']='operation-test-paused-123';rejects(function()use($paused){shop_place_order($paused,'thirdowner',clockAt('12:00:00'));},'CLOSED');
+locked_data('control',function(&$c){$c['paused']=false;});foreach(['receipt_card','receipt_transfer'] as $method){$receipt=$b;$receipt['requestId']='receipt-test-'.str_replace('_','-',$method);$receipt['payment']=$method;$r=shop_place_order($receipt,$method,clockAt('12:00:00'));check($r['payment']===$method&&$r['status']==='Оплата при получении','Receipt method stored');}
 $state=shop_public_state();check($state['timezone']==='Europe/Samara'&&strlen($state['revision'])===64,'Public version and timezone');
 mkdir($root.'/private/daily');shop_private_write($root.'/private/daily/test.json',['orders'=>$beforeOrders]);shop_anonymize_order($o['number']);$anon=locked_data('orders',function(&$v){return $v;});check($anon[$o['number']]['phone']===''&&$anon[$o['number']]['total']===700,'Anonymize contacts, keep total');$copy=json_decode(file_get_contents($root.'/private/daily/test.json'),true);check($copy['orders'][$o['number']]['phone']==='','Backup scrubbed too');
 function removeTree($path){foreach(scandir($path) as $f){if($f==='.'||$f==='..')continue;$p=$path.'/'.$f;is_dir($p)?removeTree($p):unlink($p);}rmdir($path);}removeTree($root);

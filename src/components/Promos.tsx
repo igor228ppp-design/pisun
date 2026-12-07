@@ -4,7 +4,7 @@ import {ArrowUpRight,Copy,Gift,Truck,ShoppingBag,Check} from 'lucide-react';
 import {Reveal,SectionHead} from './ui';
 import {useStore} from '../store';
 import {ADDRESS,DELIVERY_FROM,formatPrice} from '../data';
-type Offer={code:string;type:'percent'|'fixed';value:number;minOrder:number};
+type Offer={code:string;type:'percent'|'fixed';value:number;minOrder:number;featured?:boolean};
 // Gift conditions from the shop's original /aktsii/ page, not invented coupon codes.
 const GIFTS=[
  {name:'Любой ролл',minimum:1200,description:'Выберите любимый вкус — и сделайте ужин ещё приятнее.',image:'./assets/category-tempura.jpg',tone:'orange'},
@@ -16,6 +16,7 @@ export function Promos({onGoMenu}:{onGoMenu:()=>void}){
  const [offers,setOffers]=useState<Offer[]>([]),[unavailable,setUnavailable]=useState(false),[copied,setCopied]=useState('');
  const {notify}=useStore();
  useEffect(()=>{let active=true;fetch('./order.php?action=promos',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('promos');return r.json();}).then(v=>{if(active){setOffers(Array.isArray(v)?v:[]);setUnavailable(false);}}).catch(()=>{if(active)setUnavailable(true);});return()=>{active=false;};},[version]);
+ const todayOffer=offers.find(o=>o.featured)||offers[0];
  const chooseGift=(name:string)=>{notify(`Подарок: ${name}. Укажите пожелание в комментарии к заказу — оператор подтвердит акцию.`,'info');onGoMenu();};
  const copy=async(code:string)=>{try{await navigator.clipboard.writeText(code);setCopied(code);notify('Промокод скопирован');}catch{notify(`Промокод: ${code}`,'info');}};
  return <section id="promo" className="promotions-section relative overflow-hidden py-16 sm:py-20 lg:py-24">
@@ -29,7 +30,7 @@ export function Promos({onGoMenu}:{onGoMenu:()=>void}){
       <h3 className="gift-feature-title">РОЛЛ «НЕЖНОСТЬ»<span className="serif-accent">в подарок.</span></h3>
       <p className="gift-feature-description">Ваши любимые блюда — и ещё один приятный повод собраться за столом. При заказе от 900 ₽ дарим ролл «Нежность».</p>
       <div className="gift-feature-actions"><div className="gift-condition"><span>Условие акции</span><strong>ЗАКАЗ ОТ 900 ₽</strong></div><button type="button" className="btn btn-tomato" onClick={()=>chooseGift('ролл «Нежность»')}>Выбрать блюда <ArrowUpRight size={17}/></button></div>
-      <p className="gift-fineprint">Сообщите о подарке в комментарии. Наличие и условия подтвердит оператор.</p>
+      <div className="today-coupon">{todayOffer?<><span className="today-coupon-label">Промокод сегодня</span><div className="today-coupon-row"><button type="button" onClick={()=>void copy(todayOffer.code)} aria-label={`Скопировать сегодняшний промокод ${todayOffer.code}`}><strong>{todayOffer.code}</strong>{copied===todayOffer.code?<Check size={16}/>:<Copy size={16}/>}</button><span className="today-coupon-discount">−{todayOffer.value}{todayOffer.type==='percent'?'%':' ₽'}</span></div><p>На товары от {formatPrice(todayOffer.minOrder)}. Введите код в корзине; совмещение с подарком подтвердит оператор.</p></>:<><span className="today-coupon-label">Промокод сегодня</span><p>{unavailable?'Не удалось проверить действующий код.':'Действующий промокод пока не опубликован.'}</p></>}</div><p className="gift-fineprint">Сообщите о подарке в комментарии. Наличие и условия подтвердит оператор.</p>
      </div>
      <div className="gift-feature-caption">Вкусный вечер<br/><span>начинается здесь</span></div>
      <div className="gift-feature-bottom"><span><Truck size={16}/>Бесплатная доставка от {formatPrice(DELIVERY_FROM)}</span><span><ShoppingBag size={16}/>Самовывоз · {ADDRESS}</span><span><Gift size={16}/>Подарок на ваш вкус</span></div>

@@ -34,14 +34,6 @@ function shop_quote($b){
  $method=$b['method']??'delivery';if(!in_array($method,['pickup','delivery'],true))throw new Exception('Выберите способ получения');$config=shop_config();$delivery=$method==='pickup'||$subtotal>=$config['deliveryFrom']?0:$config['deliveryPrice'];
  return ['items'=>$lines,'subtotal'=>$subtotal,'discount'=>$discount,'deliveryFee'=>$delivery,'total'=>$subtotal-$discount+$delivery,'promo'=>$code,'promoDetails'=>$promo,'method'=>$method];
 }
-function bank_request($endpoint,$params){
- $s=shop_settings();if(empty($s['ALFA_USER'])||empty($s['ALFA_PASSWORD']))throw new Exception('Онлайн-оплата пока не настроена');
- if($endpoint==='register.do'&&($s['ALFA_TEST_MODE']??true)!==true)throw new ShopError('Боевая онлайн-оплата отключена до согласования кассы','PAYMENT_DISABLED',409);
- $base=($s['ALFA_TEST_MODE']??true)?'https://alfa.rbsuat.com/payment/rest/':'https://payment.alfabank.ru/payment/rest/';
- if(!function_exists('curl_init'))throw new Exception('На хостинге требуется PHP cURL');
- $ch=curl_init($base.$endpoint);curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>http_build_query(array_merge(['userName'=>$s['ALFA_USER'],'password'=>$s['ALFA_PASSWORD']],$params)),CURLOPT_RETURNTRANSFER=>true,CURLOPT_CONNECTTIMEOUT=>8,CURLOPT_TIMEOUT=>25,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS]);$raw=curl_exec($ch);$status=curl_getinfo($ch,CURLINFO_HTTP_CODE);curl_close($ch);
- if($raw===false||$status!==200)throw new Exception('Банк временно недоступен. Проверьте статус заказа перед повтором.');$result=json_decode($raw,true);if(!is_array($result)||(isset($result['errorCode'])&&(int)$result['errorCode']!==0))throw new Exception('Банк не подтвердил операцию. Обратитесь к продавцу.');return $result;
-}
 function notify_order($number){
  // Serialize sends per order. Persist "sending" BEFORE request: no duplicate sends on callback retries.
  // An ambiguous crash stays "sending" and is visible to admin, never blindly retried.
@@ -54,15 +46,6 @@ function notify_order($number){
  locked_data('orders',function(&$all)use($number,$state){$all[$number]['notification']=$state;});
  }finally{flock($lock,LOCK_UN);fclose($lock);}
 }
-function verify_payment($number,$transport=null){
- $o=locked_data('orders',function(&$all)use($number){return $all[$number]??null;});if(!$o||$o['payment']!=='card'||empty($o['registrationStarted']))throw new Exception('Заказ ещё не зарегистрирован в банке');
- $s=shop_settings();if(isset($o['bankTestMode'])&&$o['bankTestMode']!==($s['ALFA_TEST_MODE']??true))throw new Exception('Режим банка изменён. Для проверки верните режим этого заказа.');
- $params=!empty($o['bankId'])?['orderId'=>$o['bankId']]:['orderNumber'=>$number];
- $r=($transport??'bank_request')('getOrderStatusExtended.do',$params);
- if((int)($r['orderStatus']??-1)===2){if((int)($r['amount']??-1)!==$o['total']*100||(string)($r['orderNumber']??'')!==$number||(isset($r['currency'])&&(int)$r['currency']!==643))throw new Exception('Данные платежа не совпадают');
- locked_data('orders',function(&$all)use($number){$all[$number]['status']='ОПЛАЧЕНО ОНЛАЙН';$all[$number]['paidAt']=$all[$number]['paidAt']??gmdate('c');});notify_order($number);return true;}return false;
-}
-
 function shop_config() {
  $s=shop_seller();return ['phone'=>$s['phone']??'','address'=>$s['pickupAddress']??'Ульяновск, ул. Водопроводная, 4','hours'=>'Ежедневно 10:00–22:50','deliveryFrom'=>(int)($s['deliveryFrom']??700),'deliveryPrice'=>(int)($s['deliveryPrice']??149)];
 }
@@ -124,15 +107,15 @@ function shop_place_order($b,$owner,$clock=null) {
  if($n['time']!=='asap'){$at=$n['time'];if(!preg_match('/^(1[0-9]|2[0-2]):[0-5][0-9]$/D',$at)||$at>='22:50')throw new ShopError('Выберите время до 22:50');$now=$clock??new DateTimeImmutable('now',new DateTimeZone('Europe/Samara'));if($at<=$now->setTimezone(new DateTimeZone('Europe/Samara'))->format('H:i'))throw new ShopError('Выбранное время уже прошло. Выберите «Как можно скорее».');}
  $q=shop_quote($n);if($n['method']==='delivery'&&strlen($n['address'])<5)throw new ShopError('Укажите адрес доставки');
  if(!is_int($n['expectedTotal'])||$n['expectedTotal']!==$q['total'])throw new ShopError('Стоимость изменилась. Обновите расчёт и подтвердите новую сумму.','PRICE_CHANGED',409,['quote'=>$q]);
- if(!in_array($n['payment'],['cash','card'],true))throw new ShopError('Выберите способ оплаты');
- if($n['payment']==='card')throw new ShopError('Онлайн-оплата отключена до согласования кассы. Выберите оплату при получении.','PAYMENT_DISABLED',409);
+ if(!in_array($n['payment'],['cash','receipt_card','receipt_transfer','card'],true))throw new ShopError('Выберите способ оплаты');
+ if($n['payment']==='card')throw new ShopError('Онлайн-оплата удалена. Выберите оплату при получении.','PAYMENT_DISABLED',409);
  return locked_data('control',function(&$control)use($key,$owner,$fingerprint,$q,$n,$clock){return locked_data('orders',function(&$all)use($key,$owner,$fingerprint,$q,$n,$clock,$control){
  foreach($all as $o)if(($o['requestId']??null)===$key){if(($o['owner']??null)!==$owner)throw new ShopError('Сеанс изменился. Уточните статус предыдущего заказа у продавца, прежде чем создавать новый.','SESSION_CHANGED',409);if(($o['fingerprint']??null)!==$fingerprint)throw new ShopError('Проверьте предыдущий заказ','IDEMPOTENCY_CONFLICT',409);return $o;}
  // Check the server clock once more immediately before committing the order.
  $state=shop_operating_state($clock,$control);if(!$state['accepting'])throw new ShopError($state['message'],'CLOSED',403);
  foreach($all as $o)if(($o['owner']??null)===$owner&&strtotime($o['createdAt'])>time()-15)throw new ShopError('Подождите 15 секунд перед следующим заказом','RATE_LIMIT',429);
  do{$number=date('Ymd').'-'.strtoupper(bin2hex(random_bytes(5)));}while(isset($all[$number]));
- $order=array_merge($q,['number'=>$number,'requestId'=>$key,'fingerprint'=>$fingerprint,'owner'=>$owner,'name'=>$n['name'],'phone'=>$n['phone'],'address'=>$n['address'],'comment'=>$n['comment'],'time'=>$n['time'],'payment'=>$n['payment'],'createdAt'=>gmdate('c'),'status'=>'Оплата при получении','fulfillment'=>'Новый','notification'=>'pending','consent'=>['at'=>gmdate('c'),'version'=>'2026-12-04','operator'=>shop_seller(),'personalData'=>true,'offer'=>true],'returnToken'=>bin2hex(random_bytes(24))]);$all[$number]=$order;return $order;
+ $order=array_merge($q,['number'=>$number,'requestId'=>$key,'fingerprint'=>$fingerprint,'owner'=>$owner,'name'=>$n['name'],'phone'=>$n['phone'],'address'=>$n['address'],'comment'=>$n['comment'],'time'=>$n['time'],'payment'=>$n['payment'],'createdAt'=>gmdate('c'),'status'=>'Оплата при получении','fulfillment'=>'Новый','notification'=>'pending','emailNotification'=>['state'=>'pending','at'=>gmdate('c')],'consent'=>['at'=>gmdate('c'),'version'=>'2026-12-04','operator'=>shop_seller(),'personalData'=>true,'offer'=>true]]);$all[$number]=$order;return $order;
  });});
 }
 
@@ -152,3 +135,5 @@ function shop_cleanup_expired() {
  foreach($all as $n=>$o)if(empty($o['anonymizedAt'])&&in_array($o['fulfillment']??'',['Завершён','Отменён'],true)&&!empty($o['fulfilledAt'])&&strtotime($o['fulfilledAt'])<time()-$days*86400){shop_anonymize_order($n);$count++;}
  return $count;
 }
+
+require_once __DIR__.'/mail-lib.php';

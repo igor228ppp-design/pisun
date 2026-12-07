@@ -172,8 +172,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
     try {
       const payload={items:cart.map(({id,qty,size})=>({id,qty,size})),method,promo:promoCode||'',...form,consent,offer,expectedTotal:quote.total};
       const requestId=await prepareOrderAttempt(payload);
-      const result=await shopRequest<{number:string,total:number,formUrl?:string}>('create',{...payload,requestId});
-      if(result.formUrl){window.location.assign(result.formUrl);return;}
+      const result=await shopRequest<{number:string,total:number}>('create',{...payload,requestId});
       setOrder({number:result.number,total:result.total,method,eta:form.time==='asap'?seller.deliveryTime:form.time,items:cartCount});
       setStage('success');clearCart();setConsent(false);setOffer(false);finishOrderAttempt();notify('Заказ сохранён. Ожидайте подтверждения продавца.');
     }catch(e){if(e instanceof ShopRequestError&&['CLOSED','PRICE_CHANGED','UNAVAILABLE','INVALID','PAYMENT_DISABLED'].includes(e.code))finishOrderAttempt();if(e instanceof ShopRequestError&&e.code==='PRICE_CHANGED'){setQuote(null);setPriceConfirmed(false);}setErrors({submit:(e as Error).message});}finally{setSubmitting(false);}
@@ -652,7 +651,9 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                   <div className="grid grid-cols-2 gap-2">
                     {[
 
-                      { key: "cash", label: "При получении", icon: ShoppingBag, hint: "картой или наличными" },
+                      { key: "cash", label: "Наличные", icon: ShoppingBag, hint: "при получении" },
+                      { key: "receipt_card", label: "Картой", icon: ShoppingBag, hint: "курьеру / на самовывозе" },
+                      { key: "receipt_transfer", label: "Переводом", icon: ShoppingBag, hint: "при получении" },
                     ].map((option) => (
                       <button
                         key={option.key}
@@ -745,7 +746,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
                 )}
               </button>
               <p className="mt-2 text-center text-[9.5px] leading-relaxed text-muted">
-                Оплата при получении — наличными или картой. Онлайн-оплата пока недоступна.
+                Оплата при получении — наличными, картой или переводом курьеру / при самовывозе.
               </p>
             </div>
           </form>

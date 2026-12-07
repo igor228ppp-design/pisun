@@ -27,7 +27,7 @@ try {
         if ($action === 'session') reply(200, ['authenticated'=>$authenticated, 'csrf'=>$_SESSION['csrf']]);
         if ($authenticated && $action === 'backups') reply(200,shop_backups());
         if ($authenticated && $action === 'control') reply(200,shop_public_state());
-        if ($authenticated && $action === 'settings') { $settings=shop_settings();$settings['ALFA_PASSWORD_SET']=!empty($settings['ALFA_PASSWORD']);$settings['TG_BOT_TOKEN_SET']=!empty($settings['TG_BOT_TOKEN']);unset($settings['ALFA_PASSWORD'],$settings['TG_BOT_TOKEN'],$settings['ADMIN_PASSWORD_HASH']);reply(200,$settings); }
+        if ($authenticated && $action === 'settings') { $settings=shop_settings();$settings['SMTP_PASSWORD_SET']=!empty($settings['SMTP_PASSWORD']);$settings['TG_BOT_TOKEN_SET']=!empty($settings['TG_BOT_TOKEN']);foreach(array_keys($settings) as $k)if(strpos($k,'ALFA_')===0||in_array($k,['SMTP_PASSWORD','TG_BOT_TOKEN','ADMIN_PASSWORD_HASH'],true))unset($settings[$k]);reply(200,$settings); }
         if ($authenticated && $action === 'promocodes') reply(200,locked_data('promocodes',function(&$v){return (object)$v;}));
         if ($authenticated && $action === 'orders') reply(200,locked_data('orders',function(&$v){$rows=array_reverse(array_values($v));foreach($rows as &$r)unset($r['owner'],$r['requestId'],$r['fingerprint'],$r['returnToken'],$r['formUrl']);return $rows;}));
         if ($action !== 'session' && !$authenticated) reply(401,['error'=>'Войдите в кабинет']);
@@ -66,18 +66,23 @@ try {
         $hash=password_hash($next,PASSWORD_DEFAULT);locked_data('settings',function(&$s)use($hash){$s['ADMIN_PASSWORD_HASH']=$hash;});session_regenerate_id(true);$_SESSION['credential']=hash('sha256',$hash);reply(200,['ok'=>true]);
     }
     if ($action === 'settings') {
-        $fields=['ALFA_USER','ALFA_PASSWORD','TG_BOT_TOKEN','TG_CHAT_ID'];
-        foreach($fields as $key)if(isset($body[$key])&&(!is_string($body[$key])||strlen($body[$key])>512))reply(400,['error'=>'Некорректные настройки']);
+        $mail=shop_mail_validate($body);
+        foreach(['TG_BOT_TOKEN','TG_CHAT_ID'] as $key)if(isset($body[$key])&&(!is_string($body[$key])||strlen($body[$key])>512))reply(400,['error'=>'Некорректные настройки Telegram']);
         if(!empty($body['TG_BOT_TOKEN'])&&!preg_match('/^\d+:[A-Za-z0-9_-]+$/D',$body['TG_BOT_TOKEN']))reply(400,['error'=>'Некорректный токен Telegram']);
-        if(!empty($body['TG_CHAT_ID'])&&!preg_match('/^-?\d+$/D',$body['TG_CHAT_ID']))reply(400,['error'=>'Укажите числовой TG_CHAT_ID']);
-        locked_data('settings',function(&$s)use($body,$fields){foreach($fields as $key)if(isset($body[$key])&&($body[$key]!==''||!in_array($key,['ALFA_PASSWORD','TG_BOT_TOKEN'],true)))$s[$key]=trim($body[$key]);if(!empty($body['clearSecrets'])){unset($s['ALFA_PASSWORD'],$s['TG_BOT_TOKEN']);}$s['ALFA_TEST_MODE']=($body['ALFA_TEST_MODE']??true)===true;});
-        reply(200,['ok'=>true]);
+        if(!empty($body['TG_CHAT_ID'])&&!preg_match('/^-?\d+$/D',$body['TG_CHAT_ID']))reply(400,['error'=>'Укажите числовой номер чата']);
+        locked_data('settings',function(&$s)use($body,$mail){foreach($mail as $k=>$v)if($k!=='SMTP_PASSWORD'||$v!=='')$s[$k]=$v;foreach(['TG_BOT_TOKEN','TG_CHAT_ID'] as $k)if(isset($body[$k])&&($k!=='TG_BOT_TOKEN'||$body[$k]!==''))$s[$k]=trim($body[$k]);if(!empty($body['clearSmtpPassword']))unset($s['SMTP_PASSWORD']);if(!empty($body['clearSecrets']))unset($s['TG_BOT_TOKEN']);foreach(array_keys($s) as $k)if(strpos($k,'ALFA_')===0)unset($s[$k]);});reply(200,['ok'=>true]);
     }
+    if($action==='testemail'){
+        locked_data('mail-test-rate',function(&$v){if(($v['at']??0)>time()-30)throw new ShopError('Подождите 30 секунд перед повторным тестом');$v['at']=time();});
+        $s=shop_settings();$cfg=shop_mail_config($s);$out=[];foreach($cfg['to'] as $to){try{shop_mail_send_one($s,$to,['subject'=>'Проверка почты — Мега Суши 73','html'=>'<html lang="ru"><meta charset="UTF-8"><body style="font:16px Arial;background:#fffaf1;padding:30px"><h1 style="color:#800020">Мега Суши 73</h1><p>Тестовое письмо. Если оно пришло, настройки отправки работают.</p><p>Проверьте также папку «Спам» и SPF/DKIM/DMARC домена.</p></body></html>','text'=>'Тестовое письмо Мега Суши 73. Проверьте также Спам и SPF/DKIM/DMARC домена.'],bin2hex(random_bytes(16)));$out[$to]='Сервер принял письмо';}catch(ShopMailError $e){$out[$to]=$e->getMessage();}}reply(200,['results'=>$out]);
+    }
+    if($action==='emailorder'){reply(200,shop_email_order((string)($body['number']??''),true));}
     if ($action === 'promocodes') {
+        if(isset($body['featured'])&&!is_bool($body['featured']))reply(400,['error'=>'Проверьте отметку главного промокода']);
         $code=strtoupper(trim((string)($body['code']??'')));
         if(!preg_match('/^[A-Z0-9_-]{2,32}$/D',$code))reply(400,['error'=>'Код: 2–32 латинские буквы, цифры, дефис или подчёркивание']);
         if(empty($body['delete'])&&(!in_array($body['type']??'',['percent','fixed'],true)||!is_int($body['value']??null)||$body['value']<1||$body['value']>1000000||(($body['type']??'')==='percent'&&$body['value']>100)||!is_int($body['minOrder']??null)||$body['minOrder']<0||$body['minOrder']>1000000))reply(400,['error'=>'Проверьте скидку и минимальную сумму']);
-        locked_data('promocodes',function(&$v)use($body,$code){if(!empty($body['delete']))unset($v[$code]);else $v[$code]=['type'=>$body['type'],'value'=>$body['value'],'minOrder'=>$body['minOrder'],'active'=>($body['active']??false)===true];});reply(200,['ok'=>true]);
+        locked_data('promocodes',function(&$v)use($body,$code){if(!empty($body['delete']))unset($v[$code]);else {if(!empty($body['featured']))foreach($v as &$entry)$entry['featured']=false;unset($entry);$v[$code]=['type'=>$body['type'],'value'=>$body['value'],'minOrder'=>$body['minOrder'],'active'=>($body['active']??false)===true,'featured'=>($body['featured']??false)===true];}});reply(200,['ok'=>true]);
     }
     if ($action === 'control') {
         if(!is_bool($body['paused']??null))reply(400,['error'=>'Выберите состояние приёма']);
@@ -92,7 +97,6 @@ try {
     }
     if ($action === 'anonymize') {shop_anonymize_order((string)($body['number']??''));reply(200,['ok'=>true]);}
     if ($action === 'cleanup') {reply(200,['ok'=>true,'count'=>shop_cleanup_expired()]);}
-    if ($action === 'checkpayment') { $paid=verify_payment((string)($body['number']??''));reply(200,['ok'=>true,'paid'=>$paid]); }
     if ($action === 'seller') {
         $fields=['name','inn','ogrn','address','phone','email','siteUrl','hours','deliveryArea','deliveryTime','retentionDays','pickupAddress','deliveryFrom','deliveryPrice','vkUrl','telegramUrl'];$seller=[];
         foreach($fields as $key){$v=trim((string)($body[$key]??(shop_seller()[$key]??(['deliveryFrom'=>'700','deliveryPrice'=>'149','pickupAddress'=>'Ульяновск, ул. Водопроводная, 4'][$key]??''))));if(strlen($v)>1500)reply(400,['error'=>'Слишком длинное поле']);$seller[$key]=$v;}

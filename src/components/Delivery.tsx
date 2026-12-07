@@ -113,7 +113,7 @@ export function Delivery({ onGoMenu }: { onGoMenu: () => void }) {
                   <div>
                     <p className="text-[12px] font-medium">Оплата</p>
                     <p className="mt-1 text-[11px] leading-relaxed text-cream/50">
-                      Картой онлайн, СБП, курьеру или наличными при получении.
+                      Наличными, картой или переводом курьеру / при самовывозе.
                     </p>
                   </div>
                 </div>

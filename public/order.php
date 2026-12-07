@@ -21,6 +21,7 @@ try {
  try{$o=shop_place_order($b,hash('sha256',$_SESSION['order_owner']));}finally{flock($lock,LOCK_UN);fclose($lock);}
  session_write_close();
  // Notification failure must not turn an already-saved order into an apparent failure.
+ try{shop_email_order($o['number']);}catch(Throwable $e){error_log('Order saved; email requires administrator review');}
  try{notify_order($o['number']);}catch(Throwable $e){error_log('Order saved; notification requires review');}
  shop_reply(200,['number'=>$o['number'],'total'=>$o['total'],'status'=>$o['status'],'fulfillment'=>$o['fulfillment']??'Новый']);
 }catch(ShopError $e){shop_reply($e->getCode(),array_merge(['error'=>$e->getMessage(),'code'=>$e->kind],$e->details));}

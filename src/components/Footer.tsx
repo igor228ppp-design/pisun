@@ -195,7 +195,7 @@ export function Footer({ onGoMenu }: { onGoMenu: (category: CategoryId | "all") 
               Условия заказа — в публичной оферте
             </span>
             <span className="flex items-center gap-1.5">
-              {["МИР", "Visa", "Mastercard", "СБП"].map((method) => (
+              {["Наличные", "Карта", "Перевод"].map((method) => (
                 <span
                   key={method}
                   className="rounded border border-cream/12 px-1.5 py-0.5 font-mono text-[7.5px] tracking-wide text-cream/40"

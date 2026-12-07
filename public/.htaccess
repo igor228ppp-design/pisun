@@ -1,4 +1,4 @@
 Options -Indexes
-<FilesMatch "^(settings|orders|promocodes|control)\.json$|^\.menu|^(shop-lib|maintenance)\.php$">
+<FilesMatch "^(settings|orders|promocodes|control)\.json$|^\.menu|^(shop-lib|mail-lib|maintenance)\.php$">
  Require all denied
 </FilesMatch>
