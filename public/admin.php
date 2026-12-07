@@ -27,7 +27,7 @@ try {
         if ($action === 'session') reply(200, ['authenticated'=>$authenticated, 'csrf'=>$_SESSION['csrf']]);
         if ($authenticated && $action === 'backups') reply(200,shop_backups());
         if ($authenticated && $action === 'control') reply(200,shop_public_state());
-        if ($authenticated && $action === 'settings') { $settings=shop_settings();$settings['SMTP_PASSWORD_SET']=!empty($settings['SMTP_PASSWORD']);$settings['TG_BOT_TOKEN_SET']=!empty($settings['TG_BOT_TOKEN']);foreach(array_keys($settings) as $k)if(strpos($k,'ALFA_')===0||in_array($k,['SMTP_PASSWORD','TG_BOT_TOKEN','ADMIN_PASSWORD_HASH'],true))unset($settings[$k]);reply(200,$settings); }
+        if ($authenticated && $action === 'settings') { $settings=shop_settings();$settings+=['ORDER_EMAILS'=>SHOP_ORDER_EMAIL_DEFAULT,'MAIL_FROM'=>SHOP_ORDER_EMAIL_DEFAULT];$settings['SMTP_PASSWORD_SET']=!empty($settings['SMTP_PASSWORD']);$settings['TG_BOT_TOKEN_SET']=!empty($settings['TG_BOT_TOKEN']);foreach(array_keys($settings) as $k)if(strpos($k,'ALFA_')===0||in_array($k,['SMTP_PASSWORD','TG_BOT_TOKEN','ADMIN_PASSWORD_HASH'],true))unset($settings[$k]);reply(200,$settings); }
         if ($authenticated && $action === 'promocodes') reply(200,locked_data('promocodes',function(&$v){return (object)$v;}));
         if ($authenticated && $action === 'orders') reply(200,locked_data('orders',function(&$v){$rows=array_reverse(array_values($v));foreach($rows as &$r)unset($r['owner'],$r['requestId'],$r['fingerprint'],$r['returnToken'],$r['formUrl']);return $rows;}));
         if ($action !== 'session' && !$authenticated) reply(401,['error'=>'Войдите в кабинет']);
@@ -74,7 +74,7 @@ try {
     }
     if($action==='testemail'){
         locked_data('mail-test-rate',function(&$v){if(($v['at']??0)>time()-30)throw new ShopError('Подождите 30 секунд перед повторным тестом');$v['at']=time();});
-        $s=shop_settings();$cfg=shop_mail_config($s);$out=[];foreach($cfg['to'] as $to){try{shop_mail_send_one($s,$to,['subject'=>'Проверка почты — Мега Суши 73','html'=>'<html lang="ru"><meta charset="UTF-8"><body style="font:16px Arial;background:#fffaf1;padding:30px"><h1 style="color:#800020">Мега Суши 73</h1><p>Тестовое письмо. Если оно пришло, настройки отправки работают.</p><p>Проверьте также папку «Спам» и SPF/DKIM/DMARC домена.</p></body></html>','text'=>'Тестовое письмо Мега Суши 73. Проверьте также Спам и SPF/DKIM/DMARC домена.'],bin2hex(random_bytes(16)));$out[$to]='Сервер принял письмо';}catch(ShopMailError $e){$out[$to]=$e->getMessage();}}reply(200,['results'=>$out]);
+        $s=shop_settings();$cfg=shop_mail_config($s);$out=[];foreach($cfg['to'] as $to){try{shop_mail_send_one($s,$to,shop_test_order_letter(),bin2hex(random_bytes(16)));$out[$to]='Сервер принял письмо';}catch(ShopMailError $e){$out[$to]=$e->getMessage();}}reply(200,['results'=>$out]);
     }
     if($action==='emailorder'){reply(200,shop_email_order((string)($body['number']??''),true));}
     if ($action === 'promocodes') {

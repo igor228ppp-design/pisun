@@ -1,7 +1,7 @@
 import {useEffect,useState,type FormEvent} from 'react';
 import {api} from '../admin';
 type Mail={ORDER_EMAILS:string;MAIL_FROM:string;MAIL_MODE:string;SMTP_HOST:string;SMTP_PORT:string;SMTP_USER:string;SMTP_PASSWORD:string;SMTP_ENCRYPTION:string;SMTP_PASSWORD_SET?:boolean;clearSmtpPassword?:boolean};
-const defaults:Mail={ORDER_EMAILS:'',MAIL_FROM:'',MAIL_MODE:'auto',SMTP_HOST:'',SMTP_PORT:'587',SMTP_USER:'',SMTP_PASSWORD:'',SMTP_ENCRYPTION:'tls'};
+const defaults:Mail={ORDER_EMAILS:'admin@mega-sushi-73.ru',MAIL_FROM:'admin@mega-sushi-73.ru',MAIL_MODE:'auto',SMTP_HOST:'',SMTP_PORT:'587',SMTP_USER:'',SMTP_PASSWORD:'',SMTP_ENCRYPTION:'tls'};
 export function MailSettings({onDirty}:{onDirty:(v:boolean)=>void}){
  const [s,setS]=useState<Mail>(defaults),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
  useEffect(()=>{let active=true;api<Partial<Mail>>('/api/settings').then(r=>{if(active)setS({...defaults,...Object.fromEntries(Object.entries(r).filter(([k])=>k in defaults||k==='SMTP_PASSWORD_SET')),SMTP_PASSWORD:''});}).catch(()=>{if(active)setError('Не удалось загрузить почтовые настройки');});return()=>{active=false;};},[]);
@@ -20,5 +20,5 @@ export function MailSettings({onDirty}:{onDirty:(v:boolean)=>void}){
  <label className="admin-check"><input type="checkbox" checked={!!s.clearSmtpPassword} onChange={e=>change('clearSmtpPassword',e.target.checked)}/>Удалить сохранённый SMTP-пароль</label>
  <button disabled={busy}>Сохранить настройки почты</button></form>
  <button type="button" className="admin-secondary" disabled={busy} onClick={async()=>{setBusy(true);setError('');setMessage('');try{const r=await api<{results:Record<string,string>}>('/api/testemail',{});setMessage(Object.entries(r.results).map(([to,result])=>`${to}: ${result}`).join(' · '));}catch(e){setError((e as Error).message);}finally{setBusy(false);}}}>Отправить тестовое письмо</button>
- <p className="admin-hint">Тест использует сохранённые настройки. «Сервер принял» не означает доставку во «Входящие». Проверьте ящик и «Спам». Для домена нужны SPF, DKIM и DMARC — SMTP сам по себе не гарантирует отсутствие спама.</p>{message&&<p role="status" className="admin-success">{message}</p>}{error&&<p role="alert" className="admin-error">{error}</p>}</section>;
+ <p className="admin-hint">Тест использует сохранённые настройки и отправляет пример заказа с пометкой «ТЕСТ — не готовить». Настоящий заказ при этом не создаётся. «Сервер принял» не означает доставку во «Входящие». Проверьте ящик и «Спам». Для домена нужны SPF, DKIM и DMARC — SMTP сам по себе не гарантирует отсутствие спама.</p>{message&&<p role="status" className="admin-success">{message}</p>}{error&&<p role="alert" className="admin-error">{error}</p>}</section>;
 }

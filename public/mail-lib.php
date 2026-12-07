@@ -1,5 +1,6 @@
 <?php
 if(!defined('SHOP_ENTRY')){http_response_code(404);exit;}
+const SHOP_ORDER_EMAIL_DEFAULT='admin@mega-sushi-73.ru';
 class ShopMailError extends Exception {public $uncertain;function __construct($message,$uncertain=false){parent::__construct($message);$this->uncertain=$uncertain;}}
 function shop_mail_addresses($value){
  if(!is_string($value)||strlen($value)>1500||preg_match('/[\r\n\x00]/',$value))throw new ShopError('Проверьте email для приёма заказов');
@@ -17,7 +18,7 @@ function shop_mail_validate($b){
  return $r;
 }
 function shop_mail_config($s){
- $to=shop_mail_addresses($s['ORDER_EMAILS']??'');$from=$s['MAIL_FROM']??'';
+ $to=shop_mail_addresses($s['ORDER_EMAILS']??SHOP_ORDER_EMAIL_DEFAULT);$from=$s['MAIL_FROM']??SHOP_ORDER_EMAIL_DEFAULT;
  if(!$to)throw new ShopMailError('Email для приёма заказов не настроен');
  if(count(shop_mail_addresses($from))!==1)throw new ShopMailError('Не настроен email отправителя');
  $mode=$s['MAIL_MODE']??'auto';$smtp=$mode==='smtp'||($mode==='auto'&&!empty($s['SMTP_HOST']));
@@ -28,18 +29,26 @@ function shop_mail_config($s){
 function shop_mail_payment($payment){return $payment==='receipt_card'?'Картой при получении':($payment==='receipt_transfer'?'Переводом при получении':'Наличными при получении');}
 function shop_order_letter($o){
  $e=function($s){return htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');};$money=function($v){return number_format((float)$v,0,',',' ').' ₽';};
- $time=(new DateTimeImmutable($o['createdAt']))->setTimezone(new DateTimeZone('Europe/Samara'))->format('d.m.Y H:i');
- $title='Новый заказ #'.$o['number'].' на сумму '.$money($o['total']).' — Мега Суши 73';
- $details=['Оформлен (Ульяновск, UTC+4)'=>$time,'Получение'=>$o['method']==='pickup'?'Самовывоз':'Доставка','Желаемое время'=>$o['time']??'asap','Адрес'=>$o['method']==='pickup'?($o['consent']['operator']['pickupAddress']??shop_config()['address']):$o['address'],'Имя'=>$o['name'],'Телефон'=>$o['phone'],'Комментарий'=>$o['comment']?:'—','Оплата'=>shop_mail_payment($o['payment'])];
- if($details['Желаемое время']==='asap')$details['Желаемое время']='Как можно скорее';
- $html='<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;background:#f4ede3;color:#191814;font:15px Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" style="max-width:660px;background:#fffaf1;border-radius:20px;overflow:hidden" cellpadding="24" cellspacing="0"><tr><td style="background:#800020;color:#fffaf1"><p style="margin:0 0 12px;font-size:12px;letter-spacing:2px">МЕГА СУШИ 73 · НОВЫЙ ЗАКАЗ</p><h1 style="font-size:25px;margin:0">Заказ #'.$e($o['number']).'</h1><p style="margin-bottom:0;font-size:22px">'.$e($money($o['total'])).'</p></td></tr><tr><td><h2 style="font-size:19px;color:#800020">Информация о заказе</h2><table width="100%" cellpadding="7" cellspacing="0" style="font-size:14px">';
- $text=$title."\n\n";
- foreach($details as $k=>$v){$value=nl2br($e($v));if($k==='Телефон')$value='<a href="tel:'.$e('+'.preg_replace('/^8(?=\d{10}$)/','7',preg_replace('/\D/','',$v))).'" style="color:#800020">'.$e($v).'</a>';$html.='<tr><td style="color:#776c63;vertical-align:top;width:38%">'.$e($k).'</td><td style="overflow-wrap:anywhere">'.$value.'</td></tr>';$text.=$k.': '.$v."\n";}
- $html.='</table><h2 style="font-size:19px;color:#800020;margin-top:28px">Состав заказа</h2><table width="100%" cellpadding="9" cellspacing="0" style="border-collapse:collapse;font-size:13px"><tr style="background:#f2e7d8"><th align="left">Блюдо</th><th>Кол-во</th><th align="right">Цена</th><th align="right">Сумма</th></tr>';$text.="\nСостав заказа:\n";
- foreach($o['items'] as $p){$name=$p['name'].(!empty($p['size'])?' · '.$p['size']:'');$html.='<tr><td style="border-bottom:1px solid #eee">'.$e($name).'</td><td align="center">'.$e($p['qty']).'</td><td align="right">'.$e($money($p['price'])).'</td><td align="right">'.$e($money($p['price']*$p['qty'])).'</td></tr>';$text.=$name.' × '.$p['qty'].' · '.$money($p['price']).' = '.$money($p['price']*$p['qty'])."\n";}
- foreach(['Товары'=>$o['subtotal']??$o['total'],'Скидка'.(!empty($o['promo'])?' ('.$o['promo'].')':'')=>-($o['discount']??0),'Доставка'=>$o['deliveryFee']??0,'Итого'=>$o['total']] as $label=>$value){$html.='<tr><td colspan="3" style="padding-top:12px"><strong>'.$e($label).'</strong></td><td align="right"><strong>'.$e($money($value)).'</strong></td></tr>';$text.=$label.': '.$money($value)."\n";}
- $html.='</table><p style="margin-top:28px;font-size:12px;color:#776c63">Письмо для сотрудников магазина. Не пересылайте персональные данные посторонним. Оплата — только при получении.</p></td></tr></table></td></tr></table></body></html>';
+ $time=(new DateTimeImmutable($o['createdAt']))->setTimezone(new DateTimeZone('Europe/Samara'))->format('d.m.Y H:i');$test=!empty($o['isTest']);
+ $title=($test?'[ТЕСТ — НЕ ГОТОВИТЬ] ':'').'Новый заказ #'.$o['number'].' на сумму '.$money($o['total']).' — Мега Суши 73';
+ $address=$o['method']==='pickup'?($o['consent']['operator']['pickupAddress']??shop_config()['address']):$o['address'];
+ $phone='+'.preg_replace('/^8(?=\d{10}$)/','7',preg_replace('/\D/','',$o['phone']));$when=($o['time']??'asap')==='asap'?'Как можно скорее':$o['time'];
+ $border='border:1px solid #dedede;padding:12px;text-align:left;vertical-align:top;';
+ $html='<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;background:#f6f6f6;color:#555;font:14px Arial,sans-serif;line-height:1.6"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 10px"><table role="presentation" width="100%" style="max-width:640px;background:#fff;border:1px solid #eee" cellpadding="0" cellspacing="0"><tr><td style="background:#800020;padding:30px;color:#fff"><p style="font-size:11px;letter-spacing:2px;margin:0 0 12px;color:#fff">МЕГА СУШИ 73</p><h1 style="font-size:26px;font-weight:400;line-height:1.3;margin:0;color:#fff">Новый заказ: № '.$e($o['number']).'</h1></td></tr><tr><td style="padding:30px">';
+ if($test)$html.='<p style="padding:14px;border:2px solid #800020;background:#fff1f3;color:#800020;font-weight:bold">ТЕСТОВОЕ ПИСЬМО — НЕ ГОТОВИТЬ И НЕ ДОСТАВЛЯТЬ.<br>Это пример оформления, заказа в системе нет.</p>';
+ $html.='<p style="margin:0 0 18px">Вы получили '.($test?'тестовый пример заказа':'новый заказ').' от <strong>'.$e($o['name']).'</strong>.</p><h2 style="font-size:17px;color:#800020;margin:0 0 16px">Заказ № '.$e($o['number']).' <span style="white-space:nowrap">('.$e($time).')</span></h2><p style="font-size:12px;color:#777;margin:-8px 0 16px">Время по Ульяновску · UTC+4</p><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px"><tr><th style="'.$border.'">Товар</th><th style="'.$border.'">Кол-во</th><th style="'.$border.'">Цена</th><th style="'.$border.'">Сумма</th></tr>';
+ $text=$title."\n".($test?"ТЕСТОВОЕ ПИСЬМО — НЕ ГОТОВИТЬ И НЕ ДОСТАВЛЯТЬ. Заказ не создан.\n":'')."\nОформлен (Ульяновск, UTC+4): ".$time."\nСостав заказа:\n";
+ foreach($o['items'] as $p){$name=$p['name'].(!empty($p['size'])?' · '.$p['size']:'');$html.='<tr><td style="'.$border.'overflow-wrap:anywhere">'.$e($name).'</td><td style="'.$border.'">'.$e($p['qty']).'</td><td style="'.$border.'">'.$e($money($p['price'])).'</td><td style="'.$border.'">'.$e($money($p['price']*$p['qty'])).'</td></tr>';$text.=$name.' × '.$p['qty'].' · '.$money($p['price']).' = '.$money($p['price']*$p['qty'])."\n";}
+ $rows=['Подытог'=>$money($o['subtotal']??$o['total'])];
+ if(!empty($o['discount']))$rows['Скидка'.(!empty($o['promo'])?' ('.$o['promo'].')':'')]=$money(-$o['discount']);
+ $rows['Доставка']=$money($o['deliveryFee']??0);$rows['Метод оплаты']=shop_mail_payment($o['payment']);$rows['Всего']=$money($o['total']);$rows['Получение']=$o['method']==='pickup'?'Самовывоз':'Доставка';$rows['Желаемое время']=$when;$rows['Примечание']=$o['comment']?:'—';
+ foreach($rows as $label=>$value){$html.='<tr><th colspan="2" style="'.$border.($label==='Всего'?'color:#800020;':'').'">'.$e($label).':</th><td colspan="2" style="'.$border.($label==='Всего'?'font-weight:bold;color:#800020;':'').'overflow-wrap:anywhere">'.nl2br($e($value)).'</td></tr>';$text.=$label.': '.$value."\n";}
+ $html.='</table><h2 style="font-size:19px;color:#800020;margin:30px 0 12px">Контакты клиента</h2><p style="margin:0;overflow-wrap:anywhere">'.$e($o['name']).'<br>'.nl2br($e($address)).'<br><a style="color:#800020;text-decoration:underline" href="tel:'.$e($phone).'">'.$e($o['phone']).'</a></p><p style="font-size:11px;color:#888;border-top:1px solid #eee;padding-top:18px;margin-top:28px">Письмо для сотрудников магазина. Не пересылайте персональные данные посторонним. Оплата — только при получении.</p></td></tr></table></td></tr></table></body></html>';
+ $text.="\nКонтакты клиента:\nИмя: ".$o['name']."\nАдрес: ".$address."\nТелефон: ".$o['phone'];
  return ['subject'=>$title,'html'=>$html,'text'=>$text];
+}
+function shop_test_order_letter(){
+ return shop_order_letter(['number'=>'TEST-'.date('His'),'createdAt'=>gmdate('c'),'isTest'=>true,'method'=>'delivery','time'=>'asap','payment'=>'cash','name'=>'ТЕСТОВЫЙ КЛИЕНТ','phone'=>'70000000000','address'=>'Тестовый адрес — не доставлять','comment'=>'Проверка оформления письма. Ничего готовить не нужно.','items'=>[['name'=>'Тестовое блюдо','qty'=>1,'price'=>100]],'subtotal'=>100,'discount'=>0,'deliveryFee'=>0,'total'=>100]);
 }
 function shop_mail_header($value){
  // RFC 2047 encoded words limited to 75 chars, without requiring mbstring.
