@@ -9,7 +9,7 @@ try {
  // At most one daily snapshot of menu and operational data, always inside private storage.
  $dir=private_dir().'/daily';if(!is_dir($dir))mkdir($dir,0700,true);if(file_put_contents($dir.'/.htaccess',"Require all denied\n")===false)throw new Exception("Cannot protect daily backups");
  $target=$dir.'/'.date('Y-m-d').'.json';if(!is_file($target)){
-  $snapshot=['menu'=>shop_menu()];foreach(['orders','settings','promocodes','control'] as $name)$snapshot[$name]=locked_data($name,function(&$v){return $v;});
+  $snapshot=['menu'=>shop_menu()];foreach(['orders','settings','promocodes','control','campaigns'] as $name)$snapshot[$name]=$name==='campaigns'?['items'=>shop_campaigns()]:locked_data($name,function(&$v){return $v;});
   $temp=tempnam($dir,'.daily-');$json=json_encode($snapshot,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);if(file_put_contents($temp,$json)===false||!chmod($temp,0600)||!rename($temp,$target))throw new Exception('Daily backup failed');
  }
  // Keep 14 daily backups. These contain personal data: include them in retention procedures.

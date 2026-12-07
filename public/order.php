@@ -3,7 +3,8 @@ const SHOP_ENTRY=true;require __DIR__.'/shop-lib.php';
 ini_set('display_errors','0');ini_set('session.use_strict_mode','1');
 try {
  $action=$_GET['action']??'create';
- if($_SERVER['REQUEST_METHOD']==='GET'&&in_array($action,['state','catalog','promos'],true)) {
+ if($_SERVER['REQUEST_METHOD']==='GET'&&in_array($action,['state','catalog','promos','campaigns'],true)) {
+  if($action==='campaigns')shop_reply(200,shop_public_campaigns());
   if($action==='promos'){$active=[];foreach(locked_data('promocodes',function(&$v){return $v;}) as $code=>$p)if(!empty($p['active']))$active[]=array_merge(['code'=>$code],$p);shop_reply(200,$active);}
   $lock=fopen(__DIR__.'/.menu.lock','c');if(!$lock||!flock($lock,LOCK_SH))throw new Exception('Menu lock');
   try{$state=shop_public_state();if($action==='catalog')$state['records']=shop_menu();}finally{flock($lock,LOCK_UN);fclose($lock);}shop_reply(200,$state);

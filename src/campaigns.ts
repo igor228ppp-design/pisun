@@ -1,0 +1,1 @@
+export type Campaign={id:string;title:string;accent:string;label:string;description:string;minOrder:number;productId:string;image:string;resolvedImage?:string;buttonText:string;active:boolean;featured:boolean;tone:'orange'|'green'|'plum';position:number};

@@ -1,5 +1,5 @@
 <?php
-$root=sys_get_temp_dir().'/mega-mail-'.bin2hex(random_bytes(5));mkdir($root);mkdir($root.'/site');putenv('SHOP_PRIVATE_DIR='.$root.'/private');foreach(['shop-lib.php','mail-lib.php'] as $f)copy(__DIR__.'/../public/'.$f,$root.'/site/'.$f);
+$root=sys_get_temp_dir().'/mega-mail-'.bin2hex(random_bytes(5));mkdir($root);mkdir($root.'/site');putenv('SHOP_PRIVATE_DIR='.$root.'/private');foreach(['shop-lib.php','mail-lib.php','campaign-lib.php'] as $f)copy(__DIR__.'/../public/'.$f,$root.'/site/'.$f);
 file_put_contents($root.'/site/menu.json','[]');const SHOP_ENTRY=true;require $root.'/site/shop-lib.php';
 function must($v,$m){if(!$v)throw new Exception($m);}
 function bad($fn){try{$fn();}catch(ShopError $e){return;}throw new Exception('Expected invalid settings');}

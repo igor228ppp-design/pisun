@@ -9,7 +9,9 @@ export function Admin() {
   useCatalogVersion();
   const [businessDirty,setBusinessDirty]=useState(false);
   const [promoRequest,setPromoRequest]=useState(0);
-  const openPromos=()=>{if((dirty||businessDirty)&&!confirm('Перейти к промокодам без сохранения текущих изменений?'))return;setSelected(null);setDraft(null);setBusinessDirty(false);setPromoRequest(n=>n+1);};
+  const [campaignRequest,setCampaignRequest]=useState(0);
+  const openPromos=()=>{if((dirty||businessDirty)&&!confirm('Перейти к промокодам без сохранения текущих изменений?'))return;setSelected(null);setDraft(null);setBusinessDirty(false);setCampaignRequest(0);setPromoRequest(n=>n+1);};
+  const openCampaigns=()=>{if((dirty||businessDirty)&&!confirm('Перейти к акциям без сохранения текущих изменений?'))return;setSelected(null);setDraft(null);setBusinessDirty(false);setPromoRequest(0);setCampaignRequest(n=>n+1);};
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(true);
   const [password, setPassword] = useState('');
@@ -76,11 +78,11 @@ export function Admin() {
         <button disabled={busy}>{busy?'Подождите…':'Войти'}</button>
         <p className="admin-hint">Забыли пароль? Обратитесь к человеку, который обслуживает сайт.</p>
       </form> : <>
-        <section className="admin-card admin-promo-shortcut"><div><h2>Промокоды и скидки</h2><p>Добавляйте новые коды, меняйте скидки и выбирайте промокод дня для сайта.</p></div><button type="button" disabled={busy} onClick={openPromos}>Промокоды — добавить / изменить</button></section>
+        <section className="admin-card admin-promo-shortcut"><div><h2>Промокоды и акции</h2><p>Добавляйте промокоды и карточки акций, меняйте описания и фотографии.</p></div><div className="admin-actions"><button type="button" disabled={busy} onClick={openPromos}>Промокоды — добавить / изменить</button><button type="button" disabled={busy} onClick={openCampaigns}>Акции — добавить / изменить</button></div></section>
         <div className="admin-intro"><div><h2>Цены и блюда</h2><p>1. Найдите блюдо → 2. Измените данные → 3. Нажмите «Сохранить».</p></div><button className="admin-secondary" disabled={busy} onClick={async()=>{if((dirty||businessDirty)&&!confirm('Выйти без сохранения изменений?'))return;try{await api('/api/logout',{});setAuthenticated(false);setSelected(null);setDraft(null);}catch(e){setError((e as Error).message);}}}>Выйти из кабинета</button></div>
         {message && <p role="status" className="admin-success">✓ {message}</p>}
         {error && <p role="alert" className="admin-error">{error}</p>}
-        {!draft && <><AdminOperations/><AdminBusiness onDirty={setBusinessDirty} promoRequest={promoRequest}/></>}
+        {!draft && <><AdminOperations/><AdminBusiness onDirty={setBusinessDirty} promoRequest={promoRequest} campaignRequest={campaignRequest}/></>}
         {!currentRevision()&&<p className="admin-error">Актуальное меню не загружено. Не редактируйте старые цены. Восстановите меню из копии выше и обновите страницу.</p>}
         {draft ? <form onSubmit={save} className="admin-card admin-editor">
           <button type="button" className="admin-secondary" onClick={()=>choose(null)}>← К списку блюд</button>

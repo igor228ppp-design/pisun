@@ -1,7 +1,7 @@
 <?php
 // Isolated filesystem, no real orders or external APIs. No source menu is modified.
 $root=sys_get_temp_dir().'/mega-ops-'.bin2hex(random_bytes(6));mkdir($root);mkdir($root.'/site');putenv('SHOP_PRIVATE_DIR='.$root.'/private');
-copy(__DIR__.'/../public/shop-lib.php',$root.'/site/shop-lib.php');copy(__DIR__.'/../public/mail-lib.php',$root.'/site/mail-lib.php');
+copy(__DIR__.'/../public/shop-lib.php',$root.'/site/shop-lib.php');copy(__DIR__.'/../public/mail-lib.php',$root.'/site/mail-lib.php');copy(__DIR__.'/../public/campaign-lib.php',$root.'/site/campaign-lib.php');
 function check($condition,$msg){if(!$condition)throw new Exception($msg);}
 function rejects($fn,$kind){try{$fn();}catch(ShopError $e){check($e->kind===$kind,'Wrong rejection: '.$e->kind.' wanted '.$kind);return;}throw new Exception('Expected '.$kind);}
 function clockAt($time){return new DateTimeImmutable('2026-12-04T'.$time.'+04:00');}

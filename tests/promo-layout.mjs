@@ -8,15 +8,18 @@ try{
   const page=await browser.newPage({viewport:{width,height:1000}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   // Network-restricted environment: official banners use a local image fixture only in this test.
-  await page.route('**/promo-image.php?*',async route=>route.fulfill({contentType:'image/jpeg',body:await readFile('public/images/hero-sushi.jpg')}));
+  await page.route('https://*.wp.com/**',async route=>route.fulfill({contentType:'image/jpeg',body:await readFile('public/images/hero-sushi.jpg')}));
   await page.goto(process.env.TEST_URL||'http://localhost:24678/');
   await page.locator('#promo').scrollIntoViewIfNeeded();await page.waitForTimeout(1200);
   assert.equal(await page.locator('#top .arch-shape img').getAttribute('src'),'./images/hero-sushi.jpg');
   assert.equal(await page.locator('#top .arch-shape').innerText(),'');
   assert.equal(await page.locator('.hero-title').evaluate(el=>getComputedStyle(el).color),'rgb(128, 0, 32)');
   assert.equal(await page.locator('.hero-title .serif-accent').evaluate(el=>getComputedStyle(el).color),'rgb(226, 84, 44)');
-  assert.equal(await page.locator('.gift-feature-art img').getAttribute('src'),'./promo-image.php?id=tenderness');
-  assert.deepEqual(await page.locator('.gift-card-image img').evaluateAll(els=>els.map(el=>el.getAttribute('src'))),['./promo-image.php?id=any-roll','./promo-image.php?id=classic-top','./promo-image.php?id=dakota']);
+  const catalog=(await(await page.request.get((process.env.TEST_URL||'http://localhost:24678')+'/order.php?action=catalog')).json()).records;
+  assert.equal(await page.locator('.gift-feature-art img').getAttribute('src'),catalog.find(p=>p.id==='wp-198').image);
+  assert.equal(await page.locator('[data-campaign-id=any-roll] img').getAttribute('src'),catalog.find(p=>p.id==='wp-220').image);
+  assert.equal(await page.locator('[data-campaign-id=classic-top] img').count(),0);
+  assert.equal(await page.locator('[data-campaign-id=dakota] img').count(),0);
   assert.equal(await page.locator('#reviews').count(),0);
   assert.equal(await page.locator('a[href="#reviews"]').count(),0);
   assert.equal(await page.locator('.gift-card').count(),3);
@@ -28,7 +31,7 @@ try{
   await page.locator('.gift-card-link').first().click();
   await page.waitForTimeout(900);assert(await page.locator('#menu').evaluate(el=>el.getBoundingClientRect().top<200));
   assert.deepEqual(errors,[]);
-  console.log('PASS: official banner mappings (offline image fixtures), restored clean hero, burgundy/orange title, CTA and responsive layout:',width);
+  console.log('PASS: exact menu photo links and photo-free set cards (offline image fixtures), restored clean hero, burgundy/orange title, CTA and responsive layout:',width);
   await page.close();
  }
 }finally{await browser.close();}

@@ -66,7 +66,7 @@ function shop_public_state() {
  $control=locked_data('control',function(&$v){return $v;});$promos=locked_data('promocodes',function(&$v){return $v;});
  $menu=file_get_contents(__DIR__.'/menu.json');if($menu===false)throw new Exception('Menu unavailable');
  $state=shop_operating_state(null,$control);$ready=shop_readiness()['ready'];$message=$ready?'':'Магазин ещё не завершил настройку приёма заказов. Свяжитесь с продавцом.';if($state['accepting']&&!$ready){$state['accepting']=false;$state['message']=$message;}
- return array_merge($state,['orderingReady'=>$ready,'orderingMessage'=>$message,'revision'=>hash('sha256',$menu.json_encode([$control,$promos,$ready]))]);
+ return array_merge($state,['orderingReady'=>$ready,'orderingMessage'=>$message,'revision'=>hash('sha256',$menu.json_encode([$control,$promos,$ready,shop_campaigns()]))]);
 }
 function shop_atomic_menu($records) {
  $json=json_encode($records,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
@@ -144,3 +144,5 @@ function shop_cleanup_expired() {
 }
 
 require_once __DIR__.'/mail-lib.php';
+
+require_once __DIR__.'/campaign-lib.php';
