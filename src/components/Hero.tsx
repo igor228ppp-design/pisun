@@ -95,14 +95,7 @@ export function Hero({
                   Выбрать в меню
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigateMenu("sets")}
-                  className="btn btn-outline"
-                >
-                  Смотреть сеты
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
+
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink/10 pt-5">

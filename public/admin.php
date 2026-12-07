@@ -94,8 +94,9 @@ try {
     if ($action === 'cleanup') {reply(200,['ok'=>true,'count'=>shop_cleanup_expired()]);}
     if ($action === 'checkpayment') { $paid=verify_payment((string)($body['number']??''));reply(200,['ok'=>true,'paid'=>$paid]); }
     if ($action === 'seller') {
-        $fields=['name','inn','ogrn','address','phone','email','siteUrl','hours','deliveryArea','deliveryTime','retentionDays','pickupAddress','deliveryFrom','deliveryPrice'];$seller=[];
+        $fields=['name','inn','ogrn','address','phone','email','siteUrl','hours','deliveryArea','deliveryTime','retentionDays','pickupAddress','deliveryFrom','deliveryPrice','vkUrl','telegramUrl'];$seller=[];
         foreach($fields as $key){$v=trim((string)($body[$key]??(shop_seller()[$key]??(['deliveryFrom'=>'700','deliveryPrice'=>'149','pickupAddress'=>'Ульяновск, ул. Водопроводная, 4'][$key]??''))));if(strlen($v)>1500)reply(400,['error'=>'Слишком длинное поле']);$seller[$key]=$v;}
+        foreach(['vkUrl'=>'vk.com','telegramUrl'=>'t.me'] as $key=>$host){if($seller[$key]!==''&&(!filter_var($seller[$key],FILTER_VALIDATE_URL)||parse_url($seller[$key],PHP_URL_SCHEME)!=='https'||strtolower(parse_url($seller[$key],PHP_URL_HOST)??'')!==$host||trim(parse_url($seller[$key],PHP_URL_PATH)??'','/')===''||parse_url($seller[$key],PHP_URL_USER)))reply(400,['error'=>'Укажите полную HTTPS-ссылку на страницу магазина в '.$host]);}
         $seller['hours']='Ежедневно 10:00–22:50';
         foreach(['deliveryFrom','deliveryPrice'] as $k)if(!ctype_digit($seller[$k])||(int)$seller[$k]>1000000)reply(400,['error'=>'Проверьте стоимость и порог доставки']);
         if($seller['retentionDays']!==''&&(!ctype_digit($seller['retentionDays'])||(int)$seller['retentionDays']<1||(int)$seller['retentionDays']>3650))reply(400,['error'=>'Срок хранения: от 1 до 3650 дней. Выберите обоснованный срок.']);

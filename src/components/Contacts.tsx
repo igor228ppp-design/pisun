@@ -1,3 +1,4 @@
+import {SocialLinks} from './SocialLinks';
 import {useShopStatus} from '../catalog-state';
 import {WORK_HOURS as SHOP_HOURS} from '../data';
 import { useState } from "react";
@@ -7,10 +8,8 @@ import {
   Clock3,
   Copy,
   MapPin,
-  MessageCircle,
   Navigation,
   Phone,
-  Send,
 } from "lucide-react";
 import { ADDRESS, PHONE, PHONE_RAW } from "../data";
 import { useStore } from "../store";
@@ -22,7 +21,7 @@ export function Contacts() {
   const { notify } = useStore();
   const [copied, setCopied] = useState(false);
   const isOpen=useShopStatus().accepting;
-  const MAP_LINK=`https://yandex.ru/maps/?text=${encodeURIComponent(ADDRESS)}`;
+  const MAP_LINK=`https://yandex.ru/maps/?mode=routes&rtext=~${encodeURIComponent(ADDRESS)}`;
 
   const copyAddress = async () => {
     try {
@@ -122,7 +121,7 @@ export function Contacts() {
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-2">
-                <a href={`tel:${PHONE_RAW}`} className="btn btn-dark px-4 py-3.5 text-[12.5px]">
+                <a href={`tel:${PHONE_RAW}`} onClick={()=>notify(`Номер для звонка: ${PHONE}. Если звонок не открылся, наберите номер на телефоне.`,'info')} className="btn btn-dark px-4 py-3.5 text-[12.5px]">
                   <Phone className="h-3.5 w-3.5" />
                   Позвонить
                 </a>
@@ -142,21 +141,7 @@ export function Contacts() {
                   Мы в сети
                 </span>
                 <div className="flex gap-2">
-                  {[
-                    { label: "ВКонтакте", icon: MessageCircle, href: "https://vk.com" },
-                    { label: "Telegram", icon: Send, href: "https://t.me" },
-                  ].map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                      className="grid h-9 w-9 place-items-center rounded-full border border-ink/12 text-ink/70 transition-colors hover:border-ink hover:bg-ink hover:text-cream"
-                    >
-                      <social.icon className="h-4 w-4" />
-                    </a>
-                  ))}
+                  <SocialLinks className="relative z-10 grid h-11 w-11 place-items-center rounded-full border border-current/20 transition-colors hover:bg-tomato hover:text-white"/>
                 </div>
               </div>
             </div>

@@ -1,3 +1,4 @@
+import {SocialLinks} from './SocialLinks';
 import {WORK_HOURS as SHOP_HOURS} from '../data';
 import {SellerDetails} from "./Legal";
 import { useState } from "react";
@@ -7,9 +8,7 @@ import {
   Check,
   Clock3,
   MapPin,
-  MessageCircle,
   Phone,
-  Send,
 } from "lucide-react";
 import {
   ADDRESS,
@@ -33,7 +32,7 @@ const MENU_LINKS: { label: string; category: CategoryId }[] = [
 const INFO_LINKS = [
   { label: "Доставка", href: "#delivery" },
   { label: "Самовывоз", href: "#contacts" },
-  { label: "Акции", href: "#promo" },
+  { label: "Промокоды", href: "#promo" },
   { label: "О нас", href: "#about" },
   { label: "Отзывы", href: "#reviews" },
   { label: "Вопросы", href: "#faq" },
@@ -78,22 +77,7 @@ export function Footer({ onGoMenu }: { onGoMenu: (category: CategoryId | "all") 
               {PHONE}
             </a>
             <div className="mt-4 flex gap-2">
-              {[
-                { label: "ВКонтакте", icon: MessageCircle, href: "https://vk.com" },
-                { label: "Telegram", icon: Send, href: "https://t.me" },
-                { label: "Позвонить", icon: Phone, href: `tel:${PHONE_RAW}` },
-              ].map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target={social.href.startsWith("http") ? "_blank" : undefined}
-                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  aria-label={social.label}
-                  className="grid h-9 w-9 place-items-center rounded-full border border-cream/15 text-cream/70 transition-colors hover:border-tomato hover:bg-tomato hover:text-white"
-                >
-                  <social.icon className="h-4 w-4" />
-                </a>
-              ))}
+              <SocialLinks className="relative z-10 grid h-11 w-11 place-items-center rounded-full border border-current/20 transition-colors hover:bg-tomato hover:text-white"/>
             </div>
           </div>
 

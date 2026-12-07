@@ -20,7 +20,7 @@ const NAV_ITEMS = [
   { label: "Меню", href: "#menu" },
   { label: "Сеты", href: "#menu", category: "sets" as CategoryId },
   { label: "Пицца", href: "#menu", category: "pizza" as CategoryId },
-  { label: "Акции", href: "#promo" },
+  { label: "Промокоды", href: "#promo" },
   { label: "Доставка", href: "#delivery" },
   { label: "Контакты", href: "#contacts" },
 ];
