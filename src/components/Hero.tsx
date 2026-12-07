@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Truck,
 } from "lucide-react";
-import { getProduct, type CategoryId } from "../data";
+import { type CategoryId } from "../data";
 import { LiveDot, Marquee } from "./ui";
 
 export function Hero({
@@ -17,7 +17,6 @@ export function Hero({
 }: {
   onNavigateMenu: (category: CategoryId | "all") => void;
 }) {
-  const featured = getProduct("wp-4235")!;
 
   return (
     <div id="top" className="relative">
@@ -141,25 +140,17 @@ export function Hero({
 
               <div className="arch-shape relative overflow-hidden border border-ink/10 bg-sage-deep">
                 <img
-                  src="./images/hero-sushi.jpg"
+                  src="./images/hero-sushi-new.jpg"
                   alt="Большой сет роллов и суши на тёмном блюде"
                   className="aspect-[4/4.55] h-full w-full object-cover"
                   fetchPriority="high"
                 />
-                <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4 sm:p-5">
-                  <span className="rounded-full border border-white/25 bg-black/25 px-3 py-1.5 font-mono text-[9px] tracking-[0.16em] text-white/90 uppercase backdrop-blur-md">
-                    Собрано с любовью
-                  </span>
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-cream/95 text-[11px] leading-none font-bold text-ink">
-                    73
-                  </span>
-                </div>
                 <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
                 <div className="absolute right-4 bottom-5 left-4 flex items-end justify-between gap-3 sm:right-5 sm:left-5">
                   <div className="text-cream">
-                    <p className="mono-label text-cream/60">Хит на большую компанию</p>
+                    <p className="mono-label text-cream/60">Роллы · сеты · любимые вкусы</p>
                     <p className="mt-1 font-display text-[24px] leading-none font-bold uppercase sm:text-[28px]">
-                      {featured.name}
+                      Ваш вкусный вечер
                     </p>
                   </div>
                   <button
@@ -170,21 +161,6 @@ export function Hero({
                   >
                     <ArrowUpRight className="h-4.5 w-4.5" />
                   </button>
-                </div>
-              </div>
-
-              {/* brand mark */}
-              <div className="float-y-slow absolute -top-7 -left-4 z-20 sm:-top-9 sm:-left-8">
-                <div className="relative">
-                  <span
-                    className="absolute inset-2 -z-10 rounded-full bg-tomato/20 blur-xl"
-                    aria-hidden="true"
-                  />
-                  <img
-                    src="./assets/brand-avatar.svg"
-                    alt="Мега Суши 73"
-                    className="h-[96px] w-[96px] rounded-full border-[3px] border-cream shadow-[0_22px_45px_-26px_rgba(25,24,20,0.65)] sm:h-[118px] sm:w-[118px]"
-                  />
                 </div>
               </div>
 

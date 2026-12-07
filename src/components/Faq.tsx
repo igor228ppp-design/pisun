@@ -15,7 +15,7 @@ export function Faq() {
           <div>
             <Reveal>
               <SectionHead
-                index="07"
+                index="06"
                 label="Вопросы"
                 title={
                   <>

@@ -34,7 +34,6 @@ const INFO_LINKS = [
   { label: "Самовывоз", href: "#contacts" },
   { label: "Промокоды", href: "#promo" },
   { label: "О нас", href: "#about" },
-  { label: "Отзывы", href: "#reviews" },
   { label: "Вопросы", href: "#faq" },
 ];
 

@@ -39,7 +39,7 @@ export function Contacts() {
       <div className="container-x">
         <Reveal>
           <SectionHead
-            index="08"
+            index="07"
             label="Контакты"
             title={
               <>

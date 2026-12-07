@@ -11,7 +11,6 @@ import { MenuSection } from "./components/MenuSection";
 import { Promos } from "./components/Promos";
 import { About } from "./components/About";
 import { Delivery } from "./components/Delivery";
-import { Reviews } from "./components/Reviews";
 import { Faq } from "./components/Faq";
 import { Contacts } from "./components/Contacts";
 import { Footer } from "./components/Footer";
@@ -61,7 +60,6 @@ function AppContent() {
         <Promos onGoMenu={() => goMenu("all")} />
         <About />
         <Delivery onGoMenu={() => goMenu("all")} />
-        <Reviews />
         <Faq />
         <Contacts />
       </main>
