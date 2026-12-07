@@ -10,6 +10,12 @@ try {
   try{$state=shop_public_state();if($action==='catalog')$state['records']=shop_menu();}finally{flock($lock,LOCK_UN);fclose($lock);}shop_reply(200,$state);
  }
  session_set_cookie_params(['httponly'=>true,'samesite'=>'Strict','secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off']);session_start();
+ if($_SERVER['REQUEST_METHOD']==='GET'&&$action==='mine'){
+  $owner=isset($_SESSION['order_owner'])?hash('sha256',$_SESSION['order_owner']):null;
+  session_write_close();
+  $rows=$owner===null?[]:locked_data('orders',function(&$all)use($owner){$rows=[];foreach(array_reverse(array_values($all)) as $o){if(!hash_equals($owner,(string)($o['owner']??'')))continue;$row=[];foreach(['number','createdAt','items','subtotal','discount','deliveryFee','total','method','status','fulfillment'] as $k)$row[$k]=$o[$k]??null;$rows[]=$row;if(count($rows)>=50)break;}return $rows;});
+  shop_reply(200,['orders'=>$rows]);
+ }
  if($_SERVER['REQUEST_METHOD']==='GET'){if(empty($_SESSION['order_csrf']))$_SESSION['order_csrf']=bin2hex(random_bytes(24));shop_reply(200,['csrf'=>$_SESSION['order_csrf']]);}
  if($_SERVER['REQUEST_METHOD']!=='POST')shop_reply(405,['error'=>'Требуется POST']);
  if(!hash_equals($_SESSION['order_csrf']??'invalid',$_SERVER['HTTP_X_CSRF_TOKEN']??''))shop_reply(403,['error'=>'Обновите страницу','code'=>'CSRF']);

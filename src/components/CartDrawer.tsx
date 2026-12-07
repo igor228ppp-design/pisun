@@ -819,6 +819,7 @@ export function CartDrawer({ onGoMenu }: { onGoMenu: () => void }) {
             </div>
 
             <div className="mt-4 rounded-2xl bg-ink p-4 text-cream">
+              <a href="?orders" className="btn btn-dark mb-4 w-full">Мои заказы — состав и статус</a>
               <p className="mono-label text-cream/45">Есть вопрос по заказу?</p>
               <a
                 href={`tel:${PHONE_RAW}`}

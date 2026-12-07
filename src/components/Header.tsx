@@ -17,6 +17,7 @@ import { Logo, LiveDot, useBodyLock, useEscape } from "./ui";
 import { cn } from "../utils/cn";
 
 const NAV_ITEMS = [
+  { label: "Мои заказы", href: "?orders" },
   { label: "Меню", href: "#menu" },
   { label: "Сеты", href: "#menu", category: "sets" as CategoryId },
   { label: "Пицца", href: "#menu", category: "pizza" as CategoryId },

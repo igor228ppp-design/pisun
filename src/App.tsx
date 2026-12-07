@@ -1,3 +1,4 @@
+import { MyOrders } from './components/MyOrders';
 import {MenuUpdates} from './components/MenuUpdates';
 import {useCatalogVersion} from './catalog-state';
 import {LegalLayer} from "./components/Legal";
@@ -75,6 +76,7 @@ function AppContent() {
 }
 
 export default function App() {
+  if (new URLSearchParams(window.location.search).has("orders")) return <MyOrders />;
   if (new URLSearchParams(window.location.search).has("admin") || window.location.pathname.replace(/\/$/, "") === "/admin") return <Admin />;
   return (
     <StoreProvider>
