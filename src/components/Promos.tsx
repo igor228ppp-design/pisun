@@ -1,3 +1,4 @@
+import {OfficialPromoImage} from './OfficialPromoImage';
 import {useCatalogVersion} from '../catalog-state';
 import {useEffect,useState} from 'react';
 import {ArrowUpRight,Copy,Gift,Truck,ShoppingBag,Check} from 'lucide-react';
@@ -7,9 +8,9 @@ import {ADDRESS,DELIVERY_FROM,formatPrice} from '../data';
 type Offer={code:string;type:'percent'|'fixed';value:number;minOrder:number;featured?:boolean};
 // Gift conditions from the shop's original /aktsii/ page, not invented coupon codes.
 const GIFTS=[
- {name:'Любой ролл',minimum:1200,description:'Выберите любимый вкус — и сделайте ужин ещё приятнее.',image:'./assets/category-tempura.jpg',tone:'orange'},
- {name:'Классик Топ',minimum:1500,description:'Ещё больше любимых роллов для вашего вечера.',image:'./images/hero-sushi-new.jpg',tone:'green'},
- {name:'Сет «Дакота»',minimum:1500,description:'Когда собираетесь вместе — подарок к большому заказу.',image:'./assets/category-baked.jpg',tone:'plum'},
+ {name:'Любой ролл',minimum:1200,description:'Выберите любимый вкус — и сделайте ужин ещё приятнее.',image:'any-roll' as const,tone:'orange'},
+ {name:'Классик Топ',minimum:1500,description:'Ещё больше любимых роллов для вашего вечера.',image:'classic-top' as const,tone:'green'},
+ {name:'Сет «Дакота»',minimum:1500,description:'Когда собираетесь вместе — подарок к большому заказу.',image:'dakota' as const,tone:'plum'},
 ];
 export function Promos({onGoMenu}:{onGoMenu:()=>void}){
  const version=useCatalogVersion();
@@ -24,7 +25,7 @@ export function Promos({onGoMenu}:{onGoMenu:()=>void}){
    <Reveal><SectionHead index="03" label="Промокоды и акции" title={<>Вкуснее<br/><span className="serif-accent text-tomato">с выгодой.</span></>} subtitle="Собирайте любимые блюда, выбирайте подарок — и пусть приятного будет чуть больше." action={<span className="promo-header-note"><Gift size={17}/> Маленькие поводы для большого ужина</span>}/></Reveal>
    <Reveal>
     <article className="gift-feature mt-9">
-     <div className="gift-feature-art" aria-hidden="true"><img src="./images/hero-sushi-new.jpg" alt="" loading="lazy"/></div>
+     <div className="gift-feature-art" aria-hidden="true"><OfficialPromoImage id="tenderness" alt="Официальная акция: ролл Нежность в подарок при заказе от 900 рублей"/></div>
      <div className="gift-feature-content">
       <div className="flex flex-wrap items-center gap-2"><span className="promo-pill promo-pill-orange">Подарок к заказу</span><span className="promo-pill promo-pill-outline">От 900 ₽</span></div>
       <h3 className="gift-feature-title">РОЛЛ «НЕЖНОСТЬ»<span className="serif-accent">в подарок.</span></h3>
@@ -39,11 +40,11 @@ export function Promos({onGoMenu}:{onGoMenu:()=>void}){
    <div className="gift-grid">
     {GIFTS.map((gift,i)=><Reveal key={gift.name} delay={i*70}><article className={`gift-card gift-card-${gift.tone}`}>
      <div className="gift-card-top"><span className="promo-pill">Подарок № 0{i+2}</span><span className="gift-card-number">0{i+2}</span></div>
-     <div className="gift-card-image"><img src={gift.image} alt="Вариант сервировки роллов" loading="lazy"/></div>
+     <div className="gift-card-image"><OfficialPromoImage id={gift.image} alt={`Официальная акция: ${gift.name} в подарок от ${gift.minimum} рублей`}/></div>
      <div className="gift-card-body"><p className="gift-card-eyebrow">При заказе от {formatPrice(gift.minimum)}</p><h3>{gift.name}<span className="serif-accent">в подарок.</span></h3><p className="gift-card-description">{gift.description}</p><button type="button" className="gift-card-link" onClick={()=>chooseGift(gift.name)}>Выбрать подарок <span><ArrowUpRight size={19}/></span></button></div>
     </article></Reveal>)}
    </div>
-   <div className="gift-terms"><Gift size={21}/><p>Подарки не добавляются в корзину автоматически. Напишите выбранную акцию в комментарии — оператор подтвердит её применимость и наличие. Возможность совмещения уточняйте при подтверждении заказа. Фотографии — варианты сервировки.</p></div>
+   <div className="gift-terms"><Gift size={21}/><p>Подарки не добавляются в корзину автоматически. Напишите выбранную акцию в комментарии — оператор подтвердит её применимость и наличие. Возможность совмещения уточняйте при подтверждении заказа. Изображения акций — с официального сайта магазина.</p></div>
    <div className="coupon-heading"><div><p className="mono-label text-muted">Ещё немного выгоды</p><h3>Есть промокод?</h3></div><p>Введите его в корзине перед оформлением заказа.</p></div>
    {offers.length>0?<div className="coupon-grid">{offers.map(o=><article key={o.code} className="coupon-card"><div><span className="mono-label">Скидка по промокоду</span><h4>−{o.value}{o.type==='percent'?'%':' ₽'}</h4><p>На товары от {formatPrice(o.minOrder)}. Один код на заказ.</p></div><button type="button" onClick={()=>void copy(o.code)} aria-label={`Скопировать промокод ${o.code}`}><span>{o.code}</span>{copied===o.code?<Check size={18}/>:<Copy size={18}/>}</button></article>)}</div>:<p className="coupon-empty">{unavailable?'Не удалось проверить действующие коды. Попробуйте обновить страницу позже.':'Сейчас опубликованных кодов нет. Подарочные акции выше доступны для согласования с оператором.'}</p>}
   </div>

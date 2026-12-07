@@ -3,7 +3,6 @@ import {DELIVERY_FROM as DELIVERY_THRESHOLD} from '../data';
 import {
   ArrowDown,
   ArrowUpRight,
-  Clock3,
   Heart,
   MapPin,
   ShieldCheck,
@@ -64,7 +63,7 @@ export function Hero({
                 <span className="mono-label text-ink/75">Вкусное рядом · ежедневно</span>
               </div>
 
-              <h1 className="text-ink display-tight mt-6 text-[clamp(62px,8.6vw,118px)]">
+              <h1 className="hero-title text-burgundy display-tight mt-6 text-[clamp(62px,8.6vw,118px)]">
                 <span className="block">Хороший</span>
                 <span className="block pl-[0.04em] text-tomato">
                   <span className="serif-accent font-medium normal-case">вечер</span>
@@ -140,46 +139,11 @@ export function Hero({
 
               <div className="arch-shape relative overflow-hidden border border-ink/10 bg-sage-deep">
                 <img
-                  src="./images/hero-sushi-new.jpg"
+                  src="./images/hero-sushi.jpg"
                   alt="Большой сет роллов и суши на тёмном блюде"
                   className="aspect-[4/4.55] h-full w-full object-cover"
                   fetchPriority="high"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
-                <div className="absolute right-4 bottom-5 left-4 flex items-end justify-between gap-3 sm:right-5 sm:left-5">
-                  <div className="text-cream">
-                    <p className="mono-label text-cream/60">Роллы · сеты · любимые вкусы</p>
-                    <p className="mt-1 font-display text-[24px] leading-none font-bold uppercase sm:text-[28px]">
-                      Ваш вкусный вечер
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateMenu("sets")}
-                    aria-label="Перейти к сетам"
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-cream text-ink transition-transform hover:scale-105 hover:rotate-6"
-                  >
-                    <ArrowUpRight className="h-4.5 w-4.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* time chip */}
-              <div className="absolute -bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-ink/8 bg-paper px-4 py-3 shadow-[0_20px_40px_-28px_rgba(25,24,20,0.6)] sm:left-auto sm:right-6 sm:translate-x-0">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-sage-light text-sage-deep">
-                  <Clock3 className="h-4 w-4" />
-                </span>
-                <span className="leading-tight">
-                  <span className="block text-[12.5px] font-semibold">{seller.deliveryTime}</span>
-                  <span className="block text-[10px] text-muted">и ваш вечер готов</span>
-                </span>
-              </div>
-
-              <div
-                className="absolute top-[46%] -left-8 hidden [writing-mode:vertical-rl] font-display text-[15px] tracking-[0.32em] text-ink/40 uppercase lg:block"
-                aria-hidden="true"
-              >
-                おいしい · вкусно
               </div>
             </div>
           </div>
