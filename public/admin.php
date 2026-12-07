@@ -77,6 +77,7 @@ try {
         locked_data('mail-test-rate',function(&$v){if(($v['at']??0)>time()-30)throw new ShopError('Подождите 30 секунд перед повторным тестом');$v['at']=time();});
         $s=shop_settings();$cfg=shop_mail_config($s);$out=[];foreach($cfg['to'] as $to){try{shop_mail_send_one($s,$to,shop_test_order_letter(),bin2hex(random_bytes(16)));$out[$to]='Сервер принял письмо';}catch(ShopMailError $e){$out[$to]=$e->getMessage();}}reply(200,['results'=>$out]);
     }
+    if($action==='telegramorder'){ $state=notify_order((string)($body['number']??''),true);reply(200,['state'=>$state]); }
     if($action==='emailorder'){reply(200,shop_email_order((string)($body['number']??''),true));}
     if ($action === 'campaign') reply(200,shop_save_campaign($body));
     if ($action === 'promocodes') {

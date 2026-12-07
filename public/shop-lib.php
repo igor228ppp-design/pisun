@@ -40,16 +40,18 @@ function shop_quote($b){
  $method=$b['method']??'delivery';if(!in_array($method,['pickup','delivery'],true))throw new Exception('Выберите способ получения');$config=shop_config();$delivery=$method==='pickup'||$subtotal>=$config['deliveryFrom']?0:$config['deliveryPrice'];
  return ['items'=>$lines,'subtotal'=>$subtotal,'discount'=>$discount,'deliveryFee'=>$delivery,'total'=>$subtotal-$discount+$delivery,'promo'=>$code,'promoDetails'=>$promo,'method'=>$method];
 }
-function notify_order($number){
+function notify_order($number,$force=false){
+ if(!is_string($number)||!preg_match('/^[A-Za-z0-9_-]{1,80}$/D',$number))throw new ShopError('Неверный номер заказа');
  // Serialize sends per order. Persist "sending" BEFORE request: no duplicate sends on callback retries.
  // An ambiguous crash stays "sending" and is visible to admin, never blindly retried.
  $lock=fopen(private_dir().'/notify-'.$number.'.lock','c');if(!flock($lock,LOCK_EX))return;
- try{$o=locked_data('orders',function(&$all)use($number){$o=$all[$number]??null;if(!$o||in_array($o['notification']??'',['sent','sending','uncertain'],true))return null;$all[$number]['notification']='sending';return $o;});if(!$o)return;
+ try{$o=locked_data('orders',function(&$all)use($number,$force){$o=$all[$number]??null;if(!$o)throw new ShopError('Заказ не найден','NOT_FOUND',404);if(!$force&&in_array($o['notification']??'',['sent','sending','uncertain'],true))return null;if($force&&($o['telegramAttemptAt']??0)>time()-30)throw new ShopError('Подождите 30 секунд перед повторной отправкой','RATE_LIMIT',429);$all[$number]['telegramAttemptAt']=time();$all[$number]['notification']='sending';return $o;});if(!$o)return;
  $s=shop_settings();$state='not_configured';
  if(!empty($s['TG_BOT_TOKEN'])&&!empty($s['TG_CHAT_ID'])&&function_exists('curl_init')){
  $text=($o['status']==='ОПЛАЧЕНО ОНЛАЙН'?'✅ ОПЛАЧЕН':'📦 Новый').' Заказ #'.$number."\n".$o['status']."\n";foreach($o['items'] as $line)$text.=$line['name'].' × '.$line['qty']."\n";$text.='Итого: '.$o['total'].' ₽. Контакты — в защищённом кабинете.';
- $ch=curl_init('https://api.telegram.org/bot'.$s['TG_BOT_TOKEN'].'/sendMessage');curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>http_build_query(['chat_id'=>$s['TG_CHAT_ID'],'text'=>implode('',array_slice(preg_split('//u',$text,-1,PREG_SPLIT_NO_EMPTY),0,3500))]),CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>10,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS]);$raw=curl_exec($ch);curl_close($ch);$response=json_decode($raw?:'null',true);$state=!empty($response['ok'])?'sent':'uncertain';}
- locked_data('orders',function(&$all)use($number,$state){$all[$number]['notification']=$state;});
+ $ch=curl_init('https://api.telegram.org/bot'.$s['TG_BOT_TOKEN'].'/sendMessage');curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>http_build_query(['chat_id'=>$s['TG_CHAT_ID'],'text'=>implode('',array_slice(preg_split('//u',$text,-1,PREG_SPLIT_NO_EMPTY),0,3500))]),CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>10,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS]);$raw=curl_exec($ch);curl_close($ch);$response=json_decode($raw?:'null',true);$state=!empty($response['ok'])?'sent':(is_array($response)&&isset($response['ok'])?'failed':'uncertain');}
+ locked_data('orders',function(&$all)use($number,$state){$all[$number]['notification']=$state;$all[$number]['telegramHistory'][]=['state'=>$state,'at'=>gmdate('c')];$all[$number]['telegramHistory']=array_slice($all[$number]['telegramHistory'],-50);});
+ return $state;
  }finally{flock($lock,LOCK_UN);fclose($lock);}
 }
 function shop_config() {
