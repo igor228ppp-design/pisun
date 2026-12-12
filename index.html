@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Карта дорожных камер Ульяновска: типы нарушений, ограничения скорости, направление, голосование и добавление новых камер.">
+  <title>Камеры Ульяновска — карта дорожных камер</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6bff'/><text y='.9em' x='.5em' font-size='58' text-anchor='middle'>📸</text></svg>">
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --ink: #16202b;
+      --ink-2: #64727f;
+      --line: #e3e9f0;
+      --accent: #2f6bff;
+      --accent-soft: #e7effe;
+      --green: #12a05c;
+      --green-soft: #e2f5ea;
+      --red: #e5484d;
+      --red-soft: #fdeaea;
+      --panel-radius: 20px;
+      --shadow: 0 14px 38px rgba(18, 30, 46, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* ---------- Карта ---------- */
+
+    #map {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+    }
+
+    .maplibregl-ctrl-group {
+      border-radius: 12px !important;
+      box-shadow: 0 6px 18px rgba(18, 30, 46, 0.16) !important;
+      overflow: hidden;
+    }
+
+    .maplibregl-ctrl-group button {
+      width: 38px;
+      height: 38px;
+    }
+
+    /* ---------- Верхняя панель ---------- */
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(222, 229, 237, 0.9);
+      padding: calc(8px + env(safe-area-inset-top)) 12px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 40px;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border-radius: 11px;
+      background: linear-gradient(145deg, var(--accent), #1e51d6);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(47, 107, 255, 0.35);
+    }
+
+    .brand-name {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .count-pill {
+      margin-left: auto;
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: var(--bg);
+      border-radius: 999px;
+      padding: 6px 11px;
+      white-space: nowrap;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 1px 1px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .filters::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.1;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .chip:active { transform: scale(0.96); }
+
+    .chip .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ---------- Лоадер ---------- */
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.35s ease;
+    }
+
+    #loader.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(47, 107, 255, 0.2);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- Подсказка режима добавления ---------- */
+
+    #hint {
+      position: fixed;
+      left: 50%;
+      transform: translate(-50%, -6px);
+      z-index: 22;
+      display: none;
+      background: rgba(18, 28, 40, 0.92);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 17px;
+      border-radius: 13px;
+      box-shadow: 0 10px 26px rgba(10, 18, 30, 0.3);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.add-mode #hint {
+      display: block;
+      animation: hintIn 0.2s ease forwards;
+    }
+
+    @keyframes hintIn {
+      to { transform: translate(-50%, 0); }
+    }
+
+    /* ---------- Кнопка добавления ---------- */
+
+    .fab {
+      position: fixed;
+      z-index: 25;
+      right: 14px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      height: 54px;
+      padding: 0 20px 0 17px;
+      border: 0;
+      border-radius: 27px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 12px 30px rgba(47, 107, 255, 0.42);
+      transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+
+    .fab:hover { transform: translateY(-1px); }
+    .fab:active { transform: scale(0.97); }
+
+    .fab .plus {
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 500;
+    }
+
+    .fab.cancel {
+      background: var(--ink);
+      box-shadow: 0 12px 30px rgba(18, 28, 40, 0.38);
+    }
+
+    /* ---------- Панели (карточка камеры / форма добавления) ---------- */
+
+    .panel {
+      position: fixed;
+      z-index: 30;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .panel[hidden] { display: none !important; }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .panel-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-sub {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      font-weight: 600;
+      margin-top: 2px;
+      max-width: 230px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .panel-close {
+      margin-left: auto;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 11px;
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 15px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .panel-close:hover { background: var(--line); }
+
+    .rows {
+      margin-top: 8px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .row:last-child { border-bottom: 0; }
+
+    .row .k {
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .row .v {
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .votes {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 12px 0 11px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .votes b {
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .votes .v-yes { color: var(--green); }
+    .votes .v-no { color: var(--red); }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 15px;
+      border: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 11px 14px;
+      transition: transform 0.1s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-yes {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(18, 160, 92, 0.32);
+    }
+
+    .btn-no {
+      background: #fff;
+      color: var(--red);
+      border: 1.5px solid #f2c3c5;
+    }
+
+    .btn-yes.selected {
+      background: #0d7a45;
+      box-shadow: none;
+    }
+
+    .btn-no.selected {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ---------- Форма добавления ---------- */
+
+    .form-group {
+      margin-top: 13px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      margin-bottom: 8px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip.sel {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .chip.sel.type-chip {
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-add {
+      flex: 1.4;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(47, 107, 255, 0.32);
+    }
+
+    .btn-ghost {
+      flex: 1;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* ---------- Черновой маркер ---------- */
+
+    .draft-pin {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #fff;
+      box-shadow: 0 4px 12px rgba(10, 25, 55, 0.4);
+      position: relative;
+    }
+
+    .draft-pin::after {
+      content: "";
+      position: absolute;
+      inset: -11px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent);
+      animation: pulse 1.6s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.45); opacity: 0.95; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    /* ---------- Тост ---------- */
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      z-index: 50;
+      transform: translate(-50%, 12px);
+      background: rgba(18, 28, 40, 0.93);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 14px;
+      max-width: calc(100vw - 40px);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 12px 30px rgba(10, 18, 30, 0.35);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ---------- Мобильный вид: нижние панели ---------- */
+
+    @media (max-width: 719px) {
+      .panel {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 22px 22px 0 0;
+        padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+        max-height: 76vh;
+        overflow-y: auto;
+        animation: sheetIn 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+
+      #add-panel {
+        padding-bottom: calc(18px + env(safe-area-inset-bottom));
+      }
+
+      .fab {
+        height: 50px;
+        font-size: 14px;
+      }
+    }
+
+    @keyframes sheetIn {
+      from { transform: translateY(28px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ---------- Десктопный вид: всплывающая карточка ---------- */
+
+    @media (min-width: 720px) {
+      .panel {
+        width: 360px;
+        border-radius: var(--panel-radius);
+        padding: 18px 20px 20px;
+        animation: popIn 0.18s ease;
+      }
+
+      #add-panel {
+        left: auto !important;
+        top: auto !important;
+        right: 22px;
+        bottom: 96px;
+      }
+
+      .actions {
+        flex-direction: row;
+      }
+
+      .fab {
+        right: 22px;
+        bottom: 24px;
+      }
+
+      .count-pill {
+        font-size: 12.5px;
+      }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.96) translateY(6px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <div>Загружаем карту…</div>
+  </div>
+
+  <div id="map"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="brand-row">
+      <div class="logo">📸</div>
+      <div class="brand-name">Камеры Ульяновска</div>
+      <div class="count-pill" id="count-pill">10 камер</div>
+    </div>
+    <nav class="filters" id="filters" aria-label="Фильтры по типам нарушений"></nav>
+  </header>
+
+  <div id="hint">Выберите точку на карте — там появится камера</div>
+
+  <button class="fab" id="fab" type="button">
+    <span class="plus">＋</span>
+    <span id="fab-label">Добавить камеру</span>
+  </button>
+
+  <section class="panel" id="card" hidden aria-label="Карточка камеры"></section>
+
+  <section class="panel" id="add-panel" hidden aria-label="Новая камера">
+    <div class="panel-head">
+      <div class="panel-icon" style="background:#2f6bff">＋</div>
+      <div>
+        <div class="panel-title">Новая камера</div>
+        <div class="panel-sub">Точка выбрана на карте</div>
+      </div>
+      <button class="panel-close" id="add-close" type="button" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Тип нарушения</div>
+      <div class="chip-wrap" id="type-chips"></div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Ограничение скорости</div>
+      <div class="chip-wrap" id="limit-chips"></div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Направление</div>
+      <div class="chip-wrap" id="dir-chips"></div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-add" id="add-confirm" type="button">Добавить камеру</button>
+      <button class="btn btn-ghost" id="add-cancel" type="button">Отмена</button>
+    </div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    'use strict';
+
+    /* ================================================================
+       Конфигурация
+       ================================================================ */
+
+    var CITY_CENTER = [48.403132, 54.314192]; // [долгота, широта] — Ульяновск
+    var CITY_ZOOM = 12;
+    var STORE_KEY = 'ulsk-cameras-v1';
+
+    var TYPES = {
+      speed:     { label: 'Скорость',           chip: 'Скорость',       color: '#f4433c', glyph: '⚡' },
+      belt:      { label: 'Ремень и телефон',   chip: 'Ремень/телефон', color: '#8b5cf6', glyph: '📱' },
+      lane:      { label: 'Выделенная полоса',  chip: 'Полоса',         color: '#2b7fff', glyph: '🚌' },
+      crosswalk: { label: 'Пешеходный переход', chip: 'Пешеходный',     color: '#12b76a', glyph: '🚶' },
+      markings:  { label: 'Разметка',           chip: 'Разметка',       color: '#f79009', glyph: '📏' }
+    };
+
+    var TYPE_ORDER = ['speed', 'belt', 'lane', 'crosswalk', 'markings'];
+
+    var DIRECTION_LABELS = {
+      toward: 'в лоб',
+      away: 'в спину'
+    };
+
+    var LIMITS = [30, 40, 50, 60, 80, 90, 110];
+
+    var FILTERS = [
+      { id: 'all', label: 'Все' },
+      { id: 'speed', label: 'Скорость' },
+      { id: 'belt', label: 'Ремень/телефон' },
+      { id: 'lane', label: 'Полоса' },
+      { id: 'crosswalk', label: 'Пешеходный' },
+      { id: 'markings', label: 'Разметка' }
+    ];
+
+    /* ================================================================
+       Тестовые данные: 10 камер по Ульяновску
+       ================================================================ */
+
+    var DEFAULT_CAMERAS = [
+      {
+        id: 'c1', lat: 54.3168, lng: 48.4034,
+        type: 'crosswalk', limit: 40, direction: 'away',
+        confirmed: '2026-11-14', yes: 24, no: 3,
+        address: 'ул. Ленина / ул. Гончарова'
+      },
+      {
+        id: 'c2', lat: 54.3021, lng: 48.3734,
+        type: 'speed', limit: 60, direction: 'toward',
+        confirmed: '2026-12-01', yes: 41, no: 5,
+        address: 'Московское шоссе / ул. Полтавская'
+      },
+      {
+        id: 'c3', lat: 54.3221, lng: 48.4138,
+        type: 'lane', limit: 60, direction: 'away',
+        confirmed: '2026-11-25', yes: 18, no: 2,
+        address: 'пр. Нариманова / ул. Куйбышева'
+      },
+      {
+        id: 'c4', lat: 54.3061, lng: 48.3928,
+        type: 'belt', limit: 60, direction: 'toward',
+        confirmed: '2026-10-30', yes: 12, no: 4,
+        address: 'ул. Рябикова / ул. Полтавская'
+      },
+      {
+        id: 'c5', lat: 54.3122, lng: 48.4114,
+        type: 'speed', limit: 50, direction: 'away',
+        confirmed: '2026-12-07', yes: 33, no: 6,
+        address: 'ул. Карла Маркса / ул. Февральская'
+      },
+      {
+        id: 'c6', lat: 54.3186, lng: 48.3982,
+        type: 'markings', limit: 50, direction: 'toward',
+        confirmed: '2026-11-19', yes: 9, no: 1,
+        address: 'Площадь Ленина (ул. Ленина, 100)'
+      },
+      {
+        id: 'c7', lat: 54.2817, lng: 48.3623,
+        type: 'speed', limit: 60, direction: 'away',
+        confirmed: '2026-11-30', yes: 27, no: 2,
+        address: 'ул. Тимирязева / ул. Кузнецова (Засвиияжье)'
+      },
+      {
+        id: 'c8', lat: 54.3338, lng: 48.4628,
+        type: 'speed', limit: 80, direction: 'toward',
+        confirmed: '2026-12-05', yes: 15, no: 7,
+        address: 'Президентский мост, съезд в город'
+      },
+      {
+        id: 'c9', lat: 54.2749, lng: 48.3561,
+        type: 'crosswalk', limit: 40, direction: 'toward',
+        confirmed: '2026-11-08', yes: 11, no: 0,
+        address: 'ул. Аэродромная / ул. Инженерная (Засвиияжье)'
+      },
+      {
+        id: 'c10', lat: 54.3164, lng: 48.4402,
+        type: 'lane', limit: 80, direction: 'toward',
+        confirmed: '2026-12-09', yes: 22, no: 4,
+        address: 'Димитровградское шоссе (выезд из города)'
+      }
+    ];
+
+    /* ================================================================
+       Состояние
+       ================================================================ */
+
+    var cameras = [];
+    var state = {
+      filter: 'all',
+      selectedId: null,
+      addMode: false,
+      draft: null,
+      form: { type: 'speed', limit: 60, direction: 'away' }
+    };
+
+    var map = null;
+    var draftMarker = null;
+    var toastTimer = null;
+
+    /* ================================================================
+       Утилиты
+       ================================================================ */
+
+    function $(sel) {
+      return document.querySelector(sel);
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function pluralRu(n, forms) {
+      var n10 = n % 10;
+      var n100 = n % 100;
+      if (n10 === 1 && n100 !== 11) return forms[0];
+      if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return forms[1];
+      return forms[2];
+    }
+
+    function formatDate(iso) {
+      var d = new Date(iso + 'T12:00:00');
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function todayISO() {
+      var d = new Date();
+      var m = String(d.getMonth() + 1);
+      var day = String(d.getDate());
+      return d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (day.length < 2 ? '0' + day : day);
+    }
+
+    function isMobileLayout() {
+      return window.matchMedia('(max-width: 719px)').matches;
+    }
+
+    function findCamera(id) {
+      for (var i = 0; i < cameras.length; i++) {
+        if (cameras[i].id === id) return cameras[i];
+      }
+      return null;
+    }
+
+    function visibleCameras() {
+      if (state.filter === 'all') return cameras.slice();
+      return cameras.filter(function (c) {
+        return c.type === state.filter;
+      });
+    }
+
+    /* ================================================================
+       Сохранение (localStorage): голоса и добавленные камеры
+       ================================================================ */
+
+    function saveState() {
+      try {
+        var userCameras = cameras.filter(function (c) { return c.userAdded; });
+        var votes = {};
+        cameras.forEach(function (c) {
+          if (c.myVote) {
+            votes[c.id] = { yes: c.yes, no: c.no, myVote: c.myVote };
+          }
+        });
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          userCameras: userCameras,
+          votes: votes
+        }));
+      } catch (e) {
+        /* приватный режим — просто не сохраняем */
+      }
+    }
+
+    function loadState() {
+      cameras = DEFAULT_CAMERAS.map(function (c) {
+        return {
+          id: c.id,
+          lat: c.lat,
+          lng: c.lng,
+          type: c.type,
+          limit: c.limit,
+          direction: c.direction,
+          confirmed: c.confirmed,
+          yes: c.yes,
+          no: c.no,
+          address: c.address,
+          userAdded: false,
+          myVote: null
+        };
+      });
+
+      try {
+        var raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+        if (raw && Array.isArray(raw.userCameras)) {
+          raw.userCameras.forEach(function (c) {
+            if (c && c.id && typeof c.lat === 'number' && typeof c.lng === 'number' && TYPES[c.type]) {
+              cameras.push({
+                id: String(c.id),
+                lat: c.lat,
+                lng: c.lng,
+                type: c.type,
+                limit: Number(c.limit) || 60,
+                direction: c.direction === 'toward' ? 'toward' : 'away',
+                confirmed: c.confirmed || todayISO(),
+                yes: Number(c.yes) || 0,
+                no: Number(c.no) || 0,
+                address: c.address || 'Добавлена вами',
+                userAdded: true,
+                myVote: c.myVote === 'yes' || c.myVote === 'no' ? c.myVote : null
+              });
+            }
+          });
+        }
+        if (raw && raw.votes && typeof raw.votes === 'object') {
+          cameras.forEach(function (c) {
+            var v = raw.votes[c.id];
+            if (v && (v.myVote === 'yes' || v.myVote === 'no')) {
+              c.yes = Number(v.yes) || 0;
+              c.no = Number(v.no) || 0;
+              c.myVote = v.myVote;
+            }
+          });
+        }
+      } catch (e) {
+        /* повреждённые данные — игнорируем */
+      }
+    }
+
+    /* ================================================================
+       Иконки маркеров (canvas)
+       ================================================================ */
+
+    function drawCameraIcon(color, glyph, isNumeric) {
+      var S = 96;
+      var R = 38;
+      var canvas = document.createElement('canvas');
+      canvas.width = S;
+      canvas.height = S;
+      var ctx = canvas.getContext('2d');
+
+      // тень
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 32, 0.32)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 5;
+      ctx.beginPath();
+      ctx.arc(S / 2, S / 2, R, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+
+      // белая обводка
+      ctx.beginPath();
+      ctx.arc(S / 2, S / 2, R - 3.5, 0, Math.PI * 2);
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // глиф / цифра лимита
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (isNumeric) {
+        ctx.font = 'bold 38px "Noto Sans", "Segoe UI", system-ui, sans-serif';
+        ctx.fillText(glyph, S / 2, S / 2 + 1);
+      } else {
+        ctx.font = '38px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+        ctx.fillText(glyph, S / 2, S / 2 + 2);
+      }
+
+      return ctx.getImageData(0, 0, S, S);
+    }
+
+    function iconIdFor(cam) {
+      if (cam.type === 'speed') return 'cam-speed-' + cam.limit;
+      return 'cam-' + cam.type;
+    }
+
+    function ensureIcon(id, cam) {
+      if (!map || map.hasImage(id)) return;
+      var t = TYPES[cam.type] || TYPES.speed;
+      var isSpeed = cam.type === 'speed';
+      map.addImage(id, drawCameraIcon(t.color, isSpeed ? String(cam.limit) : t.glyph, isSpeed), { pixelRatio: 2 });
+    }
+
+    /* ================================================================
+       Источник и слои карты
+       ================================================================ */
+
+    function camerasToGeoJSON(list) {
+      return {
+        type: 'FeatureCollection',
+        features: list.map(function (c) {
+          ensureIcon(iconIdFor(c), c);
+          return {
+            type: 'Feature',
+            id: c.id,
+            geometry: { type: 'Point', coordinates: [c.lng, c.lat] },
+            properties: {
+              id: c.id,
+              type: c.type,
+              icon: iconIdFor(c),
+              limit: c.limit,
+              direction: c.direction
+            }
+          };
+        })
+      };
+    }
+
+    function renderSource() {
+      if (!map || !map.getSource('cameras')) return;
+      map.getSource('cameras').setData(camerasToGeoJSON(visibleCameras()));
+
+      var n = visibleCameras().length;
+      var pill = $('#count-pill');
+      pill.textContent = n + ' ' + pluralRu(n, ['камера', 'камеры', 'камер']);
+
+      if (state.selectedId) {
+        var stillVisible = visibleCameras().some(function (c) { return c.id === state.selectedId; });
+        if (!stillVisible) closeCard();
+      }
+    }
+
+    function buildMapLayers() {
+      map.addSource('cameras', {
+        type: 'geojson',
+        data: camerasToGeoJSON(visibleCameras()),
+        cluster: true,
+        clusterRadius: 56,
+        clusterMaxZoom: 14
+      });
+
+      map.addLayer({
+        id: 'clusters',
+        type: 'circle',
+        source: 'cameras',
+        filter: ['has', 'point_count'],
+        paint: {
+          'circle-color': [
+            'step', ['get', 'point_count'],
+            '#4a5766', 10, '#394454', 30, '#232c38'
+          ],
+          'circle-radius': [
+            'step', ['get', 'point_count'],
+            17, 10, 21, 30, 26
+          ],
+          'circle-stroke-width': 3,
+          'circle-stroke-color': '#ffffff'
+        }
+      });
+
+      map.addLayer({
+        id: 'cluster-count',
+        type: 'symbol',
+        source: 'cameras',
+        filter: ['has', 'point_count'],
+        layout: {
+          'text-field': ['get', 'point_count_abbreviated'],
+          'text-font': ['Noto Sans Bold'],
+          'text-size': 14
+        },
+        paint: {
+          'text-color': '#ffffff'
+        }
+      });
+
+      map.addLayer({
+        id: 'camera-points',
+        type: 'symbol',
+        source: 'cameras',
+        filter: ['!', ['has', 'point_count']],
+        layout: {
+          'icon-image': ['get', 'icon'],
+          'icon-size': 0.82,
+          'icon-allow-overlap': true,
+          'icon-ignore-placement': true,
+          'icon-anchor': 'center'
+        }
+      });
+    }
+
+    /* ================================================================
+       Карточка камеры
+       ================================================================ */
+
+    function cardHTML(cam) {
+      var t = TYPES[cam.type] || TYPES.speed;
+      var glyph = cam.type === 'speed' ? String(cam.limit) : t.glyph;
+      return '' +
+        '<div class="panel-head">' +
+          '<div class="panel-icon" style="background:' + t.color + '">' + escapeHtml(glyph) + '</div>' +
+          '<div>' +
+            '<div class="panel-title">' + escapeHtml(t.label) + '</div>' +
+            '<div class="panel-sub">' + escapeHtml(cam.address) + '</div>' +
+          '</div>' +
+          '<button class="panel-close" id="card-close" type="button" aria-label="Закрыть">✕</button>' +
+        '</div>' +
+        '<div class="rows">' +
+          '<div class="row"><span class="k">Ограничение</span><span class="v">' + cam.limit + ' км/ч</span></div>' +
+          '<div class="row"><span class="k">Направление</span><span class="v">' + escapeHtml(DIRECTION_LABELS[cam.direction] || '—') + '</span></div>' +
+          '<div class="row"><span class="k">Подтверждена</span><span class="v">' + escapeHtml(formatDate(cam.confirmed)) + '</span></div>' +
+        '</div>' +
+        '<div class="votes">' +
+          '<span>👍 Камера есть: <b class="v-yes">' + cam.yes + '</b></span>' +
+          '<span>👎 Камеры нет: <b class="v-no">' + cam.no + '</b></span>' +
+        '</div>' +
+        '<div class="actions">' +
+          '<button class="btn btn-yes' + (cam.myVote === 'yes' ? ' selected' : '') + '" id="vote-yes" type="button">Подтвердить (камера есть)</button>' +
+          '<button class="btn btn-no' + (cam.myVote === 'no' ? ' selected' : '') + '" id="vote-no" type="button">Камеры нет</button>' +
+        '</div>';
+    }
+
+    function positionCard() {
+      if (isMobileLayout() || !state.selectedId) return;
+      var cam = findCamera(state.selectedId);
+      var card = $('#card');
+      if (!cam || card.hidden) return;
+
+      var w = card.offsetWidth;
+      var h = card.offsetHeight;
+      var p = map.project([cam.lng, cam.lat]);
+      var pad = 18;
+
+      var left = p.x + 30;
+      if (left + w + pad > window.innerWidth) left = p.x - w - 30;
+      if (left < pad) left = pad;
+
+      var minTop = pad + 120;
+      var top = p.y - h / 2;
+      if (top < minTop) top = minTop;
+      if (top + h + pad > window.innerHeight) {
+        top = Math.max(minTop, window.innerHeight - h - pad);
+      }
+
+      card.style.left = Math.round(left) + 'px';
+      card.style.top = Math.round(top) + 'px';
+    }
+
+    function openCard(id) {
+      var cam = findCamera(id);
+      if (!cam) return;
+      state.selectedId = id;
+
+      var card = $('#card');
+      card.innerHTML = cardHTML(cam);
+      card.hidden = false;
+
+      if (isMobileLayout()) {
+        card.style.left = '';
+        card.style.top = '';
+      } else {
+        positionCard();
+      }
+
+      $('#card-close').addEventListener('click', closeCard);
+      $('#vote-yes').addEventListener('click', function () { vote(id, 'yes'); });
+      $('#vote-no').addEventListener('click', function () { vote(id, 'no'); });
+    }
+
+    function closeCard() {
+      state.selectedId = null;
+      $('#card').hidden = true;
+    }
+
+    function vote(id, kind) {
+      var cam = findCamera(id);
+      if (!cam) return;
+
+      if (cam.myVote === 'yes') cam.yes = Math.max(0, cam.yes - 1);
+      if (cam.myVote === 'no') cam.no = Math.max(0, cam.no - 1);
+
+      if (cam.myVote === kind) {
+        cam.myVote = null;
+        saveState();
+        openCard(id);
+        showToast('Голос отменён');
+        return;
+      }
+
+      if (kind === 'yes') cam.yes += 1;
+      if (kind === 'no') cam.no += 1;
+      cam.myVote = kind;
+
+      saveState();
+      openCard(id);
+      showToast(kind === 'yes' ? 'Спасибо! Камера подтверждена' : 'Отмечено: камеры нет');
+    }
+
+    /* ================================================================
+       Тост
+       ================================================================ */
+
+    function showToast(msg) {
+      var t = $('#toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        t.classList.remove('show');
+      }, 2600);
+    }
+
+    /* ================================================================
+       Фильтры
+       ================================================================ */
+
+    function buildFilters() {
+      var wrap = $('#filters');
+      FILTERS.forEach(function (f) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (f.id === state.filter ? ' active' : '');
+        btn.dataset.filter = f.id;
+
+        if (f.id !== 'all' && TYPES[f.id]) {
+          var dot = document.createElement('span');
+          dot.className = 'dot';
+          dot.style.background = f.id === state.filter ? '#ffffff' : TYPES[f.id].color;
+          btn.appendChild(dot);
+        }
+        btn.appendChild(document.createTextNode(f.label));
+
+        btn.addEventListener('click', function () {
+          setFilter(f.id);
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function setFilter(id) {
+      state.filter = id;
+
+      Array.prototype.forEach.call($('#filters').children, function (btn) {
+        var active = btn.dataset.filter === id;
+        btn.classList.toggle('active', active);
+        var dot = btn.querySelector('.dot');
+        if (dot) {
+          dot.style.background = active ? '#ffffff' : (TYPES[btn.dataset.filter] || {}).color || '#999';
+        }
+      });
+
+      renderSource();
+    }
+
+    /* ================================================================
+       Режим добавления камеры
+       ================================================================ */
+
+    function setAddMode(on) {
+      state.addMode = on;
+      document.body.classList.toggle('add-mode', on);
+
+      var canvas = map.getCanvas();
+      canvas.style.cursor = on ? 'crosshair' : '';
+
+      var fab = $('#fab');
+      fab.classList.toggle('cancel', on);
+      $('#fab-label').textContent = on ? 'Отмена' : 'Добавить камеру';
+      fab.querySelector('.plus').textContent = on ? '✕' : '＋';
+
+      if (!on) {
+        removeDraft();
+        $('#add-panel').hidden = true;
+      }
+    }
+
+    function removeDraft() {
+      state.draft = null;
+      if (draftMarker) {
+        draftMarker.remove();
+        draftMarker = null;
+      }
+    }
+
+    function placeDraft(lngLat) {
+      state.draft = { lng: lngLat.lng, lat: lngLat.lat };
+
+      if (draftMarker) {
+        draftMarker.setLngLat([lngLat.lng, lngLat.lat]);
+      } else {
+        var el = document.createElement('div');
+        el.className = 'draft-pin';
+        draftMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
+          .setLngLat([lngLat.lng, lngLat.lat])
+          .addTo(map);
+      }
+
+      var panel = $('#add-panel');
+      panel.hidden = false;
+      panel.querySelector('.panel-sub').textContent =
+        'Точка: ' + lngLat.lat.toFixed(5) + ', ' + lngLat.lng.toFixed(5);
+      syncFormUI();
+    }
+
+    /* ================================================================
+       Форма добавления
+       ================================================================ */
+
+    function buildForm() {
+      var typeWrap = $('#type-chips');
+      TYPE_ORDER.forEach(function (key) {
+        var t = TYPES[key];
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip type-chip' + (key === state.form.type ? ' sel' : '');
+        btn.dataset.type = key;
+
+        var dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.background = key === state.form.type ? '#ffffff' : t.color;
+        btn.appendChild(dot);
+        btn.appendChild(document.createTextNode(t.label));
+
+        btn.addEventListener('click', function () {
+          state.form.type = key;
+          syncFormUI();
+        });
+        typeWrap.appendChild(btn);
+      });
+
+      var limitWrap = $('#limit-chips');
+      LIMITS.forEach(function (lim) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (lim === state.form.limit ? ' sel' : '');
+        btn.dataset.limit = String(lim);
+        btn.textContent = lim + ' км/ч';
+        btn.addEventListener('click', function () {
+          state.form.limit = lim;
+          syncFormUI();
+        });
+        limitWrap.appendChild(btn);
+      });
+
+      var dirWrap = $('#dir-chips');
+      [['toward', 'В лоб'], ['away', 'В спину']].forEach(function (pair) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (pair[0] === state.form.direction ? ' sel' : '');
+        btn.dataset.dir = pair[0];
+        btn.textContent = pair[1];
+        btn.addEventListener('click', function () {
+          state.form.direction = pair[0];
+          syncFormUI();
+        });
+        dirWrap.appendChild(btn);
+      });
+
+      $('#add-confirm').addEventListener('click', confirmAdd);
+      $('#add-cancel').addEventListener('click', function () {
+        setAddMode(false);
+      });
+      $('#add-close').addEventListener('click', function () {
+        setAddMode(false);
+      });
+    }
+
+    function syncFormUI() {
+      Array.prototype.forEach.call($('#type-chips').children, function (btn) {
+        var key = btn.dataset.type;
+        var selected = key === state.form.type;
+        btn.classList.toggle('sel', selected);
+        btn.style.background = selected ? TYPES[key].color : '';
+        btn.style.borderColor = selected ? TYPES[key].color : '';
+        var dot = btn.querySelector('.dot');
+        if (dot) dot.style.background = selected ? '#ffffff' : TYPES[key].color;
+      });
+
+      Array.prototype.forEach.call($('#limit-chips').children, function (btn) {
+        btn.classList.toggle('sel', Number(btn.dataset.limit) === state.form.limit);
+      });
+
+      Array.prototype.forEach.call($('#dir-chips').children, function (btn) {
+        btn.classList.toggle('sel', btn.dataset.dir === state.form.direction);
+      });
+    }
+
+    function confirmAdd() {
+      if (!state.draft) {
+        showToast('Сначала выберите точку на карте');
+        return;
+      }
+
+      var cam = {
+        id: 'u' + Date.now(),
+        lat: state.draft.lat,
+        lng: state.draft.lng,
+        type: state.form.type,
+        limit: state.form.limit,
+        direction: state.form.direction,
+        confirmed: todayISO(),
+        yes: 1,
+        no: 0,
+        address: 'Новая камера (добавлена вами)',
+        userAdded: true,
+        myVote: 'yes'
+      };
+
+      cameras.push(cam);
+      saveState();
+
+      var wasFilter = state.filter;
+      if (wasFilter !== 'all' && wasFilter !== cam.type) {
+        setFilter('all');
+      } else {
+        renderSource();
+      }
+
+      setAddMode(false);
+      showToast('Камера добавлена на карту');
+
+      map.easeTo({
+        center: [cam.lng, cam.lat],
+        zoom: Math.max(map.getZoom(), 15),
+        duration: 700
+      });
+
+      setTimeout(function () {
+        openCard(cam.id);
+      }, 250);
+    }
+
+    /* ================================================================
+       Карта и события
+       ================================================================ */
+
+    function initMap() {
+      map = new maplibregl.Map({
+        container: 'map',
+        style: 'https://tiles.openfreemap.org/styles/liberty',
+        center: CITY_CENTER,
+        zoom: CITY_ZOOM,
+        attributionControl: false
+      });
+
+      map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
+      map.addControl(new maplibregl.GeolocateControl({
+        positionOptions: { enableHighAccuracy: true },
+        trackUserLocation: false
+      }), 'bottom-left');
+
+      map.on('load', function () {
+        buildMapLayers();
+        renderSource();
+        hideLoader();
+      });
+
+      // Кластеры
+      map.on('click', 'clusters', function (e) {
+        if (state.addMode) return;
+        var features = map.queryRenderedFeatures(e.point, { layers: ['clusters'] });
+        if (!features.length) return;
+        var clusterId = features[0].properties.cluster_id;
+        var source = map.getSource('cameras');
+        source.getClusterExpansionZoom(clusterId).then(function (zoom) {
+          map.easeTo({
+            center: features[0].geometry.coordinates,
+            zoom: zoom
+          });
+        }).catch(function () {
+          map.easeTo({
+            center: features[0].geometry.coordinates,
+            zoom: map.getZoom() + 2
+          });
+        });
+      });
+
+      // Одиночные камеры
+      map.on('click', 'camera-points', function (e) {
+        if (state.addMode) return;
+        var features = map.queryRenderedFeatures(e.point, { layers: ['camera-points'] });
+        if (!features.length) return;
+        openCard(features[0].properties.id);
+      });
+
+      // Фон карты
+      map.on('click', function (e) {
+        if (state.addMode) {
+          placeDraft(e.lngLat);
+          return;
+        }
+        var hits = map.queryRenderedFeatures(e.point, { layers: ['clusters', 'camera-points'] });
+        if (hits.length) return;
+        closeCard();
+      });
+
+      ['clusters', 'camera-points'].forEach(function (layer) {
+        map.on('mouseenter', layer, function () {
+          if (!state.addMode) map.getCanvas().style.cursor = 'pointer';
+        });
+        map.on('mouseleave', layer, function () {
+          if (!state.addMode) map.getCanvas().style.cursor = '';
+        });
+      });
+
+      // Перерисовка позиции карточки при движении карты (десктоп)
+      map.on('move', positionCard);
+
+      // Страховка: прячем лоадер, даже если тайлы долго грузятся
+      setTimeout(hideLoader, 9000);
+    }
+
+    function hideLoader() {
+      var loader = $('#loader');
+      if (loader && !loader.classList.contains('hide')) {
+        loader.classList.add('hide');
+        setTimeout(function () {
+          loader.style.display = 'none';
+        }, 400);
+      }
+    }
+
+    /* ================================================================
+       Старт приложения
+       ================================================================ */
+
+    function init() {
+      if (typeof maplibregl === 'undefined') {
+        var loader = $('#loader');
+        loader.innerHTML = '<div style="font-size:40px">📡</div><div>Не удалось загрузить библиотеку карты.<br>Проверьте подключение к интернету и обновите страницу.</div>';
+        return;
+      }
+
+      loadState();
+      buildFilters();
+      buildForm();
+      syncFormUI();
+
+      $('#fab').addEventListener('click', function () {
+        setAddMode(!state.addMode);
+        if (!state.addMode) {
+          showToast('Добавление отменено');
+        } else {
+          closeCard();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (state.addMode) {
+            setAddMode(false);
+          } else {
+            closeCard();
+          }
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        positionCard();
+        placeHint();
+      });
+
+      placeHint();
+      initMap();
+    }
+
+    function placeHint() {
+      var hint = $('#hint');
+      var topbar = $('#topbar');
+      hint.style.top = (topbar.offsetHeight + 12) + 'px';
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
