@@ -1,0 +1,8 @@
+# Temporary image-search downloads; curated references live in web-design/assets/.
+/image-search/
+
+# Python build caches
+__pycache__/
+
+# Local preview copy; the distributable archive is tracked at the repository root.
+/web-design/web-design-atlas.zip

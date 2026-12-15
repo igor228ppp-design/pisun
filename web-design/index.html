@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Исследовательский атлас веб-дизайна: 20 разборов, 10 направлений, motion, шрифты и CSS-токены. С источниками и оговорками."><title>Web Design Atlas · 2026</title><link rel="stylesheet" href="assets/atlas.css"></head>
+<body><a class="skip" href="#main">К содержанию</a><header class="masthead"><a class="brand" href="#top">W<span>↗</span>D <small>FIELD NOTES</small></a><span class="edition">DESIGN RESEARCH / VOL. 01</span><a class="download" href="web-design-atlas.zip" download>Скачать ZIP ↓</a></header>
+<div class="shell"><aside class="sidebar"><nav aria-label="Разделы атласа"><a class="nav-title" href="#top">Обзор исследования</a><a href="#casebook">20 разборов <span>↓</span></a><a href="#lookbook">Направления</a><a href="#rubric">Rubric</a><a href="#motion">Motion</a><a href="#font-pairs">Шрифтовые пары</a><a href="#methodology">Методика</a><a href="#image-sources">Реестр изображений</a><a href="assets/tokens.css">CSS-токены ↗</a><details class="case-nav"><summary>Индекс сайтов <span>20</span></summary><a href="#case-linear"><span>01</span>Linear</a><a href="#case-raycast"><span>02</span>Raycast</a><a href="#case-notion"><span>03</span>Notion · Meet the night shift</a><a href="#case-framer"><span>04</span>Framer · Build better sites, faster</a><a href="#case-stripe"><span>05</span>Stripe</a><a href="#case-gumroad"><span>06</span>Gumroad · архив и эволюция</a><a href="#case-garcy"><span>07</span>Garcy Studio</a><a href="#case-maria"><span>08</span>Maria Vasilyeva</a><a href="#case-colombel"><span>09</span>G. Colombel · Portfolio 2026</a><a href="#case-content"><span>10</span>The Content Architecture</a><a href="#case-kinfolk"><span>11</span>Kinfolk</a><a href="#case-things"><span>12</span>Things · Cultured Code</a><a href="#case-oxide"><span>13</span>Oxide Computer</a><a href="#case-panda"><span>14</span>Panda CSS</a><a href="#case-niall"><span>15</span>Niall Hodson</a><a href="#case-obys"><span>16</span>Obys</a><a href="#case-its-nice-that"><span>17</span>It’s Nice That</a><a href="#case-offgrid"><span>18</span>Offgrid</a><a href="#case-mireya"><span>19</span>Mireya Orta</a><a href="#case-98js"><span>20</span>98.js · локальный исходник</a></details></nav><div class="sidebar-footer">Срез / 15.12.2026<br>Наблюдать. Разбирать.<br>Переносить принципы.</div></aside>
+<main id="main"><section class="hero" id="top"><div class="hero-kicker"><span class="dot"></span> НЕ КОПИРОВАТЬ ЭКРАН. ПОНЯТЬ СИСТЕМУ.</div><h1>Веб-дизайн.<br><em>Разобранный</em><br>на решения.</h1><div class="hero-bottom"><p>От продуктовой ясности до пространственных портфолио. Рабочий атлас приёмов, которые можно объяснить, проверить и применить.</p><a href="#lookbook" class="hero-cta">Выбрать направление <span>↗</span></a></div><div class="metrics"><div><strong>20</strong><span>подробных разборов</span></div><div><strong>10</strong><span>дизайн-направлений</span></div><div><strong>30</strong><span>изображений с атрибуцией</span></div></div></section>
+<section class="intro"><div><span class="eyebrow">RESEARCH, NOT A RANKING</span><h2>Хороший дизайн —<br>это система решений.</h2></div><div><p>Композиция, типографика, контент, адаптив и движение работают вместе. Этот набор помогает отделить переносимый принцип от узнаваемой оболочки бренда.</p><div class="disclosure"><strong>Что проверено — указано явно.</strong><p>Внешние screenshots, архивы и презентации не названы собственными снимками. Только 98.js снят локально с зафиксированного исходника. Полного live-аудита 20 доменов нет.</p><a href="#methodology">Методика и ограничения →</a></div></div></section>
+<section id="casebook" class="casebook"><div class="section-heading"><div><span class="eyebrow">01 / CASE STUDIES</span><h2>20 способов<br><em>выстроить характер.</em></h2></div><p>Не рейтинг. Не набор готовых макетов.<br>Откройте разбор под каждым примером.</p></div><div class="filters"><label>Найти в разборах<input id="search" type="search" placeholder="Например: сетка, mobile, Raycast…" autocomplete="off"></label><label>Тип материала<select id="kind"><option value="all">Все материалы</option><option value="external">Внешние снимки / архивы</option><option value="board">Презентации / mockups</option><option value="text">Без надёжного снимка</option><option value="own">Собственный local capture</option></select></label><button type="button" id="reset">Сбросить</button><p id="result-count" role="status" aria-live="polite">Показано 20 из 20</p></div><noscript><p>Поиск и фильтры требуют JavaScript. Все разборы и руководства ниже доступны без него.</p></noscript><p id="no-results" hidden>Совпадений нет. Измените запрос или сбросьте фильтры.</p><article class="case" id="case-linear" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 01 / 20</span><h3>Linear</h3><p class="direction">Product minimalism</p><p class="evidence">Внешний desktop-снимок из обзора Studio Huncho и отдельный mobile hero из One Page Love. Текст и структура основной страницы прочитаны. Это не синхронный браузерный тест двух размеров; сохранённый desktop-файл показывает hero, нижние разделы изучались по дополнительным материалам каталога.</p><a class="text-link" href="https://linear.app/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/linear-desktop.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Linear — Внешний screenshot"><img src="assets/screenshots/linear-desktop.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Linear — Внешний screenshot"></a><figcaption><span>Внешний screenshot</span> · 1440×900 px файла<br>Внешний desktop hero из обзора Studio Huncho; источник описывает ноябрь 2026. Размер файла не равен подтверждённому CSS viewport.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/linear-mobile.jpg" target="_blank" rel="noopener" aria-label="Открыть изображение: Linear — Внешний preview"><img src="assets/screenshots/linear-mobile.jpg" width="280" height="605" loading="lazy" decoding="async" alt="Linear — Внешний preview"></a><figcaption><span>Внешний preview</span> · 280×605 px файла<br>Внешний mobile hero, 280×605 пикселей файла; дата захвата неизвестна. Страница каталога не зафиксирована отдельной копией.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Hero выровнен по левому краю: сначала обещание продукта, затем крупный фрагмент реального интерфейса. Ниже логотипы, позиционирование и последовательность задач: планировать, определять направление, двигать работу, проверять результат. Воздух между главами важнее декоративных карточек. На тёмном фоне панели интерфейса отделяются небольшим перепадом тона, а не толстой рамкой.</p></div><div class="note"><h4>Типографика</h4><p>По изображению — нейтральный гротеск, плотный заголовок и заметно более спокойный набор пояснений. Точное семейство и computed-размеры не подтверждены; не называть Inter только из-за сходства. Для переноса: заголовок 40–64 px, текст 16–18 px — авторская отправная точка, не замер сайта.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Почти чёрный фон, несколько серых ступеней, белый заголовок, цвет внутри продукта. Точные HEX не извлекались. Контраст тонких линий и второстепенного текста требует отдельной проверки.</p></div><div class="note"><h4>Desktop → mobile</h4><p>В mobile hero тот же смысл и порядок, но заголовок в более коротких строках. Крупный UI не уменьшается до полной нечитаемой миниатюры: виден фрагмент. Нижние секции и все промежуточные ширины не протестированы.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>По статическим изображениям нельзя подтвердить hover, scroll reveal или длительность. Не переносить предполагаемую анимацию как установленный факт.</p></div><div class="note"><h4>Что перенести</h4><p>Копировать последовательность «задача → доказательство интерфейсом», спокойную иерархию и систему тональных поверхностей. Для сложного B2B полезнее один понятный сценарий, чем десяток абстрактных преимуществ.</p></div><div class="note"><h4>Что не копировать</h4><p>Опасно копировать только чёрный фон и мелкий серый текст. Без сильных продуктовых материалов получится пустой шаблон; сложный screenshot на телефоне нужно кадрировать осмысленно.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://linear.app/">Сайт</a></li>
+<li><a href="https://studiohuncho.com/blog/linear-website-review">Обзор и desktop</a></li>
+<li><a href="https://www.lapa.ninja/post/linear-5/">Каталожная версия</a></li>
+<li><a href="https://onepagelove.com/linear">Mobile preview</a></li>
+</ul><p><a href="cases/linear.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-raycast" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 02 / 20</span><h3>Raycast</h3><p class="direction">Dark hardware / bento</p><p class="evidence">Главная и её CSS прочитаны; визуальный материал — уменьшенная desktop-версия Lapa Ninja. Подходящего снимка мобильной главной не найдено: iOS widget и страница клавиатуры исключены.</p><a class="text-link" href="https://www.raycast.com/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link long" href="assets/screenshots/raycast-desktop.jpg" target="_blank" rel="noopener" aria-label="Открыть изображение: Raycast — Архив каталога"><img src="assets/screenshots/raycast-desktop.jpg" width="500" height="4178" loading="lazy" decoding="async" alt="Raycast — Архив каталога"></a><figcaption><span>Архив каталога</span> · 500×4178 px файла<br>Уменьшенный длинный desktop-снимок из каталога; не мобильная версия. Дата захвата неизвестна.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Красный предметный hero на чёрном фоне задаёт идентичность, затем сайт переходит к демонстрации launcher и модульным блокам возможностей. У карточек есть собственная сцена: клавиши, окно команды, цветная поверхность или UI. Большие тёмные паузы не дают модулям превратиться в витрину одинаковых прямоугольников.</p></div><div class="note"><h4>Типографика</h4><p>В CSS объявлены Inter variable 100–900, GeistMono 100–900 и JetBrains Mono 100–800; это не означает, что все применены в hero. Для заголовка найдена шкала 36/48/64 px при порогах 420/720 px, weight 600, line-height 1. Моноширинный набор уместен для команд, не для всех абзацев.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Визуально: чёрная сцена, белый текст, красный акцент и локальные сине-фиолетовые поверхности. Точные значения цвета по изображению не объявляются токенами. В CSS карточки radius 30/20 px desktop/mobile, padding 24/15, gap 30/15.</p></div><div class="note"><h4>Desktop → mobile</h4><p>Мобильная адаптация подтверждена декларациями CSS, а не собственным снимком: уменьшение радиусов, отступов и заголовка. Не доказаны фактические переносы текста, меню и отсутствие overflow.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Найдены fade 1 s с delay 1 s и translateY 20 px; для клавиш 200/400 ms, cubic-bezier(.23,1,.32,1). Это конкретные декларации, а не измеренная общая скорость сайта.</p></div><div class="note"><h4>Что перенести</h4><p>Брать визуальную предметность: показывать функцию через узнаваемую команду или клавишу. Bento строить по смысловому весу, а не заполнять равные плитки любой ценой.</p></div><div class="note"><h4>Что не копировать</h4><p>Одиннадцатипиксельные декоративные детали и сложные эффекты не должны становиться интерактивными целями на телефоне. Важный CTA не должен ждать вступительную анимацию.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://www.raycast.com/">Сайт и linked CSS</a></li>
+<li><a href="https://www.lapa.ninja/post/raycast-4/">Desktop archive</a></li>
+</ul><p><a href="cases/raycast.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-notion" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 03 / 20</span><h3>Notion · Meet the night shift</h3><p class="direction">Friendly product storytelling</p><p class="evidence">Парные внешние снимки одной кампании из Websites on Display. Не смешивать эту тёмно-синюю кампанию с более ранними белыми страницами Notion. Дата обращения — 15.12.2026, не дата захвата.</p><a class="text-link" href="https://www.notion.com/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/notion-desktop.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Notion · Meet the night shift — Снимок каталога"><img src="assets/screenshots/notion-desktop.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Notion · Meet the night shift — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 1440×900 px файла<br>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/notion-mobile.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Notion · Meet the night shift — Снимок каталога"><img src="assets/screenshots/notion-mobile.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Notion · Meet the night shift — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 780×1688 px файла<br>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Заголовок «Meet the night shift» и два CTA — центр первого экрана. На desktop крупная панель продукта окружена небольшими цветными объектами; они создают метафору работающей команды, а не заменяют объяснение продукта. Кампания меняет настроение бренда без отказа от чёткой продуктовой структуры.</p></div><div class="note"><h4>Типографика</h4><p>Крупный контрастный гротеск для обещания, короткое пояснение и компактная навигация. Точный font stack в сохранённых доказательствах не установлен. Не переносить узнаваемый логотип как обычное текстовое семейство.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Тёмно-синее поле, белая типографика, разноцветные 3D-объекты. Палитра здесь описательная, без выдуманных HEX. CTA должен сохранять контраст и там, где рядом яркая иллюстрация.</p></div><div class="note"><h4>Desktop → mobile</h4><p>На опубликованном mobile hero заголовок центрирован и разбит на больше строк, навигация сокращена. Декоративные объекты перераспределены; продуктовый экран не занимает ту же площадь, что на desktop. Пара показывает адаптацию кампании, но не доказывает поведение меню.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Снимки фиксируют только состояние. Плавающие объекты не являются доказательством непрерывной анимации. Для своей реализации достаточно статичного poster и короткого появления необязательного декора.</p></div><div class="note"><h4>Что перенести</h4><p>Сначала сформулировать одну запоминающуюся метафору, затем подкрепить её продуктом. Сохранять ясную пару действий: самостоятельный старт и разговор с продажами.</p></div><div class="note"><h4>Что не копировать</h4><p>3D-декор без смысла быстро превращается в шум. Нельзя заключать, что тёмная кампания — постоянная дизайн-система всех страниц Notion.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://www.notion.com/">Сайт</a></li>
+<li><a href="https://ondisplay.website/site/notion">Desktop/mobile campaign</a></li>
+</ul><p><a href="cases/notion.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-framer" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 04 / 20</span><h3>Framer · Build better sites, faster</h3><p class="direction">Showcase-led</p><p class="evidence">Внешняя пара Websites on Display; главная прочитана отдельно. Изображения относятся к версии с заголовком «Build better sites, faster», не к редактору Framer и не к отчёту State of Sites.</p><a class="text-link" href="https://www.framer.com/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/framer-desktop.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Framer · Build better sites, faster — Снимок каталога"><img src="assets/screenshots/framer-desktop.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Framer · Build better sites, faster — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 1440×900 px файла<br>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/framer-mobile.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Framer · Build better sites, faster — Снимок каталога"><img src="assets/screenshots/framer-mobile.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Framer · Build better sites, faster — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 780×1688 px файла<br>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Центрированный hero даёт короткое обещание; нижнюю часть экрана занимает полоса выразительных работ. Это доказательство через результат использования инструмента. Чёрный фон объединяет разнородные проекты и не конкурирует с ними. Навигация компактна относительно площади showcase.</p></div><div class="note"><h4>Типографика</h4><p>Гротеск с крупным весом и плотными строками в заголовке, более лёгкий поясняющий набор. Точное семейство и размер не подтверждены. Контраст масштаба создаёт иерархию без необходимости в нескольких декоративных шрифтах.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Монохромная оболочка, цвет приходит из сайтов-примеров. Это полезная модель для маркетплейса шаблонов: рамка нейтральна, товар разнообразен. HEX и параметры теней не измерены.</p></div><div class="note"><h4>Desktop → mobile</h4><p>На mobile заголовок остаётся главным, ряд работ превращается в более узкий видимый поток. Не следует просто уменьшать весь desktop showcase: нужно выбирать читаемый crop и сохранять расстояние до CTA. Жесты галереи по снимку не установлены.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Наличие ленты работ не доказывает её автопрокрутку. Если делать движущуюся галерею, дать pause и статичный reduced-motion вариант; это рекомендация, не аудит оригинала.</p></div><div class="note"><h4>Что перенести</h4><p>Для конструктора или студии показывать 3–5 сильных результатов раньше длинного списка функций. Оболочку делать сдержанной, чтобы примеры оставались героями.</p></div><div class="note"><h4>Что не копировать</h4><p>Чужие сайты в showcase — не бесплатные ассеты. Без разрешения нельзя использовать портфолио Framer как собственные работы; эстетика не заменяет проверку производительности.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://www.framer.com/">Сайт</a></li>
+<li><a href="https://ondisplay.website/site/framer">Снимки</a></li>
+</ul><p><a href="cases/framer.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-stripe" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 05 / 20</span><h3>Stripe</h3><p class="direction">Technical clarity + expressive colour</p><p class="evidence">Основная страница и CSS прочитаны. Иллюстрация — внешний marketing screenshot из UIland, несмотря на его подпись app screen. Mobile из ScreenshotRun отклонён: это изображение редактора со встроенным preview, а не чистый захват.</p><a class="text-link" href="https://stripe.com/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/stripe-desktop.png" target="_blank" rel="noopener" aria-label="Открыть изображение: Stripe — Внешний screenshot"><img src="assets/screenshots/stripe-desktop.png" width="2498" height="1439" loading="lazy" decoding="async" alt="Stripe — Внешний screenshot"></a><figcaption><span>Внешний screenshot</span> · 2498×1439 px файла<br>Маркетинговая страница, хотя каталог называет файл app screen. Mobile не приложен: найденный пример показывал редактор кода.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Hero версии в подборке строится на широком текстовом поле и цветной ленте справа. Ниже — логотипы и модульное объяснение решений. Тонкие вертикальные направляющие создают ощущение инженерной системы; градиент выполняет роль фирменного жеста, а не подложки каждого блока.</p></div><div class="note"><h4>Типографика</h4><p>В CSS найдены Sohne variable 1–1000 и SourceCodePro 500. Широкий диапазон @font-face не доказывает использование крайних начертаний. Для кнопок найден 1rem. Основной текст должен оставаться HTML, а не частью эффектного hero-canvas.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Белая сцена, тёмный текст, фиолетовое основное действие и спектральная лента. Точные цвета ленты зависят от изображения/рендера; не выдавать усреднённый пиксель за системный token.</p></div><div class="note"><h4>Desktop → mobile</h4><p>В CSS отмечен mobile-порог 639 px; реальная mobile-композиция в этом наборе не подтверждена. Для переноса разумно убрать сложную периферийную графику, но сохранить текст, действие и доказательство.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Для стрелки ссылки найдено смещение 6 px за 300 ms. Это небольшая подсказка направления. Не является основанием утверждать, что весь сайт анимирован одинаково.</p></div><div class="note"><h4>Что перенести</h4><p>Разделять выразительность и объяснение: один яркий фирменный элемент, дальше ясные модули продукта и технические доказательства. Стрелка у ссылки помогает обозначить переход без лишней кнопочной оболочки.</p></div><div class="note"><h4>Что не копировать</h4><p>Копирование градиента без информационной архитектуры Stripe даёт декоративный фасад. Не смешивать архивную синюю диагональную версию 2016 и текущую широкую ленту.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://stripe.com/">Сайт / CSS</a></li>
+<li><a href="https://uiland.design/web/screens/stripe/screens/a258c5b1-5308-4a4f-b0e9-131efcfdb487">Изображение</a></li>
+<li><a href="https://www.lapa.ninja/post/stripe-1/">Сравнительный каталог</a></li>
+</ul><p><a href="cases/stripe.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-gumroad" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 06 / 20</span><h3>Gumroad · архив и эволюция</h3><p class="direction">Neo-brutal / creator commerce</p><p class="evidence">Desktop — явно архив Lapa 2021. Mobile — внешний hero в GemPages, не синхронная пара. Текущая страница/CSS прочитаны отдельно; значения CSS не следует приписывать автоматически архивному макету.</p><a class="text-link" href="https://gumroad.com/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link long" href="assets/screenshots/gumroad-2021-desktop.jpg" target="_blank" rel="noopener" aria-label="Открыть изображение: Gumroad · архив и эволюция — Архив каталога"><img src="assets/screenshots/gumroad-2021-desktop.jpg" width="500" height="4038" loading="lazy" decoding="async" alt="Gumroad · архив и эволюция — Архив каталога"></a><figcaption><span>Архив каталога</span> · 500×4038 px файла<br>АРХИВ 2021, не текущая главная.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/gumroad-mobile-external.png" target="_blank" rel="noopener" aria-label="Открыть изображение: Gumroad · архив и эволюция — Внешний screenshot"><img src="assets/screenshots/gumroad-mobile-external.png" width="828" height="1430" loading="lazy" decoding="async" alt="Gumroad · архив и эволюция — Внешний screenshot"></a><figcaption><span>Внешний screenshot</span> · 828×1430 px файла<br>Маркетинговый mobile hero в браузере. Не синхронная пара с архивом desktop. У статьи противоречивые годы в заголовке/updated, дата захвата неизвестна.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Архивный сайт использует крупный wordmark, контрастные розово-жёлтые плоскости, чёрные разделители, вырезанные портреты и иллюстрации. Длинная страница чередует форматы: обещание, объяснение, пример автора, экономика, финальный старт. Прямоугольная структура не мешает эмоциональному тону.</p></div><div class="note"><h4>Типографика</h4><p>Визуально — крупный простой гротеск, чёрный контур и короткие сообщения. Семейство для архивной версии не установлено. Для воспроизведения важнее пропорции и длина текста, чем догадка о названии шрифта.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>В прочитанном текущем CSS: #ff90e8, #90a8ed, #23a094, #ffc900, #dc341e, #f1f333, #f4f4f0, #242423; Tailwind 4.1.14. Это перечень найденных значений, не гарантия их одновременного применения в hero.</p></div><div class="note"><h4>Desktop → mobile</h4><p>Внешний mobile hero ставит текст над портретом и иллюстрацией. Архивный desktop делит экран на две цветные половины. Так можно изучать композиционный принцип, но нельзя утверждать точный breakpoint между этими разновременными материалами.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>По изображениям motion не подтверждён. Для собственной версии достаточно мгновенного pressed-state и лёгкого смещения жёсткой тени; длительность подобрать отдельно.</p></div><div class="note"><h4>Что перенести</h4><p>Брать прямоту обещания, ощутимые границы и роль реальных авторов как доказательства. Сильный акцент использовать для смысловой главы, а не красить каждую мелочь.</p></div><div class="note"><h4>Что не копировать</h4><p>Neo-brutal не означает низкую доступность. Чёрные рамки не спасают контраст мелкого текста на ярком фоне; декоративные стикеры не должны закрывать CTA.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://gumroad.com/">Текущий сайт</a></li>
+<li><a href="https://www.lapa.ninja/post/gumroad-2/">Архив 2021</a></li>
+<li><a href="https://gempages.net/blogs/shopify/best-mobile-website-design">Mobile external</a></li>
+</ul><p><a href="cases/gumroad.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-garcy" data-kind="board">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 07 / 20</span><h3>Garcy Studio</h3><p class="direction">Playful spatial portfolio</p><p class="evidence">HTML/CSS прочитаны, изображения — презентационные device mockups Awwwards. Каталог отмечает SOTD 04.12.2026. Реальная drag-, touch- и keyboard-навигация в браузере здесь не испытана.</p><a class="text-link" href="https://www.garcy.studio/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/garcy-desktop-mockup.png" target="_blank" rel="noopener" aria-label="Открыть изображение: Garcy Studio — Device mockup"><img src="assets/screenshots/garcy-desktop-mockup.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Garcy Studio — Device mockup"></a><figcaption><span>Device mockup</span> · 1600×1200 px файла<br>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/garcy-mobile-mockup.png" target="_blank" rel="noopener" aria-label="Открыть изображение: Garcy Studio — Device mockup"><img src="assets/screenshots/garcy-mobile-mockup.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Garcy Studio — Device mockup"></a><figcaption><span>Device mockup</span> · 1600×1200 px файла<br>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Вместо обычной сетки — пространственное поле работ на тёмной сцене, яркие утилитарные элементы и аналоговые мотивы. Портфолио ощущается предметной средой: зритель исследует, а не только читает линейный список. Брендинг живёт и в навигационных мелочах.</p></div><div class="note"><h4>Типографика</h4><p>В HTML объявлены Restart Soft 400/500/600/700 и ABC Diatype Mono 400. Для небольших кнопок найдены 11px/13px и radius 17.19px. Декоративная компактность не должна автоматически становиться размером основной мобильной навигации.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Первичный CSS: --paper #fafafa, stage #080808, focus #f3ff47, radius 20px. Awwwards отдельно приводит #F9FC50: это вторичное описание, не замена первичному focus-token.</p></div><div class="note"><h4>Desktop → mobile</h4><p>Мобильный mockup подтверждает существование узкой версии поля, но рамка телефона и перспектива не позволяют измерять отступы. Нельзя заключать, что весь desktop canvas перенесён без изменений. Нужны реальные тесты drag против scroll и видимый альтернативный список работ.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>В коде: entry 700ms, logo 1100ms cubic-bezier(.22,1,.36,1), spotlight 650ms. Каталог описывает infinite canvas и search ⌘K. Наличие названного эффекта не равно проверке его доступности.</p></div><div class="note"><h4>Что перенести</h4><p>Брать одну выразительную метафору навигации и поддерживать её во всех состояниях. Для коммерческого применения оставить прямой путь «работы → кейс → контакт».</p></div><div class="note"><h4>Что не копировать</h4><p>Бесконечное поле и маленькие управляющие элементы могут мешать человеку с клавиатурой или сниженной моторикой. Обязательны обычные ссылки, фокус и fallback без пространственного взаимодействия.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://www.garcy.studio/">Сайт / linked CSS</a></li>
+<li><a href="https://www.awwwards.com/sites/garcy-studio">Презентации и credits</a></li>
+</ul><p><a href="cases/garcy.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-maria" data-kind="board">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 08 / 20</span><h3>Maria Vasilyeva</h3><p class="direction">Editorial / expressive type</p><p class="evidence">Визуальные материалы — boards Awwwards, а не собственные скриншоты. Каталог описывает музыкальную идею портфолио и SOTD 09.10.2026. Не считать расположенные рядом экраны одной длинной страницей.</p><a class="text-link" href="https://www.mariavasilyeva.com/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/maria-desktop-board.png" target="_blank" rel="noopener" aria-label="Открыть изображение: Maria Vasilyeva — Презентационный board"><img src="assets/screenshots/maria-desktop-board.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Maria Vasilyeva — Презентационный board"></a><figcaption><span>Презентационный board</span> · 1600×1200 px файла<br>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/maria-mobile-board.png" target="_blank" rel="noopener" aria-label="Открыть изображение: Maria Vasilyeva — Презентационный board"><img src="assets/screenshots/maria-mobile-board.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Maria Vasilyeva — Презентационный board"></a><figcaption><span>Презентационный board</span> · 1600×1200 px файла<br>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>На белом поле крупная антиква становится основным изображением. Узкие вертикальные элементы и аннотации создают партитуру; проектные материалы могут переходить в более свободную пространственную композицию. Чёрно-белая оболочка удерживает разноцветные работы в одной системе.</p></div><div class="note"><h4>Типографика</h4><p>Контрастная display-антиква плюс спокойный служебный набор. Точное семейство в этой записи не подтверждено. Перед использованием похожей антиквы проверить тонкие штрихи на небольшом экране и наличие полноценной кириллицы.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Awwwards указывает #131313 / #F9F9F9. Это каталог, не computed styles. Цвет проектов остаётся контентным слоем, а не постоянным акцентом навигации.</p></div><div class="note"><h4>Desktop → mobile</h4><p>На mobile-board сохраняется выразительный типографический hero, но разбивка на строки становится плотнее. Презентация подтверждает варианты экранов, не touch-поведение и не точные CSS-ширины. Аннотации должны иметь обычный читаемый эквивалент.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>В каталоге есть демонстрации page transition, navigation, preloader, hover и notes interaction. Их длительности не измерялись; статические boards не позволяют оценить плавность.</p></div><div class="note"><h4>Что перенести</h4><p>Брать ритм: чередование очень крупного тезиса, маленьких комментариев и полноценных проектных доказательств. Для портфолио редакционный голос может стать сильнее стандартного bento.</p></div><div class="note"><h4>Что не копировать</h4><p>Экспрессивная антиква непригодна для длинных мелких абзацев. Hover-only аннотации и длинный preloader нельзя переносить без альтернатив и проверки доступности.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://www.mariavasilyeva.com/">Сайт</a></li>
+<li><a href="https://www.awwwards.com/sites/maria-vasilyeva-portfolio">Boards / credits / interaction index</a></li>
+</ul><p><a href="cases/maria.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-colombel" data-kind="board">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 09 / 20</span><h3>G. Colombel · Portfolio 2026</h3><p class="direction">Immersive WebGL</p><p class="evidence">Презентационные материалы Awwwards; SOTD 28.10.2026. Сведения WebGL / Three.js — из каталога, не вывод по одному изображению. GPU-профилирование и непосредственное управление не проводились.</p><a class="text-link" href="https://guillaumecolombel.fr/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/colombel-desktop-board.png" target="_blank" rel="noopener" aria-label="Открыть изображение: G. Colombel · Portfolio 2026 — Презентационный board"><img src="assets/screenshots/colombel-desktop-board.png" width="1600" height="1200" loading="lazy" decoding="async" alt="G. Colombel · Portfolio 2026 — Презентационный board"></a><figcaption><span>Презентационный board</span> · 1600×1200 px файла<br>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/colombel-mobile-board.png" target="_blank" rel="noopener" aria-label="Открыть изображение: G. Colombel · Portfolio 2026 — Презентационный board"><img src="assets/screenshots/colombel-mobile-board.png" width="1600" height="1200" loading="lazy" decoding="async" alt="G. Colombel · Portfolio 2026 — Презентационный board"></a><figcaption><span>Презентационный board</span> · 1600×1200 px файла<br>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Портфолио строится как сцена с объёмным объектом и кинематографическим светом. Работы показываются через крупные project previews, а не через обычную таблицу. Объект задаёт запоминающийся образ автора, интерфейс остаётся вторым слоем.</p></div><div class="note"><h4>Типографика</h4><p>Крупные названия работ контрастируют с маленькими служебными подписями. Точные семейства и размеры не подтверждены. В собственной реализации подписи проектов нужно оставить в DOM независимо от canvas.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Каталог указывает #A74024 и #000. Тёплая ржавая сцена контрастирует с холодными проектными экранами. Это palette description, не полный набор системных переменных.</p></div><div class="note"><h4>Desktop → mobile</h4><p>Есть опубликованный mobile-board с вариантами проектов, но он не доказывает, что физика сцены, переходы и весь функционал равны desktop. На телефоне нужен poster/fallback, ограничение DPR и прямые текстовые ссылки.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Каталог перечисляет fluid mouse interaction, transition, preloader и carousel; точные параметры не извлечены. Не заявляется ни 60fps, ни доступность WebGPU на устройстве пользователя.</p></div><div class="note"><h4>Что перенести</h4><p>Брать крупную сцену как одно доказательство мастерства interactive developer. Оставить простой путь к работам и контакту, даже если графика не запустилась.</p></div><div class="note"><h4>Что не копировать</h4><p>WebGL — бюджет и риск, а не обязательный атрибут современности. Для доставки еды или срочной покупки такая навигация обычно добавляет трение; батарея, сеть и vestibular comfort важнее эффекта.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://guillaumecolombel.fr/">Сайт</a></li>
+<li><a href="https://www.awwwards.com/sites/g-colombel-portfolio-2026">Boards и технологии</a></li>
+</ul><p><a href="cases/colombel.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-content" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 10 / 20</span><h3>The Content Architecture</h3><p class="direction">Instrument / technical editorial</p><p class="evidence">Страница и CSS прочитаны; изображения внешние. One Page Love публикует desktop/mobile hero; Awwwards отмечает SOTD 15.12.2026. Изображения и код могут отражать разные итерации текста.</p><a class="text-link" href="https://www.contentarchitecture.dev/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/content-desktop.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: The Content Architecture — Внешний screenshot"><img src="assets/screenshots/content-desktop.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The Content Architecture — Внешний screenshot"></a><figcaption><span>Внешний screenshot</span> · 1920×1080 px файла<br>Внешний desktop hero; сопоставлен с опубликованной страницей и CSS, не собственный захват.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/content-mobile.jpg" target="_blank" rel="noopener" aria-label="Открыть изображение: The Content Architecture — Снимок каталога"><img src="assets/screenshots/content-mobile.jpg" width="280" height="606" loading="lazy" decoding="async" alt="The Content Architecture — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 280×606 px файла<br>Mobile hero из One Page Love.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Левая половина hero объясняет продукт, правая становится типографическим вихрем. Плавающая компактная навигация напоминает панель прибора. Ниже технический продукт раскрывается привычной последовательностью: features, примеры, клиенты, pricing, FAQ. Необычность сосредоточена в оболочке, а структура продажи остаётся узнаваемой.</p></div><div class="note"><h4>Типографика</h4><p>Geist Sans / Mono. В CSS: body 14–18px, headline 32–48 и 40–80px, display 168–280px, weight 500, line-height .82 для display. Нельзя переносить .82 на основной текст: это отдельный плакатный режим.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Первичный код содержит #000, #232323, #191919, #fff, #f1eee7, #5b5a56, #dedede, #cbcbcb, #ff9100. Тёплая бумага и чёрный прибор дают инженерное, но не холодное настроение.</p></div><div class="note"><h4>Desktop → mobile</h4><p>На mobile изображение показывает текст и действие первыми, вихрь ниже. Меню сокращено до компактного блока. Это сильный пример изменения композиции, а не пропорционального уменьшения двух колонок.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>В CSS найдены 400ms, cursor 900ms steps(1,end), 1.8s cubic-bezier(0,0,.2,1), hero 1.44s steps(8,end). Области применения различаются; не складывать их в обязательную задержку.</p></div><div class="note"><h4>Что перенести</h4><p>Брать сочетание понятного оффера и одного необычного технического образа. На mobile отдавать первенство смыслу и доступу, сложную сцену опускать ниже.</p></div><div class="note"><h4>Что не копировать</h4><p>Кнопка из двух визуальных половин должна оставаться одним понятным действием для assistive technology. Повторяющаяся декоративная типографика не должна засорять accessible name.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://www.contentarchitecture.dev/">Сайт / CSS</a></li>
+<li><a href="https://onepagelove.com/the-content-architecture">Desktop/mobile</a></li>
+<li><a href="https://www.awwwards.com/sites/the-content-architecture">Каталог</a></li>
+</ul><p><a href="cases/content.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-kinfolk" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 11 / 20</span><h3>Kinfolk</h3><p class="direction">Quiet editorial</p><p class="evidence">CSS текущего сайта прочитан; иллюстрация — архивный About с ©2020, точный источник изображения не восстановлен. Она не выдаётся за нынешнюю главную. Найденные «mobile» фото чашек исключены как не-сайты.</p><a class="text-link" href="https://www.kinfolk.com/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/kinfolk-about-archive.jpg" target="_blank" rel="noopener" aria-label="Открыть изображение: Kinfolk — Внешний архив · происхождение неполное"><img src="assets/screenshots/kinfolk-about-archive.jpg" width="2880" height="2830" loading="lazy" decoding="async" alt="Kinfolk — Внешний архив · происхождение неполное"></a><figcaption><span>Внешний архив · происхождение неполное</span> · 2880×2830 px файла<br>Архивный About со строкой ©2020, точный первоисточник файла не восстановлен. Только иллюстрация композиции; не текущая главная.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Крупная фотография и длинный редакционный текст соседствуют без карточечной оболочки. Тонкие вертикальные линии и подписи формируют журнальную сетку. Светлое поле работает как бумага; фотография задаёт цвет, а не обилие интерфейсных заливок.</p></div><div class="note"><h4>Типографика</h4><p>В CSS найдены Kinfolk Sans, Serif Deck, Text, Italic. Title 25px mobile, 32px от 1440, 40px от 1600; nav 13/15px; header 40/50/54px. Семейства фирменные: наличие на сайте не даёт лицензии на перенос.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Светлая нейтральная подложка, почти чёрный текст, мягкие естественные фотографии. HEX по архивному JPG не фиксируется. Тонкие разделители полезны, пока остаются различимыми.</p></div><div class="note"><h4>Desktop → mobile</h4><p>Mobile-снимка в проверенном наборе нет. Адаптивные значения typography/header подтверждаются CSS, но collapse сетки не измерен. Для своей версии длинный текст ограничить примерно 60–70ch и проверить удобство чтения.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>В CSS: story opacity 1s delay .8s, header transform 400ms cubic-bezier(.215,.61,.355,1), links 500ms cubic-bezier(.25,1,.5,1). Нельзя считать, что любой текст обязан ждать opacity reveal.</p></div><div class="note"><h4>Что перенести</h4><p>Брать редакционную дисциплину: хорошие фото, спокойные подписи, устойчивую сетку и контраст serif/sans по ролям. Убрать рамку карточки, если соседство и линии уже задают структуру.</p></div><div class="note"><h4>Что не копировать</h4><p>Тихая эстетика требует сильного контента. Без качественной фотографии «премиальность» сводится к пустому бежевому пространству; мелкий разреженный uppercase ухудшает навигацию.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://www.kinfolk.com/">Сайт и linked CSS</a></li>
+</ul><p><a href="cases/kinfolk.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-things" data-kind="text">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 12 / 20</span><h3>Things · Cultured Code</h3><p class="direction">Native product clarity</p><p class="evidence">Прочитаны первичная страница и CSS. Проверенные изображения из поиска оказались приложением или иконкой, поэтому не приложены как снимки сайта. Визуальные выводы ограничены доступной страницей и кодом.</p><a class="text-link" href="https://culturedcode.com/things/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="no-image"><span>HTML / CSS study</span><p>Надёжного снимка нет.<br>Макетом или AI-изображением не заменён.</p></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Продукт объясняется через его собственный интерфейс и спокойную структуру функций. Главный переносимый принцип — показать знакомую операционную среду и задачу, а не маскировать продукт обилием промо-декора. Геометрия сайта и геометрия приложения — разные уровни; их нельзя смешивать.</p></div><div class="note"><h4>Типографика</h4><p>Body 18px/1.4, системный stack. Для hero найдено ограничение 440px/90% и line-height 1.25. Эти значения относятся к конкретным правилам, а не универсальному размеру всех заголовков.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>В CSS найдены #fff, #eeeff2, #f2f5f7, #fbfcfe, #e6e8ec, #d5d9de, #44474b, #2c3138, #5c9cf5, #26344a, #55606e. Близкие серые разграничивают поверхности, синий выделяет действие.</p></div><div class="note"><h4>Desktop → mobile</h4><p>Grid 1/2/4 колонки при порогах 480/720px; split feature меняется около 600px. Это проверка деклараций, не screenshot-тест всех секций. На телефоне скрин приложения должен быть достаточно крупным для понимания действия.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Для иконки hover scale 1.05 за 100ms. Небольшая реакция уместна как подтверждение интерактивности, но на touch должна быть видимая pressed-альтернатива.</p></div><div class="note"><h4>Что перенести</h4><p>Брать нативную понятность, системную типографику и демонстрацию реальных задач. Светлые нейтрали подходят, когда сами экраны продукта насыщены деталями.</p></div><div class="note"><h4>Что не копировать</h4><p>Нельзя использовать рекламный mockup iPhone как доказательство мобильной адаптации сайта. Системный font stack выглядит по-разному на ОС — тестировать реальные переносы.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://culturedcode.com/things/">Сайт / CSS</a></li>
+</ul><p><a href="cases/things.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-oxide" data-kind="text">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 13 / 20</span><h3>Oxide Computer</h3><p class="direction">Industrial / engineering</p><p class="evidence">Первичная страница и linked CSS прочитаны. Нет сохранённого надёжного screenshot; разбор структуры и типографики, не полноценный визуальный аудит.</p><a class="text-link" href="https://oxide.computer/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="no-image"><span>HTML / CSS study</span><p>Надёжного снимка нет.<br>Макетом или AI-изображением не заменён.</p></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Продукт представлен как интегрированная инженерная система: стойки оборудования, подписи Fig., интерфейсные таблицы и техническое объяснение compute/storage/networking. Последовательность переводит физический объект в понятную ценность владения инфраструктурой. Декоративные ASCII-поля усиливают технический характер, но не являются основным содержанием.</p></div><div class="note"><h4>Типографика</h4><p>В CSS найдены GT America Mono и SuisseIntl 300/400/500; article 16px/1.5, lead 18px/24px. Контраст моноширинных метаданных и нормального текста позволяет различать спецификацию и аргумент без дополнительной заливки.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Точные брендовые HEX не зафиксированы. Не подставлять привычный «терминальный зелёный» только из ассоциации с инженерным продуктом. Ступени контраста должны разделять таблицы, подписи и основной текст.</p></div><div class="note"><h4>Desktop → mobile</h4><p>В HTML есть несколько вариантов изображений стоек под разные размеры. Это свидетельство подготовки ассетов, но не доказательство исправного srcset или полной адаптивности. Мобильная версия не захвачена.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Надёжных параметров motion нет. Для своей реализации оборудование показывать статично по умолчанию; детализацию раскрывать по действию без обязательного 3D.</p></div><div class="note"><h4>Что перенести</h4><p>Брать предметные доказательства, строгие подписи и контраст смысловых ролей. Для технической аудитории схема и честная таблица могут быть выразительнее абстрактной анимации.</p></div><div class="note"><h4>Что не копировать</h4><p>Маркетинговые утверждения о стоимости и производительности не являются результатом этого исследования. Не переносить чужие показатели, логотипы клиентов или заявления о безопасности.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://oxide.computer/">Первичная страница / CSS</a></li>
+</ul><p><a href="cases/oxide.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-panda" data-kind="text">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 14 / 20</span><h3>Panda CSS</h3><p class="direction">Developer tool / friendly docs</p><p class="evidence">Первичная страница и CSS прочитаны. Собственный screenshot не получен; раздел анализирует структуру, шрифтовые объявления и accessibility-декларации, а не пиксельную композицию.</p><a class="text-link" href="https://panda-css.com/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="no-image"><span>HTML / CSS study</span><p>Надёжного снимка нет.<br>Макетом или AI-изображением не заменён.</p></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>После ясного оффера идут install-команда, возможности и крупные примеры кода. Маскот смягчает техническую тему, но основное доказательство — читаемый синтаксис. Дальше показаны variants, tokens, интеграции и понятный путь старта.</p></div><div class="note"><h4>Типографика</h4><p>Onest / Geist Mono, root 15px в просмотренном CSS. Sans служит объяснению, mono — коду и командам. Не делать весь маркетинг моноширинным: длинные объяснения начнут конкурировать с примерами.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Полная палитра не извлечена. Пример #0FEE0F внутри учебного кода не считать брендовым цветом сайта. Цвет синтаксиса и семантические tokens имеют разные роли.</p></div><div class="note"><h4>Desktop → mobile</h4><p>Прямого mobile-теста нет. Для переноса: код должен прокручиваться внутри блока, а не расширять страницу; кнопка копирования доступна с клавиатуры и сообщает результат текстом.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>В CSS найдены focus 2px и reduced-motion .01ms. Сам факт правила не доказывает доступность всех JS-анимаций. Нужно отдельно проверить, что содержимое остаётся видимым при отключённом движении.</p></div><div class="note"><h4>Что перенести</h4><p>Брать структуру «короткое обещание → команда старта → реальный пример → углубление». Сохранять маскота как дозированный эмоциональный слой, не как замену документации.</p></div><div class="note"><h4>Что не копировать</h4><p>Широкие code panels часто ломают mobile. Копирование команды не должно автоматически выполнять её; фокус и состояние copied должны оставаться различимыми без цвета.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://panda-css.com/">Страница / CSS</a></li>
+<li><a href="https://github.com/chakra-ui/panda">Публичный исходник</a></li>
+</ul><p><a href="cases/panda.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-niall" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 15 / 20</span><h3>Niall Hodson</h3><p class="direction">Photography / gallery minimal</p><p class="evidence">CSS прочитан; Minimal Gallery подтверждает проект ENV Studio и публикацию 10.12.2026. Приложена внешняя авторская презентация desktop, не чистый захват. Mobile-файл не сохранён; парный визуальный аудит не заявляется.</p><a class="text-link" href="https://niallhodsonphotography.com/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/niall-home-presentation.jpg" target="_blank" rel="noopener" aria-label="Открыть изображение: Niall Hodson — Презентационный board"><img src="assets/screenshots/niall-home-presentation.jpg" width="500" height="417" loading="lazy" decoding="async" alt="Niall Hodson — Презентационный board"></a><figcaption><span>Презентационный board</span> · 500×417 px файла<br>Презентация автора ENV Studio с серыми полями. Desktop home; mobile не приложен.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>На первом экране два фотографических входа — Commercial и Personal — на белом поле. Изображения работают как навигация, а небольшой типографический знак не конкурирует с ними. Внутренний архив можно строить плотнее: разная плотность главной и каталога создаёт ритм.</p></div><div class="note"><h4>Типографика</h4><p>В CSS системная serif-последовательность Times New Roman / Times / Baskerville / Georgia. Это важный контрпример: выразительность может держаться на композиции и фотографиях без эксклюзивного веб-шрифта. Порядок fallback влияет на реальный рендер.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Белое поле и чёрные небольшие подписи, цвет — в фотографиях. Не извлекать «брендовый бежевый» из тона конкретной модели или интерьера.</p></div><div class="note"><h4>Desktop → mobile</h4><p>В CSS: hero 100vh, gap 6vw, padding 48px, изображение 520px и aspect 3/4; стек при 991px, menu 375px, blur 10px. Проверить 100vh на мобильной адресной строке: для новой реализации разумнее svh с fallback.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Длительности не установлены. Мягкий переход изображений не нужен для понимания двух категорий; обе ссылки должны быть доступны сразу.</p></div><div class="note"><h4>Что перенести</h4><p>Брать уверенность в контенте: два сильных кадра и два понятных маршрута. Фотографии требуют art direction и осмысленного crop, не декоративных карточек.</p></div><div class="note"><h4>Что не копировать</h4><p>Миниатюрные подписи и необычное расположение имени не должны прятать главное меню. Изображения — не декор, им нужны уместные alt и понятные accessible names ссылок.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://niallhodsonphotography.com/">Сайт / CSS</a></li>
+<li><a href="https://minimal.gallery/niall-hodson/">Каталог</a></li>
+<li><a href="https://www.env.studio/work/niall-hodson-photography">Авторская презентация</a></li>
+</ul><p><a href="cases/niall.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-obys" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 16 / 20</span><h3>Obys</h3><p class="direction">Swiss / art-direction grid</p><p class="evidence">Пара внешних снимков Websites on Display и CSS первичного сайта. Награду старой страницы Awwwards 2020 не переносим на эту версию. Фотографии и состояние сайта могут меняться.</p><a class="text-link" href="https://obys.agency/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/obys-agency-desktop.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Obys — Снимок каталога"><img src="assets/screenshots/obys-agency-desktop.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Obys — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 1440×900 px файла<br>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/obys-agency-mobile.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Obys — Снимок каталога"><img src="assets/screenshots/obys-agency-mobile.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Obys — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 780×1688 px файла<br>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Белое поле, логотип слева, маленькие текстовые блоки и вертикальная ось проектных изображений. Много незаполненного пространства воспринимается как активная сетка, а не как отсутствие контента. Сайт одновременно напоминает индекс студии и развеску работ.</p></div><div class="note"><h4>Типографика</h4><p>Типографические роли сдержанны, основной выразительный приём — масштаб и позиция. Точное семейство здесь не подтверждено. Root .694444vw в CSS делает rem-масштаб зависимым от ширины; переносить такой приём без ограничений опасно.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Светлый фон, тёмная графика и монохромные материалы в hero. Цвет следующих проектов — контент, не доказательство постоянной палитры.</p></div><div class="note"><h4>Desktop → mobile</h4><p>В CSS найдена 12-колоночная сетка, gap/margin 1rem, варианты grid 8/6/4 при 1300/900/842px. На mobile внешнего снимка ось работ сохраняется в более узкой композиции. Точное соответствие каждой декларации кадру не измерено.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Для logo найдены 1.6s cubic-bezier(.19,1,.22,1). Это не универсальный easing всех взаимодействий. Содержимое и навигация не должны зависеть от окончания заставки.</p></div><div class="note"><h4>Что перенести</h4><p>Брать смелую асимметрию внутри строгой сетки. Для студии полезно разделять информационные подписи и визуальную демонстрацию, не заворачивая всё в карточки.</p></div><div class="note"><h4>Что не копировать</h4><p>Слишком мелкий vw-набор станет нечитаемым на узком окне или при zoom. Нужны clamp/min размеры, проверка 200% и нормальный порядок чтения DOM.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://obys.agency/">Сайт / CSS</a></li>
+<li><a href="https://ondisplay.website/site/obys-agency">Парные снимки</a></li>
+</ul><p><a href="cases/obys.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-its-nice-that" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 17 / 20</span><h3>It’s Nice That</h3><p class="direction">Cultural magazine</p><p class="evidence">Прочитана первичная страница; внешняя пара Websites on Display. Это редакционный сайт, его первый экран зависит от текущей публикации, а не только от стабильного шаблона.</p><a class="text-link" href="https://www.itsnicethat.com/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/its-nice-that-desktop.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: It’s Nice That — Снимок каталога"><img src="assets/screenshots/its-nice-that-desktop.webp" width="1440" height="900" loading="lazy" decoding="async" alt="It’s Nice That — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 1440×900 px файла<br>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/its-nice-that-mobile.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: It’s Nice That — Снимок каталога"><img src="assets/screenshots/its-nice-that-mobile.webp" width="780" height="1688" loading="lazy" decoding="async" alt="It’s Nice That — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 780×1688 px файла<br>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Логотип и функциональная верхняя полоса уступают внимание большому материалу «The Weekend». Контентная обложка даёт яркое пятно, рядом и ниже — редакционные метаданные и другие материалы. Сетка нужна для приоритета чтения, а не для одинакового размера всех историй.</p></div><div class="note"><h4>Типографика</h4><p>Упругий крупный заголовок внутри обложки и спокойный набор навигации. Не путать шрифт изображения статьи с UI-шрифтом сайта. Точное семейство интерфейса не подтверждено.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Светлая оболочка и яркая жёлто-зелёная обложка данного выпуска. Цвет обложки не является постоянным системным акцентом. Сайт способен менять настроение вместе с темой материала.</p></div><div class="note"><h4>Desktop → mobile</h4><p>На mobile обложка становится шириной контентной колонки, заголовок и автор идут в вертикальном потоке. При переносе важно сохранить рубрику, дату и авторство, а не только красивое изображение.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Анимация по снимкам не установлена. Для журнала основная ценность — стабильное быстрое чтение. Hover-увеличение изображений, если добавлять, не должно двигать соседние карточки.</p></div><div class="note"><h4>Что перенести</h4><p>Брать контентную иерархию: одна большая редакционная история и несколько второстепенных. Позволять иллюстрации менять цветовую атмосферу нейтральной оболочки.</p></div><div class="note"><h4>Что не копировать</h4><p>Яркая обложка — отдельное произведение, не бесплатный шаблон. Не переносить текст внутрь растрового изображения, если это единственный доступный заголовок.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://www.itsnicethat.com/">Сайт</a></li>
+<li><a href="https://ondisplay.website/site/its-nice-that">Снимки</a></li>
+</ul><p><a href="cases/its-nice-that.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-offgrid" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 18 / 20</span><h3>Offgrid</h3><p class="direction">Bold studio / portfolio grid</p><p class="evidence">Разбор по парным изображениям Websites on Display. Основная ссылка ведёт в каталог; актуальность конечного домена отдельно не проверена. CSS и интерактивные состояния не измерены.</p><a class="text-link" href="https://ondisplay.website/site/off-grid" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/off-grid-desktop.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Offgrid — Снимок каталога"><img src="assets/screenshots/off-grid-desktop.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Offgrid — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 1440×900 px файла<br>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/off-grid-mobile.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Offgrid — Снимок каталога"><img src="assets/screenshots/off-grid-mobile.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Offgrid — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 780×1688 px файла<br>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Белый крупный wordmark на чёрном поле, лаконичный рассказ о студии и насыщенные проектные карточки. На desktop текст и портфолио образуют асимметричный баланс: не центрированный универсальный hero, а собственная редакционная позиция.</p></div><div class="note"><h4>Типографика</h4><p>Массивный гротеск логотипа против небольшого плотного абзаца. Точное семейство не установлено; логотип нельзя считать обычным веб-шрифтом. Для русской адаптации нужно заново проверить плотность и длину строк.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Чёрно-белая оболочка, цветовые вспышки приходят из брендинговых работ. Структура остаётся связной при замене проектов, поскольку цвет не несёт единственную функцию группировки.</p></div><div class="note"><h4>Desktop → mobile</h4><p>Mobile изображение ставит логотип и вводный текст над работами. Важно, что текст не масштабируется вместе с desktop-полотном. Поведение фильтров, меню и focus по изображению неизвестно.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Доказательств motion нет. Для такой сетки можно оставить статичные cover и простую смену underline при focus/hover. Превью видео загружать только при необходимости.</p></div><div class="note"><h4>Что перенести</h4><p>Брать контраст смелого знака и человеческого короткого описания. Проекты показывать достаточно крупно, чтобы читался их собственный графический язык.</p></div><div class="note"><h4>Что не копировать</h4><p>Чёрный фон сам по себе не делает студию узнаваемой. Слишком длинное вступление вытолкнет работы с первого экрана, а hover-only названия сделают каталог непрозрачным на touch.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://ondisplay.website/site/off-grid">Каталог / primary link</a></li>
+</ul><p><a href="cases/offgrid.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-mireya" data-kind="external">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 19 / 20</span><h3>Mireya Orta</h3><p class="direction">Personal image index</p><p class="evidence">Парные внешние снимки Websites on Display. Название и материалы сверены по странице каталога; CSS, семейство шрифта и функциональность фильтров не установлены.</p><a class="text-link" href="https://ondisplay.website/site/mireya-orta" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/mireya-orta-desktop.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Mireya Orta — Снимок каталога"><img src="assets/screenshots/mireya-orta-desktop.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Mireya Orta — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 1440×900 px файла<br>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/mireya-orta-mobile.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Mireya Orta — Снимок каталога"><img src="assets/screenshots/mireya-orta-mobile.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Mireya Orta — Снимок каталога"></a><figcaption><span>Снимок каталога</span> · 780×1688 px файла<br>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Белая галерейная плоскость с небольшим именем и рассредоточенными фотографиями. Небольшие подписи и разный ритм кадров создают ощущение персонального архива. Пустоты между работами отделяют авторскую позицию от стандартного каталога товаров.</p></div><div class="note"><h4>Типографика</h4><p>Набор служебный и небольшой, изображения первичны. По одному screenshot нельзя надёжно назвать семейство. Для своей версии лучше задать минимальный размер подписи в rem и оставить подписи HTML-текстом.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>Монохромная оболочка подчёркивает натуральные оттенки фотографий. Белое поле не следует делать ослепляющим по привычке: сравнить чистый и слегка тёплый варианты на реальных работах.</p></div><div class="note"><h4>Desktop → mobile</h4><p>На мобильном снимке фотографии собраны в вертикальную последовательность. Такая перестройка меняет темп просмотра; нужно явно выбрать порядок работ, а не полагаться на случайный CSS order.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>По статичным материалам не подтверждены появление, параллакс и hover. Неподвижная галерея уже сохраняет художественную идею и работает как надёжный baseline.</p></div><div class="note"><h4>Что перенести</h4><p>Брать индивидуальный ритм и ограниченную палитру интерфейса. Поля вокруг кадров использовать осмысленно: тесная группа может обозначать серию, большая пауза — смену главы.</p></div><div class="note"><h4>Что не копировать</h4><p>Асимметрия не оправдывает хаотичный tab-order. Нельзя прятать название, описание и контакт так глубоко, что зритель видит только красивые изображения без понимания автора.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://ondisplay.website/site/mireya-orta">Каталог / ссылка на автора</a></li>
+</ul><p><a href="cases/mireya.md">Отдельный Markdown ↗</a></p></div></div></details></article><article class="case" id="case-98js" data-kind="own">
+      <div class="case-top"><div class="case-intro"><span class="eyebrow">CASE 20 / 20</span><h3>98.js · локальный исходник</h3><p class="direction">Retro OS / functional nostalgia</p><p class="evidence">Собственные локальные снимки публичного 1j01/98, commit 5245105214cee90ab984fc15bece6c92db15ca7d (2024). Desktop 1440×900, mobile 390×844, DPR 1, Chromium; все внешние запросы блокировались. Не снимок текущего домена и не аудит всех приложений.</p><a class="text-link" href="https://98.js.org/" target="_blank" rel="noopener">Сайт / источник ↗</a></div><div class="gallery"><figure><a class="image-link " href="assets/screenshots/98js-desktop.png" target="_blank" rel="noopener" aria-label="Открыть изображение: 98.js · локальный исходник — Собственный локальный захват"><img src="assets/screenshots/98js-desktop.png" width="1440" height="900" loading="lazy" decoding="async" alt="98.js · локальный исходник — Собственный локальный захват"></a><figcaption><span>Собственный локальный захват</span> · 1440×900 px файла<br>Собственный снимок локально запущенного исходника; не домен 98.js.org. Chromium, DPR 1, внешние запросы блокированы. Снимок первого экрана.</figcaption></figure><figure><a class="image-link " href="assets/screenshots/98js-mobile.png" target="_blank" rel="noopener" aria-label="Открыть изображение: 98.js · локальный исходник — Собственный локальный захват"><img src="assets/screenshots/98js-mobile.png" width="390" height="844" loading="lazy" decoding="async" alt="98.js · локальный исходник — Собственный локальный захват"></a><figcaption><span>Собственный локальный захват</span> · 390×844 px файла<br>Собственный снимок локально запущенного исходника; не домен 98.js.org. Chromium, DPR 1, внешние запросы блокированы. Снимок первого экрана.</figcaption></figure></div></div>
+      <details class="case-detail"><summary>Разбор: композиция, типографика, адаптив, motion <span aria-hidden="true">＋</span></summary><div class="notes"><div class="note"><h4>Композиция и иерархия</h4><p>Рабочий стол с иконками, нижняя taskbar, кнопка Start, оконная метафора и пиксельные рамки. Это не лендинг: структура воспроизводит способ работы с ОС. Отличимость строится на функциональных знакомых деталях, а не только на бирюзовом фоне.</p></div><div class="note"><h4>Типографика</h4><p>Мелкая системная типографика подчёркивает эпоху. Значения 11px/12px из отдельной 98.css не приписываются автоматически 98.js: это разные проекты. Сама 98.css — библиотека, а не двадцать первый сайт-кандидат.</p></div><div class="note"><h4>Цвет и геометрия</h4><p>В локальной windows-98.css: Background rgb(0,128,128), ButtonFace rgb(192,192,192), ActiveTitle rgb(0,0,128), GradientActiveTitle rgb(16,132,208), белые и серые ступени bevel. Taskbar 27px по layout.css; desktop icon cell 75×75.</p></div><div class="note"><h4>Desktop → mobile</h4><p>Снимок 390px показывает сохранение метафоры рабочего стола; viewport и document scroll совпали. Это не доказывает удобство всех окон на touch: фиксированная геометрия и маленькие controls требуют отдельной адаптации.</p></div><div class="note"><h4>Motion и взаимодействие</h4><p>Проверено статическое стартовое состояние, не drag/drop, звук и запуск приложений. Для новой ретро-версии мгновенное нажатие и жёсткая смена bevel важнее плавного современного spring.</p></div><div class="note"><h4>Что перенести</h4><p>Брать согласованность метафоры: рамки, состояния, меню, пиктограммы и текст должны говорить на одном языке. Использовать для персонального playground, архива или игрового проекта.</p></div><div class="note"><h4>Что не копировать</h4><p>Для заказа, оплаты или формы поддержки имитация ОС часто мешает. Увеличить hit areas, обеспечить keyboard focus, не воспроизводить неудобства старого интерфейса ради буквальной аутентичности.</p></div><div class="note sources"><h4>Источники</h4><ul>
+<li><a href="https://98.js.org/">Живой проект (не источник снимка)</a></li>
+<li><a href="https://github.com/1j01/98/tree/5245105214cee90ab984fc15bece6c92db15ca7d">Зафиксированный исходник</a></li>
+<li><a href="https://jdan.github.io/98.css/">Отдельная библиотека 98.css</a></li>
+</ul><p><a href="cases/98js.md">Отдельный Markdown ↗</a></p></div></div></details></article><p class="casebook-end"><a href="casebook.md">Все разборы одним Markdown-файлом ↗</a></p></section>
+<section class="document" id="lookbook"><div class="doc-label">FIELD GUIDE / НАПРАВЛЕНИЯ</div><h2>Lookbook · 10 направлений</h2>
+<p><strong>Как читать:</strong> «наблюдение» относится к разбору указанной версии сайта; <strong>рецепт</strong> — авторская спецификация для нового проекта. Числа в рецептах не выдаются за измерения референсов. Направления могут пересекаться; это инструмент выбора, не строгая историческая классификация.</p>
+<h2 id="lookbook-01">01. Продуктовый минимализм</h2>
+<p><strong>Референсы:</strong> <a href="#case-linear">Linear</a>, <a href="#case-things">Things</a>, <a href="#case-stripe">Stripe</a>.</p>
+<p><strong>Визуальный язык.</strong> Сильный тезис, реальный интерфейс как доказательство, последовательность задач, нейтральная оболочка. Насыщенность создаётся точностью продукта, а не декоративными панелями.</p>
+<p><strong>Рецепт.</strong> Контейнер 1120–1280px; поля 20px mobile / 40–64px desktop; заголовок <code>clamp(2.5rem, 5vw, 4.5rem)</code>; текст 16–18px / 1.5; главы через 64–112px. Один основной CTA и один вторичный. Скриншоты кадрировать вокруг конкретного действия.</p>
+<p><strong>Когда подходит:</strong> SaaS, B2B, приложение с понятным workflow. <strong>Не подходит:</strong> продукт ещё не определён, нет убедительных экранов. Тогда сначала уточнить предложение.</p>
+<p><strong>Mobile:</strong> один сценарий за раз; сохранить читаемую деталь UI, разрешить более тесный crop. <strong>Motion:</strong> небольшая обратная связь, не обязательное ожидание intro. <strong>Антипаттерн:</strong> «тёмно-серый текст на чёрном + огромная пустота» без доказательства ценности.</p>
+<h2 id="lookbook-02-bento">02. Тёмная предметная сцена / bento</h2>
+<p><strong>Референсы:</strong> <a href="#case-raycast">Raycast</a>, частично <a href="#case-framer">Framer</a>.</p>
+<p><strong>Язык.</strong> Чёрная сцена, точечный цвет, осязаемые клавиши/окна, карточки разного смыслового веса. Свет и тон отделяют слои, вместо массового blur.</p>
+<p><strong>Рецепт.</strong> 12 колонок, gap 24–32px; блоки 4/8 или 6/6 колонок, radius 20–30px. Не больше трёх уровней поверхности. Подписи 14–16px, описания 16–18px. Один модуль = одна демонстрируемая функция.</p>
+<p><strong>Подходит:</strong> desktop productivity, developer tools, hardware. <strong>Не подходит:</strong> много длинного читаемого текста, срочный транзакционный сценарий.</p>
+<p><strong>Mobile:</strong> один-два модуля по ширине только если текст остаётся читаемым; radius и внутренние поля уменьшать независимо. <strong>Motion:</strong> hover клавиши, смена команды, короткий отклик. <strong>Ошибка:</strong> все плитки одинаковы и отличаются только случайными иконками.</p>
+<h2 id="lookbook-03-storytelling">03. Дружелюбный продуктовый storytelling</h2>
+<p><strong>Референсы:</strong> <a href="#case-notion">Notion</a>, <a href="#case-panda">Panda CSS</a>.</p>
+<p><strong>Язык.</strong> Человеческая метафора, персонаж или предметы объясняют техническую работу. Обещание и старт остаются очевидными. Иллюстрация — мост к функции, не отдельная выставка.</p>
+<p><strong>Рецепт.</strong> Заголовок 44–72px, текст 17–20px, 1–3 декоративных объекта на первом экране. Выбрать один рисунок света и материала; не смешивать clay, glossy chrome и плоские emoji. Основной CTA располагается до необязательной сложной графики в DOM.</p>
+<p><strong>Подходит:</strong> новый продукт, обучение, инструменты с высоким порогом входа. <strong>Не подходит:</strong> визуальная шутка противоречит серьёзности услуги.</p>
+<p><strong>Mobile:</strong> убрать часть декора, не уменьшать всю сцену; смысл сохраняется без canvas. <strong>Motion:</strong> мягкое появление по желанию пользователя. <strong>Ошибка:</strong> маскот запоминается, назначение продукта — нет.</p>
+<h2 id="lookbook-04">04. Витрина работ как доказательство</h2>
+<p><strong>Референсы:</strong> <a href="#case-framer">Framer</a>, <a href="#case-offgrid">Offgrid</a>, <a href="#case-obys">Obys</a>.</p>
+<p><strong>Язык.</strong> Нейтральный каркас и сильные проектные материалы. Разный цвет работ не ломает систему. Короткое вступление освобождает место результатам.</p>
+<p><strong>Рецепт.</strong> 3–5 тщательно выбранных cover, затем индекс работ. Два-три формата изображения вместо произвольной masonry. Подпись включает название, роль и тип проекта. Переход в кейс доступен с клавиатуры и без hover.</p>
+<p><strong>Подходит:</strong> студия, конструктор, marketplace шаблонов. <strong>Не подходит:</strong> нет разрешения показывать реальные работы.</p>
+<p><strong>Mobile:</strong> явный редакционный порядок; не терять название проекта при кадрировании. <strong>Motion:</strong> опциональный preview по действию, статичный cover по умолчанию. <strong>Ошибка:</strong> автоскролл быстрее, чем человек успевает рассмотреть работу.</p>
+<h2 id="lookbook-05">05. Тихая редакционная система</h2>
+<p><strong>Референсы:</strong> <a href="#case-kinfolk">Kinfolk</a>, <a href="#case-niall">Niall Hodson</a>, <a href="#case-mireya">Mireya Orta</a>.</p>
+<p><strong>Язык.</strong> Фотография, serif/sans по ролям, воздух, тонкая линейная сетка. «Премиальность» возникает из качества отбора и пропорций, не из бежевого цвета.</p>
+<p><strong>Рецепт.</strong> Фон near-white, текст near-black; абзац 18px/1.55 и 60–70ch; heading 40–64px; gutter 24–40px. Фотографии с устойчивыми 3:4 / 4:3, но фокус кадра выбирать вручную. Основная навигация — не меньше 14–16px в новой версии.</p>
+<p><strong>Подходит:</strong> фотограф, культура, архитектура, длинное чтение. <strong>Не подходит:</strong> каталог с сотнями быстро сравниваемых SKU, если красота прячет цену и характеристики.</p>
+<p><strong>Mobile:</strong> текст и кадры — в нормальном потоке; не переносить микроподписи desktop. <strong>Motion:</strong> необязательный fade, без скрытия содержания. <strong>Ошибка:</strong> мало контента выдают за осмысленный минимализм.</p>
+<h2 id="lookbook-06">06. Экспрессивная типографика / партитура</h2>
+<p><strong>Референсы:</strong> <a href="#case-maria">Maria Vasilyeva</a>, <a href="#case-content">The Content Architecture</a>.</p>
+<p><strong>Язык.</strong> Буквы становятся главным изображением; комментарии и навигация образуют второй масштаб. Важен ритм между плакатом и полезным чтением.</p>
+<p><strong>Рецепт.</strong> Один display-шрифт, один служебный. Display 64–144px, line-height .9–1.05 только для коротких строк; body 16–18px/1.5. Не более одной кинетической типографической сцены на экран. Текстовый эквивалент доступен независимо от декоративного слоя.</p>
+<p><strong>Подходит:</strong> авторское портфолио, культурная кампания, выразительный digital product. <strong>Не подходит:</strong> сложная форма, интерфейс с плотными данными.</p>
+<p><strong>Mobile:</strong> отдельная разбивка и меньшая display-шкала, проверка длинных русских слов. <strong>Motion:</strong> отключаемая кинетика. <strong>Ошибка:</strong> плотный tracking и line-height .82 переносят на все абзацы.</p>
+<h2 id="lookbook-07-creator-neo-brutal">07. Creator neo-brutal</h2>
+<p><strong>Референс:</strong> <a href="#case-gumroad">Gumroad</a>, прежде всего <strong>архив 2021</strong>, не заявление о новом тренде 2026.</p>
+<p><strong>Язык.</strong> Честные контуры, простые плоскости, яркий цвет, коллаж, прямой человеческий текст. Иллюстрации и портреты авторов подкрепляют обещание.</p>
+<p><strong>Рецепт.</strong> Рамка 1–2px, жёсткая тень 4px 4px 0, radius 0–8px, две яркие краски + нейтральная. Один акцентный блок на смысловую главу. Кнопка должна отличаться от стикера не только цветом.</p>
+<p><strong>Подходит:</strong> creator economy, небольшое сообщество, событие, независимый магазин. <strong>Не подходит:</strong> механически добавлять грубые рамки в любой финансовый или медицинский сервис.</p>
+<p><strong>Mobile:</strong> цветовые половины складываются в смысловом порядке. <strong>Motion:</strong> короткое нажатие/смещение тени. <strong>Ошибка:</strong> грубость в визуале превращается в грубость в usability.</p>
+<h2 id="lookbook-08">08. Инженерная документация как бренд</h2>
+<p><strong>Референсы:</strong> <a href="#case-oxide">Oxide</a>, <a href="#case-panda">Panda CSS</a>, <a href="#case-stripe">Stripe</a>.</p>
+<p><strong>Язык.</strong> Схемы, Fig., подписи, код и предметная фотография. Техническая конкретика — основное доказательство компетенции. Моноширинность используется по функции.</p>
+<p><strong>Рецепт.</strong> Sans для объяснения, mono для данных; таблицы с явными заголовками; code 14–16px, line-height 1.6. Подписи 13–14px только для второстепенной информации. Один выделенный технический artefact на раздел.</p>
+<p><strong>Подходит:</strong> инфраструктура, API, инструмент разработчика, B2B hardware. <strong>Не подходит:</strong> спецификациями подменяют ответ «для кого и зачем».</p>
+<p><strong>Mobile:</strong> горизонтальный scroll локально внутри code/table; не у всего body. <strong>Motion:</strong> минимальный, никаких обязательных симуляций загрузки терминала. <strong>Ошибка:</strong> учебные значения из code sample принимают за реальные брендовые токены.</p>
+<h2 id="lookbook-09-immersive-">09. Пространственное immersive-портфолио</h2>
+<p><strong>Референсы:</strong> <a href="#case-garcy">Garcy</a>, <a href="#case-colombel">G. Colombel</a>.</p>
+<p><strong>Язык.</strong> Работы и идентичность существуют в сцене, а не только в списке. Уместно, когда интерактивность сама является услугой автора.</p>
+<p><strong>Рецепт.</strong> Сначала работоспособный HTML-индекс; затем canvas как enhancement. Один renderer, ограниченный DPR, poster до инициализации. Ссылки «Работы / Обо мне / Контакт» доступны независимо от сцены. Реальные performance budgets устанавливаются после профилирования, не по награде каталога.</p>
+<p><strong>Подходит:</strong> creative developer, арт-проект, демонстрация экспертизы. <strong>Не подходит:</strong> checkout, заказ доставки, срочная информация.</p>
+<p><strong>Mobile:</strong> упрощённая сцена и touch-маршруты без конфликта scroll/drag. <strong>Motion:</strong> reduced-motion, pause, отсутствие автозвука. <strong>Ошибка:</strong> красивый loader дольше полезного взаимодействия.</p>
+<h2 id="lookbook-10-os-nostalgia">10. Функциональное ретро / OS nostalgia</h2>
+<p><strong>Референс:</strong> <a href="#case-98js">98.js</a>, локальный исходник 2024. Исторический контрапункт, не «новый сайт декабря 2026».</p>
+<p><strong>Язык.</strong> Окна, bevel, пиксельные иконки, taskbar, понятные состояния нажатия. Согласованность метафоры делает опыт убедительным.</p>
+<p><strong>Рецепт.</strong> Сохранить палитру и рамки, но увеличить hit area до удобной для touch; не фиксировать мелкий интерфейс на 11px. Панель и окно должны иметь обычные названия, кнопки и фокус. Шрифт можно заменить на системный, не теряя ясности.</p>
+<p><strong>Подходит:</strong> playground, персональный архив, игровая кампания. <strong>Не подходит:</strong> имитировать старые диалоги ради покупки или важной услуги.</p>
+<p><strong>Mobile:</strong> одна активная панель за раз вместо наложения пяти окон. <strong>Motion:</strong> мгновенный bevel, ограниченная необязательная загрузка. <strong>Ошибка:</strong> воспроизводить ошибки старых ОС вместо их визуального языка.</p>
+<h2 id="lookbook-_1">Быстрый выбор</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица: Направления"><table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Начать с</th>
+<th>Добавить</th>
+<th>Не брать по умолчанию</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B2B SaaS</td>
+<td>01</td>
+<td>08: техническое доказательство</td>
+<td>09: обязательная сцена</td>
+</tr>
+<tr>
+<td>Портфолио фотографа</td>
+<td>05</td>
+<td>04: индекс проектов</td>
+<td>бесконечный loader</td>
+</tr>
+<tr>
+<td>Студия брендинга</td>
+<td>04</td>
+<td>06: выразительный заголовок</td>
+<td>случайный 3D-декор</td>
+</tr>
+<tr>
+<td>Developer tool</td>
+<td>08</td>
+<td>03: дружелюбное объяснение</td>
+<td>терминальный театр</td>
+</tr>
+<tr>
+<td>Creator commerce</td>
+<td>07</td>
+<td>01: ясный старт</td>
+<td>скрытая цена</td>
+</tr>
+<tr>
+<td>Локальная доставка еды</td>
+<td>ясная товарная структура</td>
+<td>05: хорошая фотография, 07: дозированный акцент</td>
+<td>09/10 в процессе заказа</td>
+</tr>
+</tbody>
+</table></div>
+<p>Последняя строка — рекомендация для возможного применения к исходному проекту репозитория, <strong>не проведённый редизайн</strong> и не аудит его конверсии.</p><a class="text-link" href="lookbook.md">Исходный Markdown ↗</a></section><section class="document" id="rubric"><div class="doc-label">FIELD GUIDE / RUBRIC</div><h2>Rubric · качество, а не сходство с референсом</h2>
+<p>Авторская модель для дизайн-ревью нового сайта. Она не является шкалой Awwwards и не заменяет WCAG-аудит, исследование пользователей или замер конверсии. Сайты из подборки не получают фиктивные оценки по непроверенным критериям.</p>
+<h2 id="rubric-_1">Шкала</h2>
+<p>Каждый критерий оценивается от 0 до 4: <strong>0</strong> — не работает; <strong>1</strong> — серьёзные проблемы; <strong>2</strong> — приемлемый baseline; <strong>3</strong> — уверенное исполнение; <strong>4</strong> — сильное исполнение, подтверждённое проверкой. <strong>Н/П</strong> — не проверено, не равно нулю.</p>
+<p><code>Итог = Σ(вес × оценка / 4)</code> только при полном покрытии. При Н/П публиковать «X баллов из Y проверенных; покрытие Y%», а не нормировать неполный результат к 100 и объявлять победителя.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица: Rubric"><table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th style="text-align: right;">Вес</th>
+<th>Что проверять</th>
+<th>Признак 4/4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ясность предложения</td>
+<td style="text-align: right;">15</td>
+<td>Для кого, какая задача, какой результат? Пятисекундный тест с человеком</td>
+<td>Пользователь своими словами объясняет продукт, не повторяя слоган</td>
+</tr>
+<tr>
+<td>Информационная архитектура</td>
+<td style="text-align: right;">12</td>
+<td>Иерархия, путь к цели, заголовки и названия разделов</td>
+<td>Главный сценарий находится без угадывания; структура работает без декора</td>
+</tr>
+<tr>
+<td>Типографика</td>
+<td style="text-align: right;">12</td>
+<td>Роли, длина строки, межстрочие, реальные кириллические переносы</td>
+<td>Текст читается при 200% zoom и на 320px, display не ломает body</td>
+</tr>
+<tr>
+<td>Композиция и ритм</td>
+<td style="text-align: right;">10</td>
+<td>Сетка, смысловые группы, поля, баланс масштабов</td>
+<td>Один фокус на экран; плотность меняется по смыслу</td>
+</tr>
+<tr>
+<td>Цвет и материалы</td>
+<td style="text-align: right;">8</td>
+<td>Контраст, состояния, роль акцента, последовательность поверхностей</td>
+<td>Цвет не единственный носитель статуса; декор не маскирует действие</td>
+</tr>
+<tr>
+<td>Качество контента</td>
+<td style="text-align: right;">10</td>
+<td>Реальные изображения, подписи, доказательства, актуальные цены/условия</td>
+<td>Нет заглушек, выдуманных рейтингов или недоказанных обещаний</td>
+</tr>
+<tr>
+<td>Адаптив и touch</td>
+<td style="text-align: right;">12</td>
+<td>320/390/768/1440, landscape, длинные строки, hit areas</td>
+<td>Все действия доступны; нет непреднамеренного body overflow</td>
+</tr>
+<tr>
+<td>Доступность</td>
+<td style="text-align: right;">12</td>
+<td>Клавиатура, focus, labels, alt, диалоги, контраст, порядок чтения</td>
+<td>Ключевой сценарий завершён без мыши; ошибки объяснены текстом</td>
+</tr>
+<tr>
+<td>Motion / обратная связь</td>
+<td style="text-align: right;">4</td>
+<td>Отклик, loading/error/success, reduced motion</td>
+<td>Движение помогает понять состояние и не блокирует содержание</td>
+</tr>
+<tr>
+<td>Производительность / устойчивость</td>
+<td style="text-align: right;">5</td>
+<td>Реальные LCP/INP/CLS, вес медиа, сбой JS/сети</td>
+<td>Продукт доступен до декора; метрики измерены, не угаданы</td>
+</tr>
+<tr>
+<td><strong>Всего</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rubric--">Стоп-факторы</h2>
+<p>Высокий суммарный балл не компенсирует эти дефекты:</p>
+<ul>
+<li>Нельзя завершить основной сценарий клавиатурой или с телефона.</li>
+<li>Чужие логотипы клиентов, отзывы, цены или показатели выданы за свои.</li>
+<li>Содержимое остаётся скрытым при ошибке JS, отказе canvas или reduced motion.</li>
+<li>Основное действие выглядит как ссылка, но ничего не делает; нет понятного объяснения demo-режима.</li>
+<li>Для ввода/оплаты нет подписей полей, понятной ошибки или безопасного восстановления.</li>
+<li>Мигающий/автоматически звучащий контент невозможно остановить.</li>
+</ul>
+<h2 id="rubric-_2">Минимальный протокол проверки</h2>
+<ol>
+<li><strong>Без оформления:</strong> прочесть заголовки, CTA и подписи. Есть ли смысловая последовательность?</li>
+<li><strong>Desktop 1440×900:</strong> проверить сетку, читаемость, keyboard-only путь, все состояния меню и диалога.</li>
+<li><strong>Mobile 390×844 и 320px:</strong> меню, CTA, длинные названия, картинки, локальный scroll кода/таблицы. Проверить и реальное touch-устройство, не только эмуляцию.</li>
+<li><strong>768px / landscape:</strong> промежуточное состояние не должно оставаться «неудобным desktop».</li>
+<li><strong>200% zoom / увеличенный текст:</strong> ничего не обрезано; fixed-элементы не закрывают основную задачу. Для полноценного reflow-теста проверить эквивалент 320 CSS px при большем zoom.</li>
+<li><strong>Клавиатура:</strong> видимый focus, логичный порядок, Escape закрывает dialog, фокус возвращается; нет ловушки.</li>
+<li><strong>Контраст:</strong> обычный текст ориентировочно ≥4.5:1, крупный ≥3:1; важные границы/состояния UI ≥3:1 в применимых случаях. Измерить инструментом, не оценивать «на глаз».</li>
+<li><strong>Снижение движения:</strong> <code>prefers-reduced-motion: reduce</code>; никаких невидимых изначально блоков и обязательного scroll-linked движения.</li>
+<li><strong>Сеть/CPU:</strong> замерить, где грузится hero; отказ медиа не должен ломать текст и навигацию. Lighthouse — диагностическая лаборатория, не полевой результат.</li>
+<li><strong>Реальный сценарий:</strong> старт → действие → подтверждение → восстановление после ошибки. Записать наблюдения человека, а не только screenshot.</li>
+</ol>
+<h2 id="rubric--_1">Карточка дизайн-ревью</h2>
+<pre><code class="language-text">Страница / версия / дата:
+Цель и основной сценарий:
+Устройства, viewport, DPR, браузер:
+Что проверено лично:
+Что получено из источника:
+Что осталось Н/П:
+Баллы / проверенный вес:
+Стоп-факторы:
+Три самых полезных исправления:
+1.
+2.
+3.
+План повторной проверки:
+</code></pre>
+<h2 id="rubric-_3">Установленные факты не равны баллам</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица: Rubric"><table>
+<thead>
+<tr>
+<th>Пример из исследования</th>
+<th>Можно заключить</th>
+<th>Нельзя заключить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raycast: media queries и gap 30/15px</td>
+<td>В CSS предусмотрена адаптация</td>
+<td>Весь mobile UX безупречен</td>
+</tr>
+<tr>
+<td>Panda: reduced-motion правило</td>
+<td>Есть соответствующая декларация</td>
+<td>Все JS-анимации учитывают предпочтение</td>
+</tr>
+<tr>
+<td>98.js: document и viewport совпали</td>
+<td>В стартовом состоянии двух захватов нет body overflow</td>
+<td>Все окна и приложения удобны на touch</td>
+</tr>
+<tr>
+<td>Награда каталога</td>
+<td>Страница опубликована и отмечена каталогом</td>
+<td>Сайт быстрый, доступный и повышает продажи</td>
+</tr>
+<tr>
+<td>Desktop/mobile board</td>
+<td>Есть презентации двух форматов</td>
+<td>Проверены реальные breakpoints и взаимодействия</td>
+</tr>
+</tbody>
+</table></div><a class="text-link" href="rubric.md">Исходный Markdown ↗</a></section><section class="document" id="motion"><div class="doc-label">FIELD GUIDE / MOTION</div><h2>Motion · наблюдения и библиотека решений</h2>
+<p>Ниже разделены <strong>декларации, найденные в CSS</strong>, и <strong>авторские рекомендации</strong>. Наличие кода не означает, что анимация была воспроизведена в живом браузере. Никаких замеров FPS, INP или продолжительности всей загрузки не проводилось.</p>
+<h2 id="motion-1">1. Что действительно найдено</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица: Motion"><table>
+<thead>
+<tr>
+<th>Источник</th>
+<th>Область / значение</th>
+<th>Полезный принцип</th>
+<th>Граница вывода</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.garcy.studio/">Garcy</a></td>
+<td>entry 700ms</td>
+<td>Вступление как отдельный слой</td>
+<td>Не замер полного loader</td>
+</tr>
+<tr>
+<td>Garcy</td>
+<td>logo 1100ms <code>cubic-bezier(.22,1,.36,1)</code></td>
+<td>Быстрое начало, спокойная остановка</td>
+<td>Не универсальная скорость UI</td>
+</tr>
+<tr>
+<td>Garcy</td>
+<td>spotlight 650ms</td>
+<td>Выразительный локальный отклик</td>
+<td>Touch-поведение не испытано</td>
+</tr>
+<tr>
+<td><a href="https://www.raycast.com/">Raycast</a></td>
+<td>fade 1s, delay 1s, Y 20px</td>
+<td>Небольшое перемещение вместо большого пролёта</td>
+<td>Не рекомендованная задержка CTA</td>
+</tr>
+<tr>
+<td>Raycast</td>
+<td>keys 200/400ms, <code>cubic-bezier(.23,1,.32,1)</code></td>
+<td>Предметность мелких контролов</td>
+<td>Не все кнопки сайта</td>
+</tr>
+<tr>
+<td><a href="https://culturedcode.com/things/">Things</a></td>
+<td>icon hover scale 1.05, 100ms</td>
+<td>Почти мгновенная реакция</td>
+<td>Hover не доступен на всех устройствах</td>
+</tr>
+<tr>
+<td><a href="https://www.kinfolk.com/">Kinfolk</a></td>
+<td>story opacity 1s, delay .8s</td>
+<td>Мягкое редакционное появление</td>
+<td>Видимость при сбое JS не проверена</td>
+</tr>
+<tr>
+<td>Kinfolk</td>
+<td>header transform 400ms, <code>cubic-bezier(.215,.61,.355,1)</code></td>
+<td>Панель двигается как цельная поверхность</td>
+<td>Реальное скрытие/появление не тестировалось</td>
+</tr>
+<tr>
+<td>Kinfolk</td>
+<td>links 500ms, <code>cubic-bezier(.25,1,.5,1)</code></td>
+<td>Медленный акцент допустим для secondary</td>
+<td>Не для задержки выполнения</td>
+</tr>
+<tr>
+<td><a href="https://www.contentarchitecture.dev/">Content Architecture</a></td>
+<td>400ms; cursor 900ms <code>steps(1,end)</code>; hero 1.44s <code>steps(8,end)</code></td>
+<td>Ступенчатость поддерживает характер прибора</td>
+<td>Разные эффекты, не одна цепочка ожидания</td>
+</tr>
+<tr>
+<td><a href="https://stripe.com/">Stripe</a></td>
+<td>arrow 6px, 300ms</td>
+<td>Направление перехода без движения layout</td>
+<td>Не переносить 6px на всю кнопку</td>
+</tr>
+<tr>
+<td><a href="https://obys.agency/">Obys</a></td>
+<td>logo 1.6s, <code>cubic-bezier(.19,1,.22,1)</code></td>
+<td>Сценический жест отделён от утилитарного UI</td>
+<td>Нет основания задерживать контент на 1.6s</td>
+</tr>
+<tr>
+<td><a href="https://panda-css.com/">Panda</a></td>
+<td>reduce: .01ms</td>
+<td>Явный режим сниженного движения</td>
+<td>CSS-правило не покрывает автоматически canvas/JS</td>
+</tr>
+</tbody>
+</table></div>
+<p>CSS-ресурсы могут обновляться: точные bundle URL и полные копии ответов не сохранены. Значения — исследовательская запись прочитанного кода, а не immutable snapshot. Для производственного копирования их нужно перепроверить на выбранной версии.</p>
+<h2 id="motion-2">2. Авторские рецепты для нового проекта</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица: Motion"><table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Trigger</th>
+<th>Рецепт</th>
+<th>Reduced motion / ошибка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hover/focus ссылки</td>
+<td>hover или focus-visible</td>
+<td>цвет/underline 120–180ms</td>
+<td>Без перемещения; underline остаётся</td>
+</tr>
+<tr>
+<td>Нажатие кнопки</td>
+<td>pointerdown / active</td>
+<td>Y 1px, 80–120ms</td>
+<td>Только изменение фона/границы</td>
+</tr>
+<tr>
+<td>Подтверждение копирования</td>
+<td>успешный Clipboard API</td>
+<td>текст «Скопировано», мягкий fade 120ms</td>
+<td>Сообщение через status; при отказе предложить ручное копирование</td>
+</tr>
+<tr>
+<td>Открытие меню</td>
+<td>click / keyboard</td>
+<td>opacity + Y 4px, 160–220ms</td>
+<td>Сразу конечное положение; focus управляется логикой</td>
+</tr>
+<tr>
+<td>Dialog</td>
+<td>явное действие</td>
+<td>overlay opacity 150ms, panel 200ms</td>
+<td>Мгновенно; focus trap и Escape не зависят от transitionend</td>
+</tr>
+<tr>
+<td>Карточка проекта</td>
+<td>hover при fine pointer</td>
+<td>preview opacity 180–250ms</td>
+<td>Статичный poster, название всегда видно</td>
+</tr>
+<tr>
+<td>FAQ</td>
+<td>раскрытие пользователем</td>
+<td>180–240ms при безопасном измерении</td>
+<td>Нативный details без анимации — хороший baseline</td>
+</tr>
+<tr>
+<td>Удаление из корзины</td>
+<td>действие</td>
+<td>обратная связь 120ms + возможность отмены</td>
+<td>Не скрывать ошибку; итоговая сумма обновляется текстом</td>
+</tr>
+<tr>
+<td>Появление секции</td>
+<td>один раз при входе</td>
+<td>opacity и Y ≤12px, 250–400ms</td>
+<td>Контент видим сразу; не ставить opacity:0 без enhancement</td>
+</tr>
+<tr>
+<td>Scroll-linked сцена</td>
+<td>только как enhancement</td>
+<td>короткий диапазон, без hijack нативного scroll</td>
+<td>Poster; обычный контент и ссылки</td>
+</tr>
+<tr>
+<td>Фоновая петля</td>
+<td>необязательный декор</td>
+<td>низкая амплитуда, pause по кнопке/вне viewport</td>
+<td>Полностью статично</td>
+</tr>
+<tr>
+<td>Loading</td>
+<td>реальная асинхронная работа</td>
+<td>индикатор + текст после необходимости</td>
+<td>Тот же статус, без бесконечной «красивой загрузки»</td>
+</tr>
+</tbody>
+</table></div>
+<p>Все числа в этой таблице — стартовые значения для настройки. Не существует одной «правильной» длительности для любого расстояния, устройства и пользователя.</p>
+<h2 id="motion-3-css-baseline">3. Безопасный CSS-baseline</h2>
+<pre><code class="language-css">/* Контент видим до JS. Анимацию добавляем только как enhancement. */
+.action {
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .action { transition: transform 120ms ease, background-color 160ms ease; }
+  .action:active { transform: translateY(1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .decorative-loop { animation: none; }
+}
+</code></pre>
+<p>Не полагаться только на глобальное <code>animation-duration:.01ms</code>: JS-логика, ожидающая событие, может сломаться; canvas и видео требуют отдельной остановки. Для WAAPI/GSAP использовать <code>matchMedia</code>, освобождать слушатели, останавливать loops вне viewport и при скрытой вкладке.</p>
+<h2 id="motion-4">4. Перед публикацией</h2>
+<ul>
+<li>Ключевое действие отвечает сразу; интро не задерживает доступ.</li>
+<li>Анимируются прежде всего transform/opacity; большой blur, фильтры и canvas профилируются отдельно.</li>
+<li>Нет layout shift от подгружаемых изображений и смены шрифта; размеры медиа зарезервированы.</li>
+<li>Нативный scroll не перехвачен ради сценария.</li>
+<li>Sound — только после явного согласия; есть mute/pause.</li>
+<li>Движение можно отключить без потери информации и состояния.</li>
+<li>На touch, keyboard и hover разные triggers, но одинаково доступная функция.</li>
+<li>Быстрые повторные клики не оставляют компонент между состояниями.</li>
+<li>60fps не заявляется до измерения на целевом слабом устройстве.</li>
+</ul><a class="text-link" href="motion.md">Исходный Markdown ↗</a></section><section class="document" id="font-pairs"><div class="doc-label">FIELD GUIDE / ШРИФТОВЫЕ ПАРЫ</div><h2>Типографика · наблюдения и 10 пар для старта</h2>
+<p>Семейство, объявленное через <code>@font-face</code>, может не применяться к интересующему элементу. Computed styles всех сайтов не получены. Неопознанный шрифт оставлен неопознанным, а не автоматически назван Inter.</p>
+<h2 id="font-pairs-_1">Что подтверждено прочитанным кодом</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица: Шрифтовые пары"><table>
+<thead>
+<tr>
+<th>Сайт</th>
+<th>Найдено</th>
+<th>Роли / оговорка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garcy</td>
+<td>Restart Soft 400–700; ABC Diatype Mono 400</td>
+<td>Фирменная мягкость + служебная точность; лицензии не переносились</td>
+</tr>
+<tr>
+<td>Raycast</td>
+<td>Inter variable; GeistMono; JetBrains Mono</td>
+<td>Наличие нескольких mono не означает их одновременное использование в hero</td>
+</tr>
+<tr>
+<td>Kinfolk</td>
+<td>Kinfolk Sans; Serif Deck / Text / Italic</td>
+<td>Разделение display, чтения и интерфейса; фирменные шрифты</td>
+</tr>
+<tr>
+<td>Content Architecture</td>
+<td>Geist Sans / Mono</td>
+<td>Гротеск для обещания, mono для приборных подписей</td>
+</tr>
+<tr>
+<td>Things</td>
+<td>system stack</td>
+<td>Body 18/1.4; внешний вид зависит от ОС</td>
+</tr>
+<tr>
+<td>Oxide</td>
+<td>GT America Mono; SuisseIntl 300/400/500</td>
+<td>Технические метаданные и спокойное объяснение</td>
+</tr>
+<tr>
+<td>Panda</td>
+<td>Onest; Geist Mono</td>
+<td>Документация и code blocks</td>
+</tr>
+<tr>
+<td>Stripe</td>
+<td>Sohne variable; SourceCodePro 500</td>
+<td>Диапазон face 1–1000 не равен реальному набору начертаний</td>
+</tr>
+<tr>
+<td>Niall</td>
+<td>Times New Roman / Times / Baskerville / Georgia</td>
+<td>Системный serif-стек; первый доступный шрифт меняет рисунок</td>
+</tr>
+<tr>
+<td>Доп. проверка: Spline</td>
+<td>Spline Sans; Spline Sans Mono; Brockmann</td>
+<td>Дополнительный источник, не отдельный полный кейс</td>
+</tr>
+<tr>
+<td>Доп. проверка: Tailwind</td>
+<td>Inter Variable; IBM Plex Mono; Source Sans Pro; Ubuntu Mono</td>
+<td>Разные разделы/области, не готовая четырёхшрифтовая пара</td>
+</tr>
+</tbody>
+</table></div>
+<p>Источники — первичные URL в соответствующих <a href="#casebook">кейсах</a>; дополнительные: <a href="https://spline.design/">Spline</a>, <a href="https://tailwindcss.com/">Tailwind</a>. Внешний визуальный образ не является разрешением скачивать или распространять их коммерческие font files.</p>
+<h2 id="font-pairs-10_1">10 рекомендуемых направлений</h2>
+<p>Это <strong>авторские замены и комбинации</strong>, не утверждение «так сделан референс». В наборе нет скачанных шрифтов; ссылки ведут к публичным проектам. Перед релизом проверить LICENSE конкретной версии, web embedding, поддержку языков и фактические glyphs. Даже у открытого семейства конкретный файл может быть только latin-subset.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица: Шрифтовые пары"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Display / body + служебный</th>
+<th>Характер и применение</th>
+<th>Стартовая настройка</th>
+<th>Кириллица</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Inter + JetBrains Mono</td>
+<td>Продуктовый SaaS, data UI</td>
+<td>H1 56/1.02 600; body 17/1.5; mono 13/1.5</td>
+<td>Проверить оба cyrillic-файла</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Golos Text + JetBrains Mono</td>
+<td>Русскоязычный сервис, каталог</td>
+<td>H1 48/1.08 600; body 16/1.5; цены 18/1.2 600</td>
+<td>Хорошее направление для RU; проверить subset</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Onest + IBM Plex Mono</td>
+<td>Дружелюбный developer tool</td>
+<td>H1 52/1.05 600; body 17/1.55; code 14/1.6</td>
+<td>Проверить нужные начертания обоих</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Manrope + PT Serif</td>
+<td>Студия, редакционный сервис</td>
+<td>Sans H1 56/1.0; serif lead 22/1.4</td>
+<td>Проверить обе гарнитуры на Ё/й/₽</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Playfair Display + Golos Text</td>
+<td>Выразительное editorial-портфолио</td>
+<td>Serif H1 64/1.0; body 17/1.6</td>
+<td>Тонкие штрихи проверить на реальном экране</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PT Serif + PT Sans</td>
+<td>Журнал, культура, длинное чтение</td>
+<td>Title 44/1.1; body 18/1.6; nav 15/1.3</td>
+<td>Проверить все используемые стили</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sofia Sans Extra Condensed + Golos Text</td>
+<td>Плакатный food/retail, короткий оффер</td>
+<td>Display 80/0.95; body 17/1.5</td>
+<td>Длинные русские слова — отдельный тест</td>
+</tr>
+<tr>
+<td>8</td>
+<td>IBM Plex Sans + IBM Plex Mono</td>
+<td>Инженерная система, документация</td>
+<td>H1 52/1.05 500; body 17/1.5; code 14/1.65</td>
+<td>Не заменить отсутствующий subset fallback незаметно</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Georgia + system-ui</td>
+<td>Тихая фотографическая галерея без webfont</td>
+<td>H1 48/1.1; captions 14/1.4; body 18/1.55</td>
+<td>Зависит от ОС и установленного файла</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Arial / system-ui + ui-monospace</td>
+<td>Функциональное ретро без микротекста</td>
+<td>UI 16/1.4; heading 32/1.1; mono 14/1.5</td>
+<td>Fallback различается, проверить Windows/macOS/Linux</td>
+</tr>
+</tbody>
+</table></div>
+<p>Числа — desktop baseline, а не жёсткие значения mobile. Начинать с <code>clamp</code>, ограничивать ширину абзаца, не уменьшать пояснения ниже удобного уровня ради сохранения одной строки.</p>
+<h3 id="font-pairs-_2">Публичные проекты шрифтов</h3>
+<ul>
+<li><a href="https://github.com/rsms/inter">Inter</a>, <a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a></li>
+<li><a href="https://github.com/google/fonts/tree/main/ofl/golostext">Golos Text</a>, <a href="https://github.com/google/fonts/tree/main/ofl/onest">Onest</a></li>
+<li><a href="https://github.com/google/fonts/tree/main/ofl/manrope">Manrope</a>, <a href="https://github.com/IBM/plex">IBM Plex</a></li>
+<li><a href="https://github.com/google/fonts/tree/main/ofl/playfairdisplay">Playfair Display</a></li>
+<li><a href="https://github.com/google/fonts/tree/main/ofl/ptserif">PT Serif</a>, <a href="https://github.com/google/fonts/tree/main/ofl/ptsans">PT Sans</a></li>
+<li><a href="https://github.com/google/fonts/tree/main/ofl/sofiasansextracondensed">Sofia Sans Extra Condensed</a></li>
+</ul>
+<p>Это ссылки для самостоятельной проверки файлов и лицензий; полный правовой аудит не проводился. Georgia и Arial — системные fallback, не предложение перераспространять проприетарные файлы.</p>
+<h2 id="font-pairs-_3">Тестовая строка для русской версии</h2>
+<blockquote>
+<p>Съешь ещё этих мягких французских булок, да выпей чаю. Йога, объём, щука, № 73. 1 290 ₽ · 25/30 см · 45–60 минут. «Кавычки», тире — и короткий дефис. 0123456789 Il1 O0.</p>
+</blockquote>
+<p>Проверить normal, medium, bold и italic, не только красивый uppercase. Если проект содержит реальные цены, включить tabular figures только там, где они помогают сравнению. Для логотипа это не обязательно.</p>
+<h2 id="font-pairs-_4">Правила сочетания</h2>
+<ol>
+<li><strong>Два семейства достаточно.</strong> Display + body; code/metadata может использовать системный mono как третий технический слой только при необходимости.</li>
+<li><strong>Одинаковая роль — одинаковые параметры.</strong> Не назначать случайный font size каждой карточке.</li>
+<li><strong>Сначала читабельность.</strong> Body 16–18px/1.45–1.65, 55–75ch — старт, не закон. Для русского текста проверить реальные абзацы.</li>
+<li><strong>Tracking не исправляет плохой шрифт.</strong> Отрицательный у крупного латинского display не переносить автоматически на кириллицу и малый кегль.</li>
+<li><strong>Не раздувать веса.</strong> Загрузить необходимые 2–3 начертания или осмысленную variable-ось. <code>font-display: swap</code> и близкий fallback; при необходимости согласовать metrics, чтобы не было сдвига.</li>
+<li><strong>Self-host только с разрешением.</strong> Сохранить лицензию рядом с файлами; не копировать WOFF2 с чужого сайта ради сходства.</li>
+<li><strong>Проверять zoom и смену шрифта.</strong> Кнопка не должна ломаться, если webfont ещё не загрузился или не загрузится вовсе.</li>
+</ol><a class="text-link" href="font-pairs.md">Исходный Markdown ↗</a></section><section class="document" id="methodology"><div class="doc-label">FIELD GUIDE / МЕТОДИКА</div><h2>Методика, источники и границы достоверности</h2>
+<h2 id="methodology-_2">Срез</h2>
+<p>Дата обращения: <strong>15.12.2026 UTC</strong>. В выборке 20 сайтов/версий, от продуктовых страниц до авторских портфолио. Добавлены исторические контрпримеры: Gumroad 2021, архивный Kinfolk About и исходник 98.js 2024. Это не «20 сайтов, запущенных в 2026».</p>
+<p>Площадки открытия и сравнения: Awwwards, CSS Design Awards, Godly, SiteInspire, Minimal Gallery, Lapa Ninja, Land-book, Httpster, One Page Love, Websites on Display, Refero и Mobbin. Dribbble/Behance полезны для отдельных визуальных идей, но макеты оттуда не принимались за доказательство работы живого сайта. Каталожная подборка не репрезентативна для всего веба и смещена в сторону выразительного дизайна.</p>
+<h2 id="methodology-_3">Как проводилась работа</h2>
+<ol>
+<li>Открытие первичных страниц и страниц каталогов через web-fetch.</li>
+<li>Чтение доступного HTML и связанных CSS. Для некоторых проектов проверялись публичные исходники.</li>
+<li>Поиск изображений, просмотр контактных листов, затем отдельных подходящих файлов.</li>
+<li>Отбраковка нерелевантных изображений: приложение вместо сайта, логотип вместо экрана, редактор с preview, stock-фото, соседний проект из блока рекомендаций.</li>
+<li>Сохранение отобранных изображений с понятными именами, типами и происхождением.</li>
+<li>Разделение наблюдения, декларации кода, вторичного описания и авторской рекомендации.</li>
+</ol>
+<p><strong>Прямой браузерный доступ к внешним доменам не сработал</strong> в этой среде. Поэтому здесь нет собственного сравнимого screenshot-аудита всех 20 живых сайтов и нет замеров взаимодействий на них. Доступный текст страницы не заменяет визуальный браузерный тест; CSS-декларация не заменяет computed style.</p>
+<h2 id="methodology-_4">Типы доказательств</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица: Методика"><table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Что даёт</th>
+<th>Чего не даёт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Первичная HTML/CSS-страница</td>
+<td>Структура, текст, объявленные значения</td>
+<td>Точный рендер, применимость каждого правила, runtime поведение</td>
+</tr>
+<tr>
+<td>Внешний screenshot</td>
+<td>Композиция конкретной версии/состояния</td>
+<td>Дата и условия захвата, FPS, hover, точный CSS viewport</td>
+</tr>
+<tr>
+<td>Каталожный archive</td>
+<td>Историческая версия и материал для сравнения</td>
+<td>Подтверждение текущего состояния домена</td>
+</tr>
+<tr>
+<td>Device mockup / presentation board</td>
+<td>Авторская подача и варианты экранов</td>
+<td>Пиксельные измерения отступов, реальный размер touch targets</td>
+</tr>
+<tr>
+<td>Собственный local capture</td>
+<td>Воспроизводимый рендер локального исходника</td>
+<td>Совпадение с текущим production-доменом</td>
+</tr>
+<tr>
+<td>Авторский recipe</td>
+<td>Готовая отправная точка для новой работы</td>
+<td>Факт о чужом сайте или доказанная конверсия</td>
+</tr>
+</tbody>
+</table></div>
+<p>В <a href="assets/sources.json">sources.json</a> для каждого изображения есть имя, сайт, source page, original URL при восстановленном происхождении, тип, физические размеры файла, SHA-256 и оговорки. Дата <code>accessed</code> — дата исследования, не дата создания изображения. <code>original: null</code> означает, что точный оригинальный URL не записан, а не «картинка без автора».</p>
+<h2 id="methodology-98js">Собственные снимки 98.js</h2>
+<ul>
+<li>Исходник: <a href="https://github.com/1j01/98/tree/5245105214cee90ab984fc15bece6c92db15ca7d">1j01/98</a>.</li>
+<li>Commit: <code>5245105214cee90ab984fc15bece6c92db15ca7d</code>, дата коммита 01.07.2024.</li>
+<li>Захват: Chromium через Playwright, viewport <strong>1440×900</strong> и <strong>390×844</strong>, DPR <strong>1</strong>.</li>
+<li>Mobile-контекст: <code>isMobile: true</code>, <code>hasTouch: true</code>; это эмуляция, не физический телефон.</li>
+<li>Страница локально обслуживалась Python HTTP server на порту 4198. Ответы 200, ожидание network idle и ещё 2200ms.</li>
+<li>Все внешние запросы блокировались; локальные файлы разрешены. Внешние интеграции могут не работать и не являются предметом этих кадров.</li>
+<li>Снимки первого экрана, не full-page. Document scroll size совпал с viewport в стартовом состоянии.</li>
+<li>Не проверены все приложения, resize окон, drag/drop, audio и accessibility всего окружения.</li>
+<li>Скрипт: <a href="scripts/capture98.cjs">capture98.cjs</a>. Для повторения нужны отдельный checkout именно этого commit, локальный server и Playwright/Chromium. Эти зависимости и исходник 98.js не включены в репозиторий атласа.</li>
+</ul>
+<p>Собственные снимки <strong>не выдаются за снимки https://98.js.org/</strong>. 98.css — отдельная CSS-библиотека; её размеры UI нельзя приписывать 98.js.</p>
+<h2 id="methodology-css-">Наблюдённые CSS-значения</h2>
+<p>В кейсах сохранены выписки по Garcy, Raycast, Content Architecture, Kinfolk, Things, Oxide, Panda, Niall, Stripe, Gumroad, Obys. Первичные URL стоят рядом с разборами. Точные динамические bundle URL, полные копии ответов и computed styles не сохранены — это ограничение воспроизводимости. Для точной реализации нужно повторно зафиксировать выбранную версию и селекторы.</p>
+<p>Особенно важно:</p>
+<ul>
+<li><code>@font-face</code> подтверждает объявление семейства, не его применение к конкретному узлу.</li>
+<li>Media query подтверждает намерение автора, не отсутствие ошибок на этой ширине.</li>
+<li>Длительность в CSS не равна суммарной задержке загрузки.</li>
+<li>Присутствие reduced-motion правила не доказывает, что его учитывают JS/canvas.</li>
+<li>Награды и technology tags — сведения каталога. Рейтинги каталогов не использованы как собственная оценка качества.</li>
+<li>Цвет из Awwwards palette не смешивается с первичным focus-token, например у Garcy.</li>
+</ul>
+<h2 id="methodology-_5">Уровень покрытия кейсов</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица: Методика"><table>
+<thead>
+<tr>
+<th>Материал</th>
+<th>Кейсы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Парные внешние screenshots</td>
+<td>Notion, Framer, It’s Nice That, Obys, Offgrid, Mireya</td>
+</tr>
+<tr>
+<td>Презентации desktop/mobile</td>
+<td>Garcy, Maria, G. Colombel</td>
+</tr>
+<tr>
+<td>Разновременные или отдельные desktop/mobile</td>
+<td>Linear; Gumroad с явной архивной оговоркой; Content Architecture — внешние источники</td>
+</tr>
+<tr>
+<td>Только desktop / архив / авторская презентация</td>
+<td>Raycast, Stripe, Kinfolk, Niall</td>
+</tr>
+<tr>
+<td>Без надёжного сохранённого screenshot</td>
+<td>Things, Oxide, Panda</td>
+</tr>
+<tr>
+<td>Собственная локальная пара</td>
+<td>98.js</td>
+</tr>
+</tbody>
+</table></div>
+<p>Отсутствующие изображения не заменялись AI-макетами: они создали бы ложное впечатление проверки реального сайта. У Kinfolk точный первоисточник архивного изображения не восстановлен: оно оставлено только как явно помеченная иллюстрация, не как первичное доказательство текущего сайта.</p>
+<h2 id="methodology-_6">Что исключено из доказательств</h2>
+<ul>
+<li>Raycast iOS widget — не мобильный маркетинговый сайт.</li>
+<li>Notion app screens — не адаптив главной.</li>
+<li>Gumroad dashboard — приложение, не landing page.</li>
+<li>Stripe/Vercel внутри VS Code с аннотациями — не чистые screenshots сайта.</li>
+<li>Kinfolk still-life / stock-фото — не mobile-страница.</li>
+<li>Соседние проекты из «related websites» не относятся к рассматриваемому сайту.</li>
+<li>Mockup iPhone с Things — не доказательство, что сам сайт адаптирован.</li>
+</ul>
+<h2 id="methodology-_7">Права и практическое использование</h2>
+<p>Локальные изображения предназначены для исследовательского обсуждения с атрибуцией. Наличие в этом наборе не даёт лицензии на их коммерческое использование, перепродажу, публикацию под своим именем или копирование логотипов. Перед публичной дистрибуцией lookbook проверить права и при необходимости заменить изображения ссылками.</p>
+<p>CSS starter — авторская рекомендация, а не копия stylesheet конкретного бренда. Названия шрифтов в выписках не означают, что их файлы можно скачивать с чужого домена. Проприетарные font files не добавлялись.</p>
+<h2 id="methodology-live-">Что ещё нужно для полноценного live-аудита</h2>
+<p>Единый browser capture каждого домена на одинаковых viewport/DPR, открытые меню, focus/hover/pressed, keyboard-only сценарий, 200% zoom, reduced-motion, реальное touch-устройство, slow network и CPU, полевые/лабораторные метрики. В этом наборе эти проверки не имитируются текстом «всё работает».</p><a class="text-link" href="methodology.md">Исходный Markdown ↗</a></section><section class="document" id="image-sources"><div class="doc-label">FIELD GUIDE / РЕЕСТР ИЗОБРАЖЕНИЙ</div><h2>Реестр визуальных материалов</h2>
+<p>30 файлов; собственные local captures отделены от внешних изображений. Все даты обращения — 15.12.2026. Размеры ниже — <strong>физические пиксели файла</strong>, не CSS viewport, кроме двух явно описанных local captures. Машиночитаемая версия: <a href="assets/sources.json">sources.json</a>. Права остаются у владельцев; это не коммерческий asset pack.</p>
+<h2 id="image-sources-01-linear-linear-desktopwebp">01. Linear · linear-desktop.webp</h2>
+<p><strong>Тип:</strong> Внешний screenshot · <strong>Размер:</strong> 1440×900</p>
+<p><a href="assets/screenshots/linear-desktop.webp">Локальный файл</a> · <a href="https://studiohuncho.com/blog/linear-website-review">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний desktop hero из обзора Studio Huncho; источник описывает ноябрь 2026. Размер файла не равен подтверждённому CSS viewport.</p>
+<p>SHA-256: <code>c1bc535c23d3ff7acd991bdb09ec5c47911b179455e45d1dc8605b1d28203e29</code></p>
+<h2 id="image-sources-02-linear-linear-mobilejpg">02. Linear · linear-mobile.jpg</h2>
+<p><strong>Тип:</strong> Внешний preview · <strong>Размер:</strong> 280×605</p>
+<p><a href="assets/screenshots/linear-mobile.jpg">Локальный файл</a> · <a href="https://onepagelove.com/linear">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний mobile hero, 280×605 пикселей файла; дата захвата неизвестна. Страница каталога не зафиксирована отдельной копией.</p>
+<p>SHA-256: <code>c26cbc8630eeaa4b8fa351dc8e8c51088220387f133b66c64b1b86520fc583a3</code></p>
+<h2 id="image-sources-03-raycast-raycast-desktopjpg">03. Raycast · raycast-desktop.jpg</h2>
+<p><strong>Тип:</strong> Архив каталога · <strong>Размер:</strong> 500×4178</p>
+<p><a href="assets/screenshots/raycast-desktop.jpg">Локальный файл</a> · <a href="https://www.lapa.ninja/post/raycast-4/">Страница источника</a></p>
+<p><a href="https://cdn.lapa.ninja/assets/images/1x/raycast-4.webp">Исходный URL изображения</a></p>
+<p>Уменьшенный длинный desktop-снимок из каталога; не мобильная версия. Дата захвата неизвестна.</p>
+<p>SHA-256: <code>acedc0421fd71510a6a1cb63ec5d08fb9c3288539190ac9e0608cf324f6e4c18</code></p>
+<h2 id="image-sources-04-notion-notion-desktopwebp">04. Notion · notion-desktop.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 1440×900</p>
+<p><a href="assets/screenshots/notion-desktop.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/notion">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>b071aed84d3b1e285219088c874091c7c207843c1bcb8cc5a552cd431010be2a</code></p>
+<h2 id="image-sources-05-notion-notion-mobilewebp">05. Notion · notion-mobile.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 780×1688</p>
+<p><a href="assets/screenshots/notion-mobile.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/notion">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>1d8ee85098584d4c80d48d707e0ea796e873ea4b1f772b7ec97b6a99f9e0f126</code></p>
+<h2 id="image-sources-06-framer-framer-desktopwebp">06. Framer · framer-desktop.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 1440×900</p>
+<p><a href="assets/screenshots/framer-desktop.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/framer">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>981c1cfeaab1b68ccdf971acbd5faa340e41b17755b73bae1353a393237aaf77</code></p>
+<h2 id="image-sources-07-framer-framer-mobilewebp">07. Framer · framer-mobile.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 780×1688</p>
+<p><a href="assets/screenshots/framer-mobile.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/framer">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>12c51dbd250d9ffacd3b00f3474a23ec3d7e125c1cfc8f46ad22d66f00597216</code></p>
+<h2 id="image-sources-08-its-nice-that-its-nice-that-desktopwebp">08. It’s Nice That · its-nice-that-desktop.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 1440×900</p>
+<p><a href="assets/screenshots/its-nice-that-desktop.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/its-nice-that">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>bb95cad8ebb7f21bec3ab3f7fc40587cc7deff34d892f51eee1295f0e3fc5b02</code></p>
+<h2 id="image-sources-09-its-nice-that-its-nice-that-mobilewebp">09. It’s Nice That · its-nice-that-mobile.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 780×1688</p>
+<p><a href="assets/screenshots/its-nice-that-mobile.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/its-nice-that">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>a42c44896d3ae429e2e52590f0ad762596c91868ad7488a4f099d466632571c1</code></p>
+<h2 id="image-sources-10-obys-obys-agency-desktopwebp">10. Obys · obys-agency-desktop.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 1440×900</p>
+<p><a href="assets/screenshots/obys-agency-desktop.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/obys-agency">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>d720e52a7e81f26b019c205737777289ea9cc9f665f4e13bcf8b32404a5ab159</code></p>
+<h2 id="image-sources-11-obys-obys-agency-mobilewebp">11. Obys · obys-agency-mobile.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 780×1688</p>
+<p><a href="assets/screenshots/obys-agency-mobile.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/obys-agency">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>1f186455866af4643781a41bfe736d75136ffae4bc8aff165e29aab50423ba1a</code></p>
+<h2 id="image-sources-12-offgrid-off-grid-desktopwebp">12. Offgrid · off-grid-desktop.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 1440×900</p>
+<p><a href="assets/screenshots/off-grid-desktop.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/off-grid">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>885fef1055950a110bc1821ccc24ddaa097c7d4d00f0160795308ecf26457cf5</code></p>
+<h2 id="image-sources-13-offgrid-off-grid-mobilewebp">13. Offgrid · off-grid-mobile.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 780×1688</p>
+<p><a href="assets/screenshots/off-grid-mobile.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/off-grid">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>72430439bc920f3c48a6d730059eef972e054c02718e631268d31e6778d148a9</code></p>
+<h2 id="image-sources-14-mireya-orta-mireya-orta-desktopwebp">14. Mireya Orta · mireya-orta-desktop.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 1440×900</p>
+<p><a href="assets/screenshots/mireya-orta-desktop.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/mireya-orta">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний desktop-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>6673a2e378b8ee2060b97f62d7132b32f5114c51e6539cad9e8066a5a7ecd705</code></p>
+<h2 id="image-sources-15-mireya-orta-mireya-orta-mobilewebp">15. Mireya Orta · mireya-orta-mobile.webp</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 780×1688</p>
+<p><a href="assets/screenshots/mireya-orta-mobile.webp">Локальный файл</a> · <a href="https://ondisplay.website/site/mireya-orta">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний mobile-снимок из Websites on Display. Дата собственного захвата неизвестна. Физические пиксели файла, не подтверждённый CSS viewport.</p>
+<p>SHA-256: <code>c87959fade65c1c183bbe282521b2814d670489d6f5fc6584a2b25b197a9a5fb</code></p>
+<h2 id="image-sources-16-stripe-stripe-desktoppng">16. Stripe · stripe-desktop.png</h2>
+<p><strong>Тип:</strong> Внешний screenshot · <strong>Размер:</strong> 2498×1439</p>
+<p><a href="assets/screenshots/stripe-desktop.png">Локальный файл</a> · <a href="https://uiland.design/web/screens/stripe/screens/a258c5b1-5308-4a4f-b0e9-131efcfdb487">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Маркетинговая страница, хотя каталог называет файл app screen. Mobile не приложен: найденный пример показывал редактор кода.</p>
+<p>SHA-256: <code>38cf330990c2fd087772a4299c5aa0e7ddda9113dc860159767c3000c5569c08</code></p>
+<h2 id="image-sources-17-gumroad-gumroad-2021-desktopjpg">17. Gumroad · gumroad-2021-desktop.jpg</h2>
+<p><strong>Тип:</strong> Архив каталога · <strong>Размер:</strong> 500×4038</p>
+<p><a href="assets/screenshots/gumroad-2021-desktop.jpg">Локальный файл</a> · <a href="https://www.lapa.ninja/post/gumroad-2/">Страница источника</a></p>
+<p><a href="https://cdn.lapa.ninja/assets/images/1x/gumroad-12-01-2021.webp">Исходный URL изображения</a></p>
+<p>АРХИВ 2021, не текущая главная.</p>
+<p>SHA-256: <code>9c2bb2b300a07b6939da070c5f5c2b1a4c49a17bfa6cdbfa702353649a8659e8</code></p>
+<h2 id="image-sources-18-gumroad-gumroad-mobile-externalpng">18. Gumroad · gumroad-mobile-external.png</h2>
+<p><strong>Тип:</strong> Внешний screenshot · <strong>Размер:</strong> 828×1430</p>
+<p><a href="assets/screenshots/gumroad-mobile-external.png">Локальный файл</a> · <a href="https://gempages.net/blogs/shopify/best-mobile-website-design">Страница источника</a></p>
+<p><a href="https://cdn.shopify.com/s/files/1/1833/4291/files/gumroad-mobile-website.webp?v=1703313026">Исходный URL изображения</a></p>
+<p>Маркетинговый mobile hero в браузере. Не синхронная пара с архивом desktop. У статьи противоречивые годы в заголовке/updated, дата захвата неизвестна.</p>
+<p>SHA-256: <code>945fc9e40d3633a8e5ad8560d5e0a30979d94f488ded0207bb1f5efe5a32b417</code></p>
+<h2 id="image-sources-19-garcy-studio-garcy-desktop-mockuppng">19. Garcy Studio · garcy-desktop-mockup.png</h2>
+<p><strong>Тип:</strong> Device mockup · <strong>Размер:</strong> 1600×1200</p>
+<p><a href="assets/screenshots/garcy-desktop-mockup.png">Локальный файл</a> · <a href="https://www.awwwards.com/sites/garcy-studio">Страница источника</a></p>
+<p><a href="https://assets.awwwards.com/awards/element/2026/10/6aca00543a7eb765968934.png">Исходный URL изображения</a></p>
+<p>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</p>
+<p>SHA-256: <code>5d1845ff7d35041f728c12f441e091c46d13c1786a6a3a72c3a3173a593f91c9</code></p>
+<h2 id="image-sources-20-garcy-studio-garcy-mobile-mockuppng">20. Garcy Studio · garcy-mobile-mockup.png</h2>
+<p><strong>Тип:</strong> Device mockup · <strong>Размер:</strong> 1600×1200</p>
+<p><a href="assets/screenshots/garcy-mobile-mockup.png">Локальный файл</a> · <a href="https://www.awwwards.com/sites/garcy-studio">Страница источника</a></p>
+<p><a href="https://assets.awwwards.com/awards/element/2026/10/6aca0054545c0426474237.png">Исходный URL изображения</a></p>
+<p>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</p>
+<p>SHA-256: <code>b3817af7d750ed5f876502de8cd6be60a0b5f0adbfb088bf1b06b78e07073380</code></p>
+<h2 id="image-sources-21-maria-vasilyeva-maria-desktop-boardpng">21. Maria Vasilyeva · maria-desktop-board.png</h2>
+<p><strong>Тип:</strong> Презентационный board · <strong>Размер:</strong> 1600×1200</p>
+<p><a href="assets/screenshots/maria-desktop-board.png">Локальный файл</a> · <a href="https://www.awwwards.com/sites/maria-vasilyeva-portfolio">Страница источника</a></p>
+<p><a href="https://assets.awwwards.com/awards/element/2026/08/6a8707319ab96726960311.png">Исходный URL изображения</a></p>
+<p>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</p>
+<p>SHA-256: <code>b0bce8d716078ea4802b01237d665bd2c780db9ffad072f33fc60f8acccc75d3</code></p>
+<h2 id="image-sources-22-maria-vasilyeva-maria-mobile-boardpng">22. Maria Vasilyeva · maria-mobile-board.png</h2>
+<p><strong>Тип:</strong> Презентационный board · <strong>Размер:</strong> 1600×1200</p>
+<p><a href="assets/screenshots/maria-mobile-board.png">Локальный файл</a> · <a href="https://www.awwwards.com/sites/maria-vasilyeva-portfolio">Страница источника</a></p>
+<p><a href="https://assets.awwwards.com/awards/element/2026/08/6a87073187357265223008.png">Исходный URL изображения</a></p>
+<p>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</p>
+<p>SHA-256: <code>5f547f1b69c8bf70874d20559d114a9e6d111b61169ad63174bf712504b42ce2</code></p>
+<h2 id="image-sources-23-g-colombel-colombel-desktop-boardpng">23. G. Colombel · colombel-desktop-board.png</h2>
+<p><strong>Тип:</strong> Презентационный board · <strong>Размер:</strong> 1600×1200</p>
+<p><a href="assets/screenshots/colombel-desktop-board.png">Локальный файл</a> · <a href="https://www.awwwards.com/sites/g-colombel-portfolio-2026">Страница источника</a></p>
+<p><a href="https://assets.awwwards.com/awards/element/2026/09/6ab29dd53eef5443789274.png">Исходный URL изображения</a></p>
+<p>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</p>
+<p>SHA-256: <code>aac7ca9339eac48a3f3dc41a18b9923ae7ed8aac2064c039cb5aca5abf3a4614</code></p>
+<h2 id="image-sources-24-g-colombel-colombel-mobile-boardpng">24. G. Colombel · colombel-mobile-board.png</h2>
+<p><strong>Тип:</strong> Презентационный board · <strong>Размер:</strong> 1600×1200</p>
+<p><a href="assets/screenshots/colombel-mobile-board.png">Локальный файл</a> · <a href="https://www.awwwards.com/sites/g-colombel-portfolio-2026">Страница источника</a></p>
+<p><a href="https://assets.awwwards.com/awards/element/2026/09/6ab29dd55817d792364656.png">Исходный URL изображения</a></p>
+<p>Презентационный материал Awwwards: не чистый снимок браузера. Не измерять по нему CSS-геометрию.</p>
+<p>SHA-256: <code>e0c474d7501ff1ff4c8aace1f95401cdb1a19e37238cdf8782e0d56ee6c335d8</code></p>
+<h2 id="image-sources-25-the-content-architecture-content-desktopwebp">25. The Content Architecture · content-desktop.webp</h2>
+<p><strong>Тип:</strong> Внешний screenshot · <strong>Размер:</strong> 1920×1080</p>
+<p><a href="assets/screenshots/content-desktop.webp">Локальный файл</a> · <a href="https://onepagelove.com/the-content-architecture">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Внешний desktop hero; сопоставлен с опубликованной страницей и CSS, не собственный захват.</p>
+<p>SHA-256: <code>0aa10aab376299f37f0b46385f5777e86cfd9c2768b08b60c64eb1b972140bc9</code></p>
+<h2 id="image-sources-26-the-content-architecture-content-mobilejpg">26. The Content Architecture · content-mobile.jpg</h2>
+<p><strong>Тип:</strong> Снимок каталога · <strong>Размер:</strong> 280×606</p>
+<p><a href="assets/screenshots/content-mobile.jpg">Локальный файл</a> · <a href="https://onepagelove.com/the-content-architecture">Страница источника</a></p>
+<p><a href="https://assets.onepagelove.com/cdn-cgi/image/width=280,fit=scale-down,format=jpg,quality=85/wp-content/uploads/2026/08/www.contentarchitecture.dev_iPhone-X.png">Исходный URL изображения</a></p>
+<p>Mobile hero из One Page Love.</p>
+<p>SHA-256: <code>628173afe6ec030a75b5fc6fb6f4368400da58d9a02c3fe142147c35dce5d4e5</code></p>
+<h2 id="image-sources-27-kinfolk-kinfolk-about-archivejpg">27. Kinfolk · kinfolk-about-archive.jpg</h2>
+<p><strong>Тип:</strong> Внешний архив · происхождение неполное · <strong>Размер:</strong> 2880×2830</p>
+<p><a href="assets/screenshots/kinfolk-about-archive.jpg">Локальный файл</a> · <a href="https://www.kinfolk.com/">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Архивный About со строкой ©2020, точный первоисточник файла не восстановлен. Только иллюстрация композиции; не текущая главная.</p>
+<p>SHA-256: <code>9485365d5f35f1aa1bd5a051e2ec98b0fdcc275b7737384b5f862c04c15f14d7</code></p>
+<h2 id="image-sources-28-niall-hodson-niall-home-presentationjpg">28. Niall Hodson · niall-home-presentation.jpg</h2>
+<p><strong>Тип:</strong> Презентационный board · <strong>Размер:</strong> 500×417</p>
+<p><a href="assets/screenshots/niall-home-presentation.jpg">Локальный файл</a> · <a href="https://www.env.studio/work/niall-hodson-photography">Страница источника</a></p>
+<p><a href="https://cdn.prod.website-files.com/683d8a9e8e6dee34f9267722/6aa923d7288e0ed90428bc26_env-niallhodsonphotography.avif">Исходный URL изображения</a></p>
+<p>Презентация автора ENV Studio с серыми полями. Desktop home; mobile не приложен.</p>
+<p>SHA-256: <code>ef230b4a13272a8fd988c091fc2f322012ea8caad0c5387297d7ea68a88303b2</code></p>
+<h2 id="image-sources-29-98js-98js-desktoppng">29. 98.js · 98js-desktop.png</h2>
+<p><strong>Тип:</strong> Собственный локальный захват · <strong>Размер:</strong> 1440×900</p>
+<p><a href="assets/screenshots/98js-desktop.png">Локальный файл</a> · <a href="https://github.com/1j01/98/tree/5245105214cee90ab984fc15bece6c92db15ca7d">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Собственный снимок локально запущенного исходника; не домен 98.js.org. Chromium, DPR 1, внешние запросы блокированы. Снимок первого экрана.</p>
+<p>SHA-256: <code>60dccb89353b5c332bd84fc8a85c0e5caa0189526348f3f90ae27944e6145a79</code></p>
+<h2 id="image-sources-30-98js-98js-mobilepng">30. 98.js · 98js-mobile.png</h2>
+<p><strong>Тип:</strong> Собственный локальный захват · <strong>Размер:</strong> 390×844</p>
+<p><a href="assets/screenshots/98js-mobile.png">Локальный файл</a> · <a href="https://github.com/1j01/98/tree/5245105214cee90ab984fc15bece6c92db15ca7d">Страница источника</a></p>
+<p>Точный исходный URL изображения не зафиксирован; см. страницу источника и оговорку.</p>
+<p>Собственный снимок локально запущенного исходника; не домен 98.js.org. Chromium, DPR 1, внешние запросы блокированы. Снимок первого экрана.</p>
+<p>SHA-256: <code>0ebdfa9990a7fbfb86b2db4f434c3d34427d73a1caad22f5d23ee01e82838fc6</code></p><a class="text-link" href="image-sources.md">Исходный Markdown ↗</a></section><footer class="footer"><p>WEB DESIGN ATLAS / 15.12.2026</p><h2>Брать принципы.<br><em>Не чужую идентичность.</em></h2><p>Фотографии, логотипы и внешний дизайн принадлежат их владельцам. Исследовательские иллюстрации — не лицензированный asset pack.</p><a href="#top">Наверх ↑</a></footer></main></div><script src="assets/atlas.js" defer></script></body></html>

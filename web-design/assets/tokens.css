@@ -1,0 +1,197 @@
+/* Web design atlas · 2026-12-15
+ * Section A: observed declarations (source URLs in methodology.md/cases).
+ * Namespaced reference values do NOT apply a theme by themselves.
+ * These are research notes, not a complete extraction of any site's system.
+ * Section B/C: ORIGINAL starter recommendations, not measured site values.
+ * No third-party fonts, images, logos or animation code are bundled here.
+ */
+
+/* A — OBSERVED. Declared values, not necessarily computed for a given element. */
+:root {
+  /* Garcy · https://www.garcy.studio/ · primary HTML/CSS */
+  --ref-garcy-paper: #fafafa;
+  --ref-garcy-stage: #080808;
+  --ref-garcy-focus: #f3ff47;
+  --ref-garcy-radius: 20px;
+  --ref-garcy-entry: 700ms;
+  --ref-garcy-logo-duration: 1100ms;
+  --ref-garcy-logo-ease: cubic-bezier(.22, 1, .36, 1);
+  /* Raycast · https://www.raycast.com/ · specific cards/hero rules */
+  --ref-raycast-card-radius-desktop: 30px;
+  --ref-raycast-card-radius-mobile: 20px;
+  --ref-raycast-card-padding-desktop: 24px;
+  --ref-raycast-card-padding-mobile: 15px;
+  --ref-raycast-gap-desktop: 30px;
+  --ref-raycast-gap-mobile: 15px;
+  --ref-raycast-hero-small: 36px;
+  --ref-raycast-hero-medium: 48px;
+  --ref-raycast-hero-large: 64px;
+  --ref-raycast-key-ease: cubic-bezier(.23, 1, .32, 1);
+  /* Content Architecture · https://www.contentarchitecture.dev/ */
+  --ref-content-paper: #f1eee7;
+  --ref-content-ink: #232323;
+  --ref-content-stage: #191919;
+  --ref-content-muted: #5b5a56;
+  --ref-content-accent: #ff9100;
+  --ref-content-display-leading: .82;
+  --ref-content-step-duration: 1.44s;
+  --ref-content-step-ease: steps(8, end);
+  /* Gumroad · https://gumroad.com/ · current CSS, NOT archive-only proof */
+  --ref-gumroad-pink: #ff90e8;
+  --ref-gumroad-blue: #90a8ed;
+  --ref-gumroad-green: #23a094;
+  --ref-gumroad-yellow: #ffc900;
+  --ref-gumroad-red: #dc341e;
+  --ref-gumroad-lime: #f1f333;
+  --ref-gumroad-paper: #f4f4f0;
+  --ref-gumroad-ink: #242423;
+  /* Things · https://culturedcode.com/things/ */
+  --ref-things-paper: #fff;
+  --ref-things-surface: #f2f5f7;
+  --ref-things-line: #d5d9de;
+  --ref-things-text: #2c3138;
+  --ref-things-blue: #5c9cf5;
+  --ref-things-body-size: 18px;
+  --ref-things-body-leading: 1.4;
+  /* 98.js LOCAL source · 5245105214cee90ab984fc15bece6c92db15ca7d */
+  --ref-98js-desktop: rgb(0, 128, 128);
+  --ref-98js-face: rgb(192, 192, 192);
+  --ref-98js-highlight: rgb(255, 255, 255);
+  --ref-98js-shadow: rgb(128, 128, 128);
+  --ref-98js-active-title: rgb(0, 0, 128);
+  --ref-98js-title-end: rgb(16, 132, 208);
+  --ref-98js-taskbar-height: 27px;
+}
+
+/* B — ORIGINAL STARTER. Apply .design-starter to an isolated component/root.
+ * No global body/reset styling; importing alone won't restyle an existing app.
+ * Font names are suggestions and fall back to system fonts; no download occurs.
+ */
+.design-starter {
+  --ds-font-body: "Golos Text", system-ui, sans-serif;
+  --ds-font-display: var(--ds-font-body);
+  --ds-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ds-bg: #f7f7f4;
+  --ds-surface: #fff;
+  --ds-text: #20251f;
+  --ds-muted: #525d50;
+  --ds-line: #748070;
+  --ds-accent: #254c36;
+  --ds-on-accent: #fff;
+  --ds-focus: #245bd1;
+  --ds-space-1: .25rem;
+  --ds-space-2: .5rem;
+  --ds-space-3: .75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.5rem;
+  --ds-space-6: 2rem;
+  --ds-space-7: 3rem;
+  --ds-space-8: 4rem;
+  --ds-space-9: 6rem;
+  --ds-gutter: clamp(1.25rem, 4vw, 4rem);
+  --ds-container: 76rem;
+  --ds-reading-width: 66ch;
+  --ds-text-small: .875rem;
+  --ds-text-body: 1.0625rem;
+  --ds-text-lead: clamp(1.125rem, 2vw, 1.375rem);
+  --ds-text-heading: clamp(2rem, 4vw, 3.5rem);
+  --ds-text-display: clamp(2.75rem, 6vw, 5.5rem);
+  --ds-leading-body: 1.55;
+  --ds-leading-display: 1.04;
+  --ds-radius-small: .375rem;
+  --ds-radius-card: 1rem;
+  --ds-radius-pill: 999px;
+  --ds-shadow: 0 12px 32px rgb(0 0 0 / .08);
+  --ds-duration-fast: 120ms;
+  --ds-duration-ui: 180ms;
+  --ds-duration-scene: 360ms;
+  --ds-ease: cubic-bezier(.2, .7, .2, 1);
+  color: var(--ds-text);
+  background: var(--ds-bg);
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+}
+
+/* C — ORIGINAL PROFILES. Not replicas of the named references. */
+.design-starter[data-profile="dark-product"] {
+  --ds-bg: #0e1110;
+  --ds-surface: #1a201d;
+  --ds-text: #f5f7f3;
+  --ds-muted: #b3bdb4;
+  --ds-line: #758177;
+  --ds-accent: #c7ed9a;
+  --ds-on-accent: #172012;
+  --ds-focus: #b1c7ff;
+  --ds-radius-card: 1.5rem;
+}
+.design-starter[data-profile="editorial"] {
+  --ds-bg: #f4f0e8;
+  --ds-surface: #fffdf8;
+  --ds-text: #28251f;
+  --ds-muted: #625a4e;
+  --ds-line: #817567;
+  --ds-accent: #6a3525;
+  --ds-on-accent: #fff;
+  --ds-font-display: Georgia, "Times New Roman", serif;
+  --ds-radius-card: 0;
+  --ds-shadow: none;
+}
+.design-starter[data-profile="bold-creator"] {
+  --ds-bg: #fff6e9;
+  --ds-surface: #fff;
+  --ds-text: #1b181b;
+  --ds-muted: #61505b;
+  --ds-line: #1b181b;
+  --ds-accent: #f4a4d5;
+  --ds-on-accent: #1b181b;
+  --ds-radius-card: .25rem;
+  --ds-shadow: 4px 4px 0 #1b181b;
+}
+.design-starter .ds-container {
+  width: min(calc(100% - 2 * var(--ds-gutter)), var(--ds-container));
+  margin-inline: auto;
+}
+.design-starter .ds-reading { max-width: var(--ds-reading-width); }
+.design-starter .ds-display {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-display);
+  line-height: var(--ds-leading-display);
+}
+.design-starter .ds-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--ds-text);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-card);
+  box-shadow: var(--ds-shadow);
+}
+.design-starter .ds-action {
+  min-height: 2.75rem;
+  padding: .7rem 1.2rem;
+  border: 1px solid var(--ds-accent);
+  border-radius: var(--ds-radius-small);
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.design-starter :focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .design-starter .ds-action {
+    transition: transform var(--ds-duration-fast) var(--ds-ease);
+  }
+  .design-starter .ds-action:active { transform: translateY(1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .design-starter {
+    --ds-duration-fast: 0ms;
+    --ds-duration-ui: 0ms;
+    --ds-duration-scene: 0ms;
+    scroll-behavior: auto;
+  }
+}
